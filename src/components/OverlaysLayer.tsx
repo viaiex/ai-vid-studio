@@ -38,24 +38,24 @@ const ImpactTextItem: React.FC<{
   const posStyle: React.CSSProperties = (() => {
     switch (overlay.position) {
       case 'top':
-        return {top: 76, left: 64, right: 64, textAlign: 'center'};
+        return {top: 90, left: 76, right: 76, textAlign: 'center'};
       case 'center':
         return {
           top: '50%',
-          left: 64,
-          right: 64,
+          left: 76,
+          right: 76,
           textAlign: 'center',
           transform: `translateY(-50%) rotate(${overlay.rotateDeg}deg) scale(${scale})`,
         };
       case 'upper-right':
-        return {top: 120, right: 90, maxWidth: 820, textAlign: 'right'};
+        return {top: 112, right: 86, maxWidth: 820, textAlign: 'right'};
       case 'lower-left':
-        return {bottom: 92, left: 86, maxWidth: 960, textAlign: 'left'};
+        return {bottom: 96, left: 86, maxWidth: 960, textAlign: 'left'};
       case 'lower-right':
-        return {bottom: 92, right: 86, maxWidth: 960, textAlign: 'right'};
+        return {bottom: 96, right: 86, maxWidth: 960, textAlign: 'right'};
       case 'bottom':
       default:
-        return {bottom: 84, left: 64, right: 64, textAlign: 'center'};
+        return {bottom: 92, left: 76, right: 76, textAlign: 'center'};
     }
   })();
 
@@ -307,14 +307,14 @@ const PipCardItem: React.FC<{
   const cornerPos: React.CSSProperties = (() => {
     switch (overlay.corner) {
       case 'top-left':
-        return {top: 48, left: 52};
+        return {top: 72, left: 68};
       case 'top-right':
-        return {top: 48, right: 52};
+        return {top: 72, right: 68};
       case 'bottom-left':
-        return {bottom: 52, left: 52};
+        return {bottom: 76, left: 68};
       case 'bottom-right':
       default:
-        return {bottom: 52, right: 52};
+        return {bottom: 76, right: 68};
     }
   })();
 
@@ -450,14 +450,14 @@ const LiveCounterItem: React.FC<{
   const cornerPos: React.CSSProperties = (() => {
     switch (overlay.corner) {
       case 'top-left':
-        return {top: 44, left: 52};
+        return {top: 72, left: 68};
       case 'bottom-left':
-        return {bottom: 52, left: 52};
+        return {bottom: 76, left: 68};
       case 'bottom-right':
-        return {bottom: 52, right: 52};
+        return {bottom: 76, right: 68};
       case 'top-right':
       default:
-        return {top: 44, right: 52};
+        return {top: 72, right: 68};
     }
   })();
 
@@ -467,17 +467,17 @@ const LiveCounterItem: React.FC<{
       style={{
         position: 'absolute',
         ...cornerPos,
-        minWidth: 270,
+        minWidth: 256,
         borderRadius: 0,
         backgroundColor: overlay.accentColor,
         border: '5px solid #000000',
         boxShadow: '12px 12px 0 #000000',
         display: 'flex',
         flexDirection: 'column',
-        transform: `translateY(${interpolate(pop, [0, 1], [-36, 0])}px) rotate(${tiltDeg}deg) scale(${interpolate(
+        transform: `translateY(${interpolate(pop, [0, 1], [-32, 0])}px) rotate(${tiltDeg}deg) scale(${interpolate(
           pop,
           [0, 1],
-          [1.18, 1]
+          [1.16, 1]
         )})`,
         opacity: Math.min(1, pop * 2.2),
         pointerEvents: 'none',
@@ -488,13 +488,13 @@ const LiveCounterItem: React.FC<{
       <div
         style={{
           backgroundColor: '#000000',
-          padding: '8px 20px',
+          padding: '7px 18px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: 14,
           fontFamily: FONTS.mono,
-          fontSize: 19,
+          fontSize: 18,
           fontWeight: 700,
           letterSpacing: '0.12em',
           color: '#ffffff',
@@ -508,10 +508,10 @@ const LiveCounterItem: React.FC<{
       {/* Oversized high-contrast jet-black Anton stat */}
       <div
         style={{
-          padding: '12px 26px 14px',
+          padding: '10px 24px 12px',
           fontFamily: FONTS.display,
-          fontSize: 88,
-          lineHeight: 0.95,
+          fontSize: 78,
+          lineHeight: 0.96,
           letterSpacing: '0.01em',
           color: '#000000',
           textAlign: 'center',
@@ -601,7 +601,7 @@ export const OverlaysLayer: React.FC<{
             {overlay.sfx !== 'none' && (
               <Audio
                 src={staticFile(`sfx/${overlay.sfx}.wav`)}
-                volume={0.32}
+                volume={overlay.sfx === 'boom' ? 0.24 : 0.14}
               />
             )}
             {overlay.type === 'impact_text' && <ImpactTextItem overlay={overlay} />}

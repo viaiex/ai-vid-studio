@@ -1,12 +1,15 @@
 """
 Runs inside a pinned Python 3.12 venv on Google Colab.
 Generates scene-locked voiceover (0ms drift) using either:
-  - Qwen3-TTS 1.7B CustomVoice (default: Aiden, with per-scene tone/voiceDirection!)
+  - Qwen3-TTS 1.7B CustomVoice (default: Aiden, with cohesive per-scene tone direction
+    + automated faster-whisper ASR quality-assurance & auto-reroll!)
   - Kokoro-82M (fast lightweight fallback)
-Then runs faster-whisper (cpu/int8) for exact word-level timestamps.
+Then saves voiceover.wav, timing.json, words.json, and tts_qa_report.json.
 """
+import difflib
 import json
 import os
+import re
 import subprocess
 import tempfile
 import numpy as np
@@ -28,38 +31,40 @@ VOICE_OVERRIDE = os.environ.get("VOICE_OVERRIDE", "").strip()
 MODEL_OVERRIDE = os.environ.get("VOICE_MODEL_OVERRIDE", "").strip().lower()
 SAMPLE_RATE = 24000
 
-# Director booth presets mapped straight into Qwen3-TTS `instruct` per scene
+# Cohesive single-booth director presets for Qwen3-TTS Aiden.
+# Designed to shift color/emphasis subtly (±15%) WITHOUT shouting, whispering,
+# theatrical gasps, or wild speed swings between cuts.
 TONE_PRESETS: dict[str, str] = {
     "hook": (
-        "High-energy, punchy YouTube cold-open hook! Speak briskly with dramatic build, "
-        "sharp emphasis on key contrasts, and an intrigued mischievous grin."
+        "Crisp, confident, upbeat American tech narrator opening a video. "
+        "Brisk steady pace, clear vocal presence, intrigued energy, no shouting."
     ),
     "punchy": (
-        "Energetic, crisp, fast-paced tech YouTuber delivery like a sharp insider. "
-        "Dynamic vocal variety, tight rhythm, zero monotony."
+        "Natural, crisp, fast-paced American tech YouTuber delivery. "
+        "Consistent conversational volume, clean rhythm, zero monotony."
     ),
     "deadpan": (
-        "Dry, deadpan comedic delivery. Calm, straight-faced understatement with crisp timing "
-        "so the absurdity of the fact lands as the punchline."
+        "Calm, wry, understated conversational delivery at normal speaking speed. "
+        "Dry humor without sighing, gasping, or slowing down."
     ),
     "sarcastic": (
-        "Amused, slightly sarcastic insider mocking corporate bureaucracy with a subtle smirk, "
-        "conversational and quick."
+        "Lightly amused, witty insider tone with a subtle smirk, "
+        "steady conversational pace and normal studio volume."
     ),
     "hype": (
-        "Excited, incredulous disbelief! Punchy enthusiastic stress on huge numbers and "
-        "breakout milestones, brisk energetic tempo."
+        "Engaged, impressed tech analyst emphasizing big numbers and milestones "
+        "with lively crisp cadence, staying smooth and controlled without yelling."
     ),
     "twist": (
-        "Sudden dramatic pivot—lean in with suspenseful intrigue, sharp contrast on the turn, "
-        "then crisp quick acceleration."
+        "Focused, intriguing pivot with clear emphasis on the turn, "
+        "steady crisp pace and consistent studio volume, no gasps or whispers."
     ),
     "takeaway": (
-        "Confident, authoritative, razor-sharp mentor energy—clear, memorable, deliberate "
-        "emphasis with a satisfying mic-drop finish."
+        "Clear, confident, grounded mentor cadence with crisp deliberate emphasis "
+        "and a clean authoritative finish."
     ),
     "neutral": (
-        "Natural, fluent, conversational American narrator at an engaging brisk pace."
+        "Natural, fluent, conversational American tech narrator at a steady brisk pace."
     ),
 }
 
@@ -68,8 +73,32 @@ def log(msg: str) -> None:
     print(f"[tts] {msg}", flush=True)
 
 
-def trim_silence(wav: np.ndarray, threshold: float = 0.0035, pad_samples: int = 2200) -> np.ndarray:
-    """Keep generous ~90ms breath tails & smooth 20ms micro-fades so sentences never slam abruptly."""
+def sanitize_for_tts(text: str) -> str:
+    """
+    Prevent known Qwen3-TTS garbling triggers before synthesis:
+    - Hyphenated single-letter acronyms like 'D-Q-N' -> 'D, Q, N'
+    - Em-dashes surrounded by no spaces -> clean comma/pause punctuation
+    """
+    cleaned = text.strip()
+    # Convert single-letter hyphen chains (e.g., D-Q-N, A-P-I) into spaced letters
+    cleaned = re.sub(
+        r"\b([A-Za-z])(?:-([A-Za-z])){1,5}\b",
+        lambda m: " ".join(m.group(0).split("-")),
+        cleaned,
+    )
+    cleaned = cleaned.replace("—", ", ").replace("–", ", ")
+    cleaned = re.sub(r"\s{2,}", " ", cleaned)
+    return cleaned
+
+
+def normalize_words(text: str) -> str:
+    text = text.lower()
+    text = re.sub(r"[^a-z0-9\s]", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def trim_silence(wav: np.ndarray, threshold: float = 0.004, pad_samples: int = 2100) -> np.ndarray:
+    """Keep clean ~85ms breath tails & smooth 20ms micro-fades so sentences never slam abruptly."""
     mask = np.abs(wav) > threshold
     if not np.any(mask):
         return wav
@@ -83,6 +112,27 @@ def trim_silence(wav: np.ndarray, threshold: float = 0.0035, pad_samples: int = 
     if fade_out > 0:
         clipped[-fade_out:] *= np.linspace(1.0, 0.0, fade_out, dtype=np.float32)
     return clipped
+
+
+def max_internal_silence_sec(wav: np.ndarray, sr: int = SAMPLE_RATE, thresh: float = 0.008) -> float:
+    """Detect awkward long mid-scene silences/gasps inside a single scene take."""
+    win = int(sr * 0.02)  # 20ms frames
+    if len(wav) < win * 5:
+        return 0.0
+    frames = np.abs(wav[: (len(wav) // win) * win]).reshape(-1, win).mean(axis=1)
+    quiet = frames < thresh
+    max_run = 0
+    cur = 0
+    # Ignore leading/trailing 250ms
+    margin = 12
+    for q in quiet[margin : max(margin, len(quiet) - margin)]:
+        if q:
+            cur += 1
+            if cur > max_run:
+                max_run = cur
+        else:
+            cur = 0
+    return max_run * 0.02
 
 
 def apply_tempo_ffmpeg(wav: np.ndarray, sr: int, speed: float) -> np.ndarray:
@@ -114,7 +164,48 @@ def resample_linear(wav: np.ndarray, orig_sr: int, target_sr: int) -> np.ndarray
     ).astype(np.float32)
 
 
-def generate_qwen3_scenes(episode: dict, voice_id: str, speed: float, base_direction: str) -> list[np.ndarray]:
+def score_take_with_whisper(
+    whisper_model: WhisperModel,
+    wav: np.ndarray,
+    expected_text: str,
+) -> tuple[float, float, float, str]:
+    """
+    Evaluate a synthesized scene clip with faster-whisper:
+    Returns (composite_score, text_similarity, words_per_sec, heard_text).
+    """
+    dur_sec = max(0.25, len(wav) / SAMPLE_RATE)
+    exp_norm = normalize_words(expected_text)
+    exp_word_count = max(1, len(exp_norm.split()))
+    wps = exp_word_count / dur_sec
+
+    wav_16k = resample_linear(wav, SAMPLE_RATE, 16000)
+    segs, _info = whisper_model.transcribe(wav_16k, word_timestamps=False, vad_filter=False)
+    heard_raw = " ".join(s.text.strip() for s in segs).strip()
+    heard_norm = normalize_words(heard_raw)
+
+    sim = difflib.SequenceMatcher(None, exp_norm, heard_norm).ratio()
+    gap_sec = max_internal_silence_sec(wav, SAMPLE_RATE)
+
+    # Penalize abnormal pace (<1.9 wps = sluggish/ASMR, >4.8 wps = rushed) or awkward internal pauses (>0.65s)
+    pace_penalty = 0.0
+    if wps < 1.9:
+        pace_penalty += min(0.35, (1.9 - wps) * 0.25)
+    elif wps > 4.8:
+        pace_penalty += min(0.35, (wps - 4.8) * 0.2)
+    if gap_sec > 0.65:
+        pace_penalty += min(0.25, (gap_sec - 0.65) * 0.35)
+
+    composite = sim - pace_penalty
+    return composite, sim, wps, heard_raw
+
+
+def generate_qwen3_scenes(
+    episode: dict,
+    voice_id: str,
+    speed: float,
+    base_direction: str,
+    whisper_model: WhisperModel,
+) -> tuple[list[np.ndarray], list[dict]]:
     from qwen_tts import Qwen3TTSModel
 
     dtype = (
@@ -131,27 +222,79 @@ def generate_qwen3_scenes(episode: dict, voice_id: str, speed: float, base_direc
     )
 
     scene_wavs: list[np.ndarray] = []
+    qa_report: list[dict] = []
     total = len(episode["scenes"])
+
     for idx, scene in enumerate(episode["scenes"]):
-        text = scene["narration"].strip()
+        raw_text = scene["narration"].strip()
+        tts_text = sanitize_for_tts(raw_text)
         tone = scene.get("tone", "punchy")
         custom_dir = (scene.get("voiceDirection") or "").strip()
         preset_dir = TONE_PRESETS.get(tone, TONE_PRESETS["punchy"])
-        instruct = custom_dir if custom_dir else f"{base_direction} {preset_dir}".strip()
-
-        log(f"  [{idx+1:02d}/{total:02d}] {scene['id']:18s} | tone={tone:9s}")
-        wavs, sr = model.generate_custom_voice(
-            text=text,
-            language="English",
-            speaker=voice_id,
-            instruct=instruct,
+        primary_instruct = custom_dir if custom_dir else f"{base_direction} {preset_dir}".strip()
+        fallback_instruct = (
+            "Natural, clear, steady American tech narrator speaking smoothly at a crisp "
+            "conversational pace with exact pronunciation and no sighs or gasps."
         )
-        wav = np.asarray(wavs[0], dtype=np.float32).squeeze()
-        wav = resample_linear(wav, int(sr), SAMPLE_RATE)
-        wav = trim_silence(wav)
-        wav = apply_tempo_ffmpeg(wav, SAMPLE_RATE, speed)
-        scene_wavs.append(wav)
-    return scene_wavs
+
+        best_wav = None
+        best_meta = None
+        max_attempts = 3
+
+        for attempt in range(1, max_attempts + 1):
+            instruct = primary_instruct if attempt == 1 else fallback_instruct
+            wavs, sr = model.generate_custom_voice(
+                text=tts_text,
+                language="English",
+                speaker=voice_id,
+                instruct=instruct,
+            )
+            wav = np.asarray(wavs[0], dtype=np.float32).squeeze()
+            wav = resample_linear(wav, int(sr), SAMPLE_RATE)
+            wav = trim_silence(wav)
+            wav = apply_tempo_ffmpeg(wav, SAMPLE_RATE, speed)
+
+            comp, sim, wps, heard = score_take_with_whisper(whisper_model, wav, tts_text)
+            gap = max_internal_silence_sec(wav, SAMPLE_RATE)
+
+            meta = {
+                "sceneId": scene["id"],
+                "tone": tone,
+                "attempt": attempt,
+                "expected": tts_text,
+                "heard": heard,
+                "similarity": round(sim, 3),
+                "wps": round(wps, 2),
+                "maxInternalSilenceSec": round(gap, 2),
+                "score": round(comp, 3),
+            }
+
+            if best_meta is None or comp > best_meta["score"]:
+                best_wav = wav
+                best_meta = meta
+
+            # Accept immediately if transcription & cadence are clean
+            if sim >= 0.80 and 1.95 <= wps <= 4.7 and gap <= 0.65:
+                break
+            else:
+                log(
+                    f"    QA reroll [{scene['id']}] attempt {attempt}: sim={sim:.2f}, wps={wps:.2f}, gap={gap:.2f}s | heard='{heard}'"
+                )
+
+        assert best_wav is not None and best_meta is not None
+        # Gentle per-scene speed nudge if a take still drifted slightly slow/fast
+        if best_meta["wps"] < 2.25:
+            nudge = min(1.14, 2.35 / max(1.4, best_meta["wps"]))
+            best_wav = apply_tempo_ffmpeg(best_wav, SAMPLE_RATE, nudge)
+            best_meta["tempoNudge"] = round(nudge, 3)
+
+        scene_wavs.append(best_wav)
+        qa_report.append(best_meta)
+        log(
+            f"  [{idx+1:02d}/{total:02d}] {scene['id']:22s} | tone={tone:9s} | sim={best_meta['similarity']:.2f} | wps={best_meta['wps']:.2f} | tries={best_meta['attempt']}"
+        )
+
+    return scene_wavs, qa_report
 
 
 def generate_kokoro_scenes(episode: dict, voice_id: str, speed: float) -> list[np.ndarray]:
@@ -163,7 +306,7 @@ def generate_kokoro_scenes(episode: dict, voice_id: str, speed: float) -> list[n
 
     scene_wavs: list[np.ndarray] = []
     for scene in episode["scenes"]:
-        text = scene["narration"].strip()
+        text = sanitize_for_tts(scene["narration"].strip())
         chunks = []
         for _gs, _ps, audio in pipeline(text, voice=voice_id, speed=speed, split_pattern=r"\n+"):
             if audio is not None and len(audio) > 0:
@@ -187,11 +330,23 @@ def main() -> None:
     speed = float(voice_cfg.get("speed", 1.08))
     base_direction = voice_cfg.get(
         "baseDirection",
-        "Speak like a sharp, charismatic American tech YouTuber with punchy dynamic energy.",
+        "Speak like a sharp, charismatic American tech YouTuber with crisp enunciation and consistent studio volume.",
     )
 
+    cpu_threads = min(8, os.cpu_count() or 4)
+    log(f"Loading faster-whisper small.en on cpu/int8 ({cpu_threads} threads) for QA & alignment...")
+    whisper_model = WhisperModel(
+        "small.en",
+        device="cpu",
+        compute_type="int8",
+        cpu_threads=cpu_threads,
+    )
+
+    qa_report: list[dict] = []
     if model_name == "qwen3":
-        scene_wavs = generate_qwen3_scenes(episode, voice_id, speed, base_direction)
+        scene_wavs, qa_report = generate_qwen3_scenes(
+            episode, voice_id, speed, base_direction, whisper_model
+        )
     else:
         scene_wavs = generate_kokoro_scenes(episode, voice_id, speed)
 
@@ -200,14 +355,14 @@ def main() -> None:
     cursor_samples = 0
 
     for idx, (scene, scene_wav) in enumerate(zip(episode["scenes"], scene_wavs)):
-        # Normalize each scene slightly so tone shifts never jump wildly in volume
+        # Tight per-scene RMS loudness matching so every beat sounds recorded in one booth session
         scene_rms = float(np.sqrt(np.mean(scene_wav ** 2))) or 1e-4
-        target_rms = 0.14
+        target_rms = 0.145
         gain = min(2.2, max(0.55, target_rms / scene_rms))
-        scene_wav = np.clip(scene_wav * gain, -0.96, 0.96)
+        scene_wav = np.clip(scene_wav * gain, -0.94, 0.94)
 
         # Natural breathing pause between sentences so listeners absorb each beat
-        pause_ms = int(scene.get("pauseAfterMs", 320))
+        pause_ms = int(scene.get("pauseAfterMs", 280))
         pause_samples = int(round((pause_ms / 1000.0) * SAMPLE_RATE))
         silence = np.zeros(pause_samples, dtype=np.float32)
 
@@ -230,7 +385,6 @@ def main() -> None:
         segments.append(scene_wav)
         segments.append(silence)
         cursor_samples = end_samples
-        log(f"  Timed [{idx+1:02d}/{len(episode['scenes']):02d}] {scene['id']:18s} -> {end_ms - start_ms} ms")
 
     full_wav = np.concatenate(segments)
     peak = float(np.max(np.abs(full_wav))) or 1.0
@@ -249,17 +403,14 @@ def main() -> None:
     with open(os.path.join(episode_dir, "timing.json"), "w", encoding="utf-8") as f:
         json.dump(timing_payload, f, indent=2)
 
+    if qa_report:
+        with open(os.path.join(episode_dir, "tts_qa_report.json"), "w", encoding="utf-8") as f:
+            json.dump(qa_report, f, indent=2)
+
     log(f"Saved voiceover.wav ({timing_payload['totalDurationMs']/1000:.2f}s) and timing.json")
 
-    cpu_threads = min(8, os.cpu_count() or 4)
-    log(f"Running faster-whisper small.en on cpu/int8 ({cpu_threads} threads)...")
+    log("Running full word-level alignment pass...")
     wav_16k = resample_linear(full_wav, SAMPLE_RATE, 16000)
-    whisper_model = WhisperModel(
-        "small.en",
-        device="cpu",
-        compute_type="int8",
-        cpu_threads=cpu_threads,
-    )
     w_segments, _info = whisper_model.transcribe(wav_16k, word_timestamps=True, vad_filter=True)
 
     words = []

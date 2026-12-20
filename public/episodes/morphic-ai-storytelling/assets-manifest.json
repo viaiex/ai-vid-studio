@@ -1,0 +1,80 @@
+{
+  "slug": "morphic-ai-storytelling",
+  "screenshots": [
+    {
+      "name": "morphic_home",
+      "url": "https://www.morphic.com",
+      "width": 1600,
+      "height": 1000,
+      "waitMs": 3000,
+      "note": "Official Morphic Studio homepage"
+    },
+    {
+      "name": "github_f2v",
+      "url": "https://github.com/morphicfilms/frames-to-video",
+      "width": 1600,
+      "height": 1150,
+      "waitMs": 2500,
+      "note": "Official open-source Wan2.2 Frames-to-Video GitHub repo"
+    },
+    {
+      "name": "hf_wan22",
+      "url": "https://huggingface.co/morphic/Wan2.2-frames-to-video",
+      "width": 1600,
+      "height": 1050,
+      "waitMs": 2500,
+      "note": "Official Hugging Face model card for Wan2.2-frames-to-video"
+    },
+    {
+      "name": "morphic_fund",
+      "url": "https://morphic.com/creator-fund",
+      "width": 1600,
+      "height": 1000,
+      "waitMs": 3000,
+      "note": "Official Morphic $1M Creator Fund page"
+    },
+    {
+      "name": "morphic_dqn_page",
+      "url": "https://morphic.com/showcase/dqn",
+      "width": 1600,
+      "height": 1000,
+      "waitMs": 3000,
+      "note": "Official Morphic DQN anime showcase page"
+    },
+    {
+      "name": "morphic_f2v_docs",
+      "url": "https://morphic.com/docs/video/frames-to-video",
+      "width": 1600,
+      "height": 1050,
+      "waitMs": 3000,
+      "note": "Official Morphic Frames-to-Video documentation"
+    },
+    {
+      "name": "anim_mag_dqn",
+      "url": "https://www.animationmagazine.net/2025/05/morphic-launches-ai-anime-dqn/",
+      "width": 1500,
+      "height": 1000,
+      "waitMs": 2500,
+      "note": "Animation Magazine press coverage of DQN AI anime"
+    }
+  ],
+  "ogScrapes": [
+    {
+      "name": "anim_mag_hero",
+      "pageUrl": "https://www.animationmagazine.net/2025/05/morphic-launches-ai-anime-dqn/",
+      "note": "Real DQN press art from Animation Magazine"
+    },
+    {
+      "name": "morphic_og",
+      "pageUrl": "https://www.morphic.com",
+      "note": "Official Morphic OG artwork"
+    }
+  ],
+  "downloads": [
+    {
+      "name": "dqn_trailer_real",
+      "url": "https://i.ytimg.com/vi/n8im0wIU7X8/maxresdefault.jpg",
+      "note": "Official HD DQN cyberpunk anime trailer frame from YouTube"
+    }
+  ]
+}

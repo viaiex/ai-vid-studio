@@ -1,41 +1,38 @@
-# Research & Data Collection Protocol
+# Research & Credible Asset Collection Protocol (v4)
 
-Great startup channels earn trust through **lethal, verifiable receipts**. Never invent a valuation, ARR number, growth curve, date, or quote.
+Great startup/tech channels earn trust through **lethal, verifiable receipts — both in facts AND on screen**. Never invent a valuation, ARR number, date, tweet, or founder face.
 
 ## 1. The 5 Research Queries to Run First
 Before writing a single line of narration, run targeted `search_web` queries covering:
-1. **The Core Metrics & Timeline:** Founding year, team size, revenue/ARR milestones, funding/valuation history, user counts.
-2. **The Incumbent / Villain:** Who owned the market before, their market cap/ARR, and why customers hated them.
-3. **The Specific Unfair Tactic:** Exact product architecture, distribution hack, pricing wedge, or growth loop (avoid generic PR fluff).
-4. **Primary Receipts (Quotes, Tweets, Blog Posts):** Exact wording from founders, competitors, or notable Hacker News / X threads with dates.
-5. **The Catch / Counter-Narrative (Beat 3 Twist):** Critics, burn rate, lawsuits, incumbent retaliation, margin squeeze, or strategic risk.
+1. **The Core Metrics & Timeline:** Founding year, founders, team size, revenue/ARR milestones, funding/valuation history, user counts.
+2. **The Incumbent / Villain:** Who owned the market before, their costs/bottlenecks, and why creators/customers were frustrated.
+3. **The Specific Technical/Product Mechanism:** Exact product UI, open-source repos, architecture, pricing wedge, or growth loop (avoid generic PR fluff).
+4. **Primary Receipts (URLs + Quotes):** Official product site, GitHub repo, Hugging Face model card, pricing page, real press coverage, real founder or critic quotes with dates.
+5. **The Catch / Counter-Narrative (Beat 3 Twist):** Critics, backlash, burn rate, incumbent retaliation, or moat risk.
 
 ## 2. Mandatory Dossier Format (`public/episodes/<slug>/research.md`)
-Every episode must have a saved `research.md` structured like this:
+Every episode must have a saved `research.md` containing:
+- **Core Paradox / Hook Angle** (plus at least 1 skeptical insider critique so Act 2 never sounds like a press release)
+- **Verified Numbers & Chart Data** (table with exact values, dates, and source URLs)
+- **Exact Quotes / Social Posts** (verbatim quotes with author, handle/publication, date, URL)
+- **The Mid-Video Twist / Catch**
+- **Real Visual Asset Targets** (exact URLs for `assets-manifest.json` screenshots, `og:image` scrapes, and press/product photos)
 
-```markdown
-# Research Dossier: <Episode Title>
-
-## Core Paradox / Hook Angle
-- One-sentence summary of the most surprising tension.
-
-## Verified Numbers & Chart Data
-| Metric | Value | Date | Source URL |
-| --- | --- | --- | --- |
-| Example ARR | $100M | Dec 2024 | https://... |
-
-## Exact Quotes / Social Posts
-- **Author (`@handle`, Date):** "Exact verified quote..." — [Source](https://...)
-
-## The Mid-Video Twist / Catch
-- What complicated the story or surprised the market?
-
-## Real URLs for Screenshots / Visual Receipts
-- https://github.com/... (repo README / stars)
-- https://... (pricing page / blog post)
+## 3. Mandatory Real Asset Collection (`assets-manifest.json`)
+Every full episode MUST create `public/episodes/<slug>/assets-manifest.json` and run:
+```powershell
+node scripts/collect_assets.mjs <slug>
 ```
 
-## 3. Hard Fact-Integrity Rules
-- **Chart Data:** Every bar in `annotated_chart` MUST come from `research.md`. If a number is reported by press rather than audited filings, label the chart subtitle `(Reported / Estimated)` and say *"reportedly"* in narration.
-- **Quotes in `real_x_post`:** Only put a real person's name & handle on a post if the quote is verbatim from a verified source. For synthesized takeaways/rules, attribute them to `@startupreport` ("Startup Playbook"), never fabricate a tweet from a real founder.
-- **Dates & Currency:** Always specify the year when citing a fast-moving metric (e.g., *"by late 2024"* instead of *"today"*).
+Target at least **5–8 real visual assets** per episode in `public/episodes/<slug>/media/real/`:
+- Official homepage / product interface screenshot (`web_evidence`)
+- GitHub repo / Hugging Face card / technical docs screenshot (`web_evidence`)
+- Press coverage / case study / pricing page screenshot (`web_evidence`)
+- Real `og:image` product stills, trailer artwork, or verified founder press photos
+
+**Visual Check Rule:** Open EVERY saved file in `media/real/` with `read_file` before wiring it into `episode.json`. Never ship a blank capture, Cloudflare gate, cookie modal, or wrong person's photo.
+
+## 4. Hard Fact-Integrity Rules
+- **Chart Data:** Every bar in `annotated_chart` MUST come from `research.md` AND carry an explicit `source` line (e.g., `"Industry TV Anime Estimates & Reported AI Studio Pipelines"`). Never ship generic or mismatched source labels.
+- **Real X Posts Only:** Only use `real_x_post` when displaying a real verified post with real numeric metrics (`replies`, `reposts`, `likes`). For distilled lessons or code snippets, use `kinetic_slam`, `flow_diagram`, or `web_evidence`.
+- **Dates & Currency:** Always specify the timeframe when citing fast-moving metrics and say *"reportedly"* for press estimates.

@@ -3,9 +3,11 @@ import type {AccentColor, SceneVisual} from '../../schema/episode';
 import {AnnotatedChart} from './AnnotatedChart';
 import {BigStat} from './BigStat';
 import {CrtComposite} from './CrtComposite';
+import {FlowDiagram} from './FlowDiagram';
 import {FullBleed} from './FullBleed';
 import {HeadlineCard} from './HeadlineCard';
 import {KineticHook} from './KineticHook';
+import {KineticSlam} from './KineticSlam';
 import {MediaCut} from './MediaCut';
 import {MetricChart} from './MetricChart';
 import {PunchTitle} from './PunchTitle';
@@ -15,13 +17,14 @@ import {RealXPost} from './RealXPost';
 import {TerminalCard} from './TerminalCard';
 import {TimelineSteps} from './TimelineSteps';
 import {VersusSplit} from './VersusSplit';
+import {WebEvidence} from './WebEvidence';
 
 export const SceneRenderer: React.FC<{
   visual: SceneVisual;
   accent?: AccentColor;
 }> = ({visual, accent}) => {
   switch (visual.type) {
-    // Fireship v2 raw primitives
+    // Fireship v2 & v4 raw/explainer primitives
     case 'full_bleed':
       return <FullBleed visual={visual} />;
     case 'raw_versus':
@@ -34,6 +37,12 @@ export const SceneRenderer: React.FC<{
       return <CrtComposite visual={visual} />;
     case 'punch_title':
       return <PunchTitle visual={visual} />;
+    case 'web_evidence':
+      return <WebEvidence visual={visual} />;
+    case 'flow_diagram':
+      return <FlowDiagram visual={visual} />;
+    case 'kinetic_slam':
+      return <KineticSlam visual={visual} />;
     // Legacy v1 cards
     case 'kinetic_hook':
       return <KineticHook visual={visual} fallbackAccent={accent} />;

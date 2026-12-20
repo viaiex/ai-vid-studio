@@ -1,0 +1,98 @@
+{
+  "slug": "morphic-ai-storytelling",
+  "collectedAt": "2026-12-20T18:12:33.577Z",
+  "items": [
+    {
+      "kind": "screenshot",
+      "name": "morphic_home",
+      "url": "https://www.morphic.com",
+      "file": "episodes/morphic-ai-storytelling/media/real/morphic_home.png",
+      "bytes": 691200,
+      "note": "Official Morphic Studio homepage",
+      "status": "ok"
+    },
+    {
+      "kind": "screenshot",
+      "name": "github_f2v",
+      "url": "https://github.com/morphicfilms/frames-to-video",
+      "file": "episodes/morphic-ai-storytelling/media/real/github_f2v.png",
+      "bytes": 117614,
+      "note": "Official open-source Wan2.2 Frames-to-Video GitHub repo",
+      "status": "ok"
+    },
+    {
+      "kind": "screenshot",
+      "name": "hf_wan22",
+      "url": "https://huggingface.co/morphic/Wan2.2-frames-to-video",
+      "file": "episodes/morphic-ai-storytelling/media/real/hf_wan22.png",
+      "bytes": 514410,
+      "note": "Official Hugging Face model card for Wan2.2-frames-to-video",
+      "status": "ok"
+    },
+    {
+      "kind": "screenshot",
+      "name": "morphic_fund",
+      "url": "https://morphic.com/creator-fund",
+      "file": "episodes/morphic-ai-storytelling/media/real/morphic_fund.png",
+      "bytes": 80890,
+      "note": "Official Morphic $1M Creator Fund page",
+      "status": "ok"
+    },
+    {
+      "kind": "screenshot",
+      "name": "morphic_dqn_page",
+      "url": "https://morphic.com/showcase/dqn",
+      "file": "episodes/morphic-ai-storytelling/media/real/morphic_dqn_page.png",
+      "bytes": 563969,
+      "note": "Official Morphic DQN anime showcase page",
+      "status": "ok"
+    },
+    {
+      "kind": "screenshot",
+      "name": "morphic_f2v_docs",
+      "url": "https://morphic.com/docs/video/frames-to-video",
+      "file": "episodes/morphic-ai-storytelling/media/real/morphic_f2v_docs.png",
+      "bytes": 316155,
+      "note": "Official Morphic Frames-to-Video documentation",
+      "status": "ok"
+    },
+    {
+      "kind": "screenshot",
+      "name": "anim_mag_dqn",
+      "url": "https://www.animationmagazine.net/2025/05/morphic-launches-ai-anime-dqn/",
+      "file": "episodes/morphic-ai-storytelling/media/real/anim_mag_dqn.png",
+      "bytes": 796692,
+      "note": "Animation Magazine press coverage of DQN AI anime",
+      "status": "ok"
+    },
+    {
+      "kind": "og_image",
+      "name": "anim_mag_hero",
+      "pageUrl": "https://www.animationmagazine.net/2025/05/morphic-launches-ai-anime-dqn/",
+      "imageUrl": "https://www.animationmagazine.net/wordpress/wp-content/uploads/DQN-sc.jpg",
+      "file": "episodes/morphic-ai-storytelling/media/real/anim_mag_hero.jpg",
+      "bytes": 38708,
+      "note": "Real DQN press art from Animation Magazine",
+      "status": "ok"
+    },
+    {
+      "kind": "og_image",
+      "name": "morphic_og",
+      "pageUrl": "https://www.morphic.com",
+      "imageUrl": "https://external-cdn.morphic.com/website-production/assets/images/og/home.avif",
+      "file": "episodes/morphic-ai-storytelling/media/real/morphic_og.png",
+      "bytes": 36467,
+      "note": "Official Morphic OG artwork",
+      "status": "ok"
+    },
+    {
+      "kind": "download",
+      "name": "dqn_trailer_real",
+      "url": "https://i.ytimg.com/vi/n8im0wIU7X8/maxresdefault.jpg",
+      "file": "episodes/morphic-ai-storytelling/media/real/dqn_trailer_real.jpg",
+      "bytes": 117964,
+      "note": "Official HD DQN cyberpunk anime trailer frame from YouTube",
+      "status": "ok"
+    }
+  ]
+}

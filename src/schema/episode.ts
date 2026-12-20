@@ -14,8 +14,10 @@ export type AccentColor = z.infer<typeof AccentColorSchema>;
 export const SfxNameSchema = z.enum([
   'whoosh',
   'pop',
+  'click',
   'thud',
   'boom',
+  'riser',
   'glitch',
   'chime',
   'ding',
@@ -160,6 +162,7 @@ export const AnnotatedChartVisualSchema = z.object({
   type: z.literal('annotated_chart'),
   title: z.string().min(1),
   yAxisLabel: z.string().optional(),
+  source: z.string().optional(),
   paperStyle: z.enum(['light', 'dark']).default('light'),
   unitPrefix: z.string().optional(),
   unitSuffix: z.string().optional(),
@@ -216,6 +219,54 @@ export const PunchTitleVisualSchema = z.object({
   headlineColor: z.string().default('#ff4f5e'),
   subline: z.string().optional(),
   reportBadge: z.boolean().default(false),
+});
+
+// ---------- Fireship v4 Evidence & Explainer Primitives ----------
+
+export const WebEvidenceVisualSchema = z.object({
+  type: z.literal('web_evidence'),
+  src: z.string().min(1),
+  urlDisplay: z.string().min(1),
+  badgeText: z.string().default('VERIFIED SOURCE'),
+  motion: z
+    .enum(['zoom_focus', 'scroll_down', 'pan_right', 'none'])
+    .default('zoom_focus'),
+  callout: z.string().optional(),
+  highlightBox: z
+    .object({
+      xPct: z.number().min(0).max(95),
+      yPct: z.number().min(0).max(95),
+      wPct: z.number().min(5).max(100),
+      hPct: z.number().min(5).max(100),
+      color: z.string().default('#facc15'),
+      label: z.string().optional(),
+    })
+    .optional(),
+});
+
+export const FlowDiagramNodeSchema = z.object({
+  step: z.string().min(1),
+  title: z.string().min(1),
+  detail: z.string().optional(),
+  accentColor: z.string().default('#facc15'),
+  image: z.string().optional(),
+});
+
+export const FlowDiagramVisualSchema = z.object({
+  type: z.literal('flow_diagram'),
+  kicker: z.string().optional(),
+  title: z.string().min(1),
+  nodes: z.array(FlowDiagramNodeSchema).min(2).max(4),
+  footerNote: z.string().optional(),
+});
+
+export const KineticSlamVisualSchema = z.object({
+  type: z.literal('kinetic_slam'),
+  kicker: z.string().optional(),
+  lines: z.array(z.string().min(1)).min(2).max(4),
+  accentLineIndex: z.number().int().min(0).max(3).default(1),
+  accentColor: z.string().default('#facc15'),
+  bgImage: z.string().optional(),
 });
 
 // ---------- Legacy v1 Deck Visuals (still supported) ----------
@@ -335,13 +386,16 @@ export const MediaCutVisualSchema = z.object({
 });
 
 export const VisualSchema = z.discriminatedUnion('type', [
-  // Fireship v2 raw primitives
+  // Fireship v2 & v4 raw/explainer primitives
   FullBleedVisualSchema,
   RawVersusVisualSchema,
   AnnotatedChartVisualSchema,
   RealXPostVisualSchema,
   CrtCompositeVisualSchema,
   PunchTitleVisualSchema,
+  WebEvidenceVisualSchema,
+  FlowDiagramVisualSchema,
+  KineticSlamVisualSchema,
   // Legacy v1 cards
   KineticHookVisualSchema,
   HeadlineCardVisualSchema,
@@ -386,6 +440,7 @@ export const SceneSchema = z.object({
   voiceDirection: z.string().optional(),
   transition: StageTransitionSchema.default('pop_in'),
   pauseAfterMs: z.number().int().min(0).max(2000).default(320),
+  musicDrop: z.boolean().default(false),
   sfx: SfxNameSchema.default('none'),
   accent: AccentColorSchema.optional(),
   visual: VisualSchema,

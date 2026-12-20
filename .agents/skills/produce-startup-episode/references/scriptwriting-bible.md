@@ -137,7 +137,7 @@ You are writing **audio**, not an article. Read every sentence out loud in your 
 ### ❌ Typical AI Script (Boring, Preachy, Dead on Arrival)
 > *"In today's rapidly evolving tech landscape, startups face immense competition from Big Tech giants. Let's dive into how Linear revolutionized project management. Jira was the dominant player, and it wasn't just popular—it was entrenched. Fast forward to 2019, when Linear's founders decided to build a faster, cleaner alternative. By focusing relentlessly on speed and design, Linear became a game-changer for engineering teams everywhere."*
 
-### ✅ The Startup Report Script (Hooked, Specific, Fun, Cut-Ready)
+### ✅ The Upgraded Script (Hooked, Specific, Fun, Cut-Ready)
 > **[Cut 1 — Full-bleed burning CRT with Jira ticket loading spinner]**
 > *"Every software engineer on earth shares one trauma: waiting four full seconds for a Jira ticket to open."*
 >
@@ -169,6 +169,6 @@ Before converting any script into `episode.json`, score it ruthlessly. **Fix eve
 5. **BUT / THEREFORE Test:** Do scenes cause each other, rather than reading like a flat timeline?
 6. **Mid-Video Twist:** Does a reversal, catch, or escalation hit between 40% and 65% of the runtime?
 7. **Comedy / Wit Check:** Are there at least 3 sharp dry jokes, deadpan translations, or vivid concrete comparisons—none of them over-explained?
-8. **Cut Velocity:** Is the average scene length **≤ 28 words (~3–6 seconds)**, with **24–38 total scenes** for a 3–4 min episode?
-9. **Visual-Word Match:** Does every single scene suggest an unmistakable visual (meme, real artifact, chart, X post, CRT screen, or B-roll)—zero "talking wallpaper" scenes?
-10. **Clean Exit:** Does the ending close the opening loop in ≤ 2 sentences without begging for likes/subscriptions?
+8. **Cut Velocity (v4 Fast-Cut Standard):** Is the average scene length **10–18 words (~3.5–5.5 seconds)** (strictly `≤ 22` avg), with **34–46 total scenes** for a 3.5–4 min episode—never 8-second static slides?
+9. **Visual-Word Match & Real Receipts:** Does every scene pair with an unmistakable visual—including at least **4–6 real screenshots/artifacts (`web_evidence`)** and **1–2 animated mechanism diagrams (`flow_diagram`)**—with zero talking wallpaper?
+10. **TTS Phonetic & Anti-PR Check:** Zero hyphenated acronyms (`D-Q-N` → write `"D Q N"`), clean phonetic spelling for tricky proper nouns, at least 1 skeptical insider jab before Act 3 so Act 2 never sounds like a press release, and a sharp ≤ 2 sentence exit closing the opening loop?

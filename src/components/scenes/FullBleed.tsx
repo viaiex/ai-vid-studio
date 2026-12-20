@@ -20,15 +20,15 @@ export const ReportBug: React.FC = () => (
   <div
     style={{
       position: 'absolute',
-      left: 52,
-      bottom: 48,
+      left: 68,
+      bottom: 64,
       padding: '10px 16px',
       border: '4px solid #ffffff',
       backgroundColor: '#0e0f14',
       display: 'flex',
       flexDirection: 'column',
       lineHeight: 0.95,
-      boxShadow: '0 12px 32px rgba(0,0,0,0.65)',
+      boxShadow: '10px 10px 0 #000000',
       zIndex: 42,
     }}
   >

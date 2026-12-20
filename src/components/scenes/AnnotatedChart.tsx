@@ -23,21 +23,23 @@ export const AnnotatedChart: React.FC<Props> = ({visual}) => {
   const muted = isLight ? '#4b5563' : '#94a3b8';
   const gridColor = isLight ? '#e5e7eb' : 'rgba(148,163,184,0.18)';
 
-  const maxVal = Math.max(...visual.bars.map((b) => b.value), 1) * 1.15;
+  const maxVal = Math.max(...visual.bars.map((b) => b.value), 1) * 1.18;
   const chartW = 1320;
-  const chartH = 660;
-  const padL = 110;
-  const padR = 40;
-  const padT = 80;
-  const padB = 110;
+  const chartH = 610;
+  // Generous left gutter (175px) so Y-axis title and formatted tick labels NEVER collide
+  const padL = 175;
+  const padR = 44;
+  const padT = 68;
+  const padB = 108;
   const innerW = chartW - padL - padR;
   const innerH = chartH - padT - padB;
 
   const fmt = (v: number) =>
     `${visual.unitPrefix ?? ''}${v.toLocaleString('en-US')}${visual.unitSuffix ?? ''}`;
 
-  const driftScale = 1 + Math.min(0.05, (frame / Math.max(1, durationInFrames)) * 0.05);
-  const driftTilt = Math.sin(frame / 36) * 0.45;
+  const driftScale =
+    1 + Math.min(0.035, (frame / Math.max(1, durationInFrames)) * 0.035);
+  const driftTilt = Math.sin(frame / 42) * 0.35;
 
   return (
     <AbsoluteFill
@@ -45,17 +47,18 @@ export const AnnotatedChart: React.FC<Props> = ({visual}) => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
+        padding: '72px 72px 64px',
       }}
     >
-      {/* Authentic matplotlib / paper benchmark sheet floating on dark canvas */}
+      {/* Sharp neo-brutalist benchmark paper sheet with clear safe-zone margins */}
       <div
         style={{
           width: 1460,
-          height: 940,
+          height: 880,
           backgroundColor: paperBg,
           borderRadius: 0,
           border: '5px solid #000000',
-          padding: '44px 64px',
+          padding: '38px 54px 32px',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
@@ -63,13 +66,16 @@ export const AnnotatedChart: React.FC<Props> = ({visual}) => {
           transform: `scale(${driftScale}) rotate(${driftTilt}deg)`,
         }}
       >
+        {/* Left-aligned title constrained to 74% width so top-right stat blocks NEVER collide */}
         <div
           style={{
             fontFamily: FONTS.sans,
-            fontSize: 42,
-            fontWeight: 700,
+            fontSize: 38,
+            fontWeight: 800,
             color: fg,
-            textAlign: 'center',
+            textAlign: 'left',
+            maxWidth: '74%',
+            lineHeight: 1.12,
             letterSpacing: '-0.02em',
           }}
         >
@@ -110,12 +116,12 @@ export const AnnotatedChart: React.FC<Props> = ({visual}) => {
                   strokeWidth={2}
                 />
                 <text
-                  x={padL - 18}
-                  y={y + 8}
+                  x={padL - 16}
+                  y={y + 7}
                   textAnchor="end"
                   fill={muted}
                   fontFamily={FONTS.mono}
-                  fontSize={22}
+                  fontSize={20}
                 >
                   {fmt(tickVal)}
                 </text>
@@ -124,7 +130,14 @@ export const AnnotatedChart: React.FC<Props> = ({visual}) => {
           })}
 
           {/* Y axis & X axis lines */}
-          <line x1={padL} x2={padL} y1={padT} y2={padT + innerH} stroke={muted} strokeWidth={2.5} />
+          <line
+            x1={padL}
+            x2={padL}
+            y1={padT}
+            y2={padT + innerH}
+            stroke={muted}
+            strokeWidth={2.5}
+          />
           <line
             x1={padL}
             x2={chartW - padR}
@@ -134,16 +147,17 @@ export const AnnotatedChart: React.FC<Props> = ({visual}) => {
             strokeWidth={2.5}
           />
 
+          {/* Y-axis label safely pinned in the far-left gutter (x=24) away from tick text */}
           {visual.yAxisLabel && (
             <text
-              x={22}
+              x={24}
               y={padT + innerH / 2}
               textAnchor="middle"
               fill={fg}
               fontFamily={FONTS.sans}
-              fontSize={24}
+              fontSize={22}
               fontWeight={700}
-              transform={`rotate(-90 22 ${padT + innerH / 2})`}
+              transform={`rotate(-90 24 ${padT + innerH / 2})`}
             >
               {visual.yAxisLabel}
             </text>
@@ -156,17 +170,17 @@ export const AnnotatedChart: React.FC<Props> = ({visual}) => {
               config: {damping: 16, stiffness: 240, mass: 0.7},
             });
             const slotW = innerW / visual.bars.length;
-            const barW = Math.min(130, slotW * 0.62);
+            const barW = Math.min(132, slotW * 0.6);
             const x = padL + slotW * idx + (slotW - barW) / 2;
             const targetH = (bar.value / maxVal) * innerH;
-            const h = Math.max(4, targetH * grow);
+            const h = Math.max(6, targetH * grow);
             const y = padT + innerH - h;
             const fill = bar.striped
               ? 'url(#diag-stripe)'
               : bar.color ?? (isLight ? '#cbd5e1' : '#475569');
 
             return (
-              <g key={bar.label}>
+              <g key={`${bar.label}-${bar.sublabel ?? idx}`}>
                 <rect x={x} y={y} width={barW} height={h} fill={fill} />
                 <text
                   x={x + barW / 2}
@@ -186,7 +200,7 @@ export const AnnotatedChart: React.FC<Props> = ({visual}) => {
                   textAnchor="middle"
                   fill={fg}
                   fontFamily={FONTS.sans}
-                  fontSize={25}
+                  fontSize={24}
                   fontWeight={700}
                 >
                   {bar.label}
@@ -198,7 +212,7 @@ export const AnnotatedChart: React.FC<Props> = ({visual}) => {
                     textAnchor="middle"
                     fill={muted}
                     fontFamily={FONTS.sans}
-                    fontSize={20}
+                    fontSize={19}
                     fontStyle="italic"
                   >
                     {bar.sublabel}
@@ -209,16 +223,18 @@ export const AnnotatedChart: React.FC<Props> = ({visual}) => {
           })}
         </svg>
 
-        <div
-          style={{
-            fontFamily: FONTS.mono,
-            fontSize: 18,
-            color: muted,
-            textAlign: 'right',
-          }}
-        >
-          Source: Public Startup Benchmarks & Reported ARR Milestones
-        </div>
+        {visual.source && (
+          <div
+            style={{
+              fontFamily: FONTS.mono,
+              fontSize: 18,
+              color: muted,
+              textAlign: 'right',
+            }}
+          >
+            Source: {visual.source}
+          </div>
+        )}
       </div>
     </AbsoluteFill>
   );

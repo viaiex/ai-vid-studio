@@ -60,15 +60,26 @@ export const LivingStageBackdrop: React.FC = () => {
 };
 
 /**
- * Gives every Fireship scene the physical "shifting on a dark canvas" feel:
- * snappy spring whip-in / pop-in / zoom-punch entrance + crisp slide-out exit
- * right before the next cut takes the stage.
+ * Physical "shifting on a dark canvas" stage transition with ZERO black-flash gaps:
+ * - Incoming scene snaps in at full visibility within 2 frames (never fading from blank black).
+ * - Outgoing scene stays fully opaque until the overlap tail, then slides cleanly behind the
+ *   next incoming scene as it takes the stage.
  */
 export const StageTransition: React.FC<{
   transition: StageTransitionType;
   durationInFrames: number;
+  overlapFrames?: number;
+  isFirstScene?: boolean;
+  isLastScene?: boolean;
   children: React.ReactNode;
-}> = ({transition, durationInFrames, children}) => {
+}> = ({
+  transition,
+  durationInFrames,
+  overlapFrames = 5,
+  isFirstScene = false,
+  isLastScene = false,
+  children,
+}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
 
@@ -79,40 +90,50 @@ export const StageTransition: React.FC<{
   const enter = spring({
     frame,
     fps,
-    config: {damping: 16, stiffness: 280, mass: 0.62},
+    config: {damping: 17, stiffness: 320, mass: 0.56},
   });
 
-  const exitWindow = 6;
+  // Exit only occurs during the overlap window where the next scene is already entering above us
+  const exitWindow = isLastScene ? 0 : Math.max(0, overlapFrames);
   const exitStart = Math.max(1, durationInFrames - exitWindow);
-  const exitProgress = interpolate(
-    frame,
-    [exitStart, durationInFrames],
-    [0, 1],
-    {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}
-  );
+  const exitProgress =
+    exitWindow > 0
+      ? interpolate(frame, [exitStart, durationInFrames], [0, 1], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+        })
+      : 0;
+
+  // First scene starts visible right away (no dark frame 0); subsequent scenes snap to 1 in 2 frames
+  const enterOpacity = isFirstScene
+    ? 1
+    : interpolate(frame, [0, 2], [0.65, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      });
+  const exitOpacity = exitWindow > 0 ? 1 - exitProgress * 0.45 : 1;
 
   let transform = 'none';
-  let opacity = Math.min(1, enter * 2.2) * (1 - exitProgress * 0.75);
 
   if (transition === 'whip_left') {
-    const inX = interpolate(enter, [0, 1], [160, 0]);
-    const outX = interpolate(exitProgress, [0, 1], [0, -110]);
-    const scale = interpolate(enter, [0, 1], [0.95, 1]);
+    const inX = interpolate(enter, [0, 1], [150, 0]);
+    const outX = interpolate(exitProgress, [0, 1], [0, -140]);
+    const scale = interpolate(enter, [0, 1], [0.96, 1]);
     transform = `translate3d(${inX + outX}px, 0, 0) scale(${scale})`;
   } else if (transition === 'whip_up') {
-    const inY = interpolate(enter, [0, 1], [120, 0]);
-    const outY = interpolate(exitProgress, [0, 1], [0, -80]);
-    const scale = interpolate(enter, [0, 1], [0.95, 1]);
+    const inY = interpolate(enter, [0, 1], [110, 0]);
+    const outY = interpolate(exitProgress, [0, 1], [0, -90]);
+    const scale = interpolate(enter, [0, 1], [0.96, 1]);
     transform = `translate3d(0, ${inY + outY}px, 0) scale(${scale})`;
   } else if (transition === 'zoom_punch') {
-    const inS = interpolate(enter, [0, 1], [1.14, 1]);
-    const outS = interpolate(exitProgress, [0, 1], [1, 0.94]);
+    const inS = interpolate(enter, [0, 1], [1.11, 1]);
+    const outS = interpolate(exitProgress, [0, 1], [1, 0.95]);
     transform = `scale(${inS * outS})`;
   } else {
     // pop_in (tactile floating stage card pop)
-    const inS = interpolate(enter, [0, 1], [0.91, 1]);
+    const inS = interpolate(enter, [0, 1], [0.93, 1]);
     const outS = interpolate(exitProgress, [0, 1], [1, 0.96]);
-    const inY = interpolate(enter, [0, 1], [36, 0]);
+    const inY = interpolate(enter, [0, 1], [30, 0]);
     transform = `translate3d(0, ${inY}px, 0) scale(${inS * outS})`;
   }
 
@@ -120,7 +141,7 @@ export const StageTransition: React.FC<{
     <AbsoluteFill
       style={{
         transform,
-        opacity: Math.max(0, Math.min(1, opacity)),
+        opacity: Math.max(0, Math.min(1, enterOpacity * exitOpacity)),
         willChange: 'transform, opacity',
       }}
     >
