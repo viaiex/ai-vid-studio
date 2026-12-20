@@ -1,11 +1,17 @@
 import React from 'react';
 import type {AccentColor, SceneVisual} from '../../schema/episode';
+import {AnnotatedChart} from './AnnotatedChart';
 import {BigStat} from './BigStat';
+import {CrtComposite} from './CrtComposite';
+import {FullBleed} from './FullBleed';
 import {HeadlineCard} from './HeadlineCard';
 import {KineticHook} from './KineticHook';
 import {MediaCut} from './MediaCut';
 import {MetricChart} from './MetricChart';
+import {PunchTitle} from './PunchTitle';
 import {QuoteCard} from './QuoteCard';
+import {RawVersus} from './RawVersus';
+import {RealXPost} from './RealXPost';
 import {TerminalCard} from './TerminalCard';
 import {TimelineSteps} from './TimelineSteps';
 import {VersusSplit} from './VersusSplit';
@@ -15,6 +21,20 @@ export const SceneRenderer: React.FC<{
   accent?: AccentColor;
 }> = ({visual, accent}) => {
   switch (visual.type) {
+    // Fireship v2 raw primitives
+    case 'full_bleed':
+      return <FullBleed visual={visual} />;
+    case 'raw_versus':
+      return <RawVersus visual={visual} />;
+    case 'annotated_chart':
+      return <AnnotatedChart visual={visual} />;
+    case 'real_x_post':
+      return <RealXPost visual={visual} />;
+    case 'crt_composite':
+      return <CrtComposite visual={visual} />;
+    case 'punch_title':
+      return <PunchTitle visual={visual} />;
+    // Legacy v1 cards
     case 'kinetic_hook':
       return <KineticHook visual={visual} fallbackAccent={accent} />;
     case 'headline_card':

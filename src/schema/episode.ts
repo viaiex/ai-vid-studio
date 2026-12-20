@@ -15,12 +15,167 @@ export const SfxNameSchema = z.enum([
   'whoosh',
   'pop',
   'thud',
+  'boom',
   'glitch',
   'chime',
+  'ding',
+  'scratch',
   'none',
 ]);
 
 export type SfxName = z.infer<typeof SfxNameSchema>;
+
+// ---------- Fireship v2 Timed Overlays ----------
+
+export const ImpactTextOverlaySchema = z.object({
+  type: z.literal('impact_text'),
+  text: z.string().min(1),
+  delayFrac: z.number().min(0).max(0.95).default(0),
+  position: z
+    .enum(['top', 'center', 'bottom', 'upper-right', 'lower-left', 'lower-right'])
+    .default('bottom'),
+  color: z.string().default('#ffffff'),
+  size: z.enum(['sm', 'md', 'lg', 'xl']).default('lg'),
+  rotateDeg: z.number().min(-25).max(25).default(0),
+  sfx: SfxNameSchema.default('none'),
+});
+
+export const TapeBannerOverlaySchema = z.object({
+  type: z.literal('tape_banner'),
+  text: z.string().min(1),
+  delayFrac: z.number().min(0).max(0.95).default(0.1),
+  yPct: z.number().min(8).max(90).default(24),
+  rotateDeg: z.number().min(-15).max(15).default(-2.6),
+  bgColor: z.string().default('#ff5c6c'),
+  textColor: z.string().default('#0b0d12'),
+  sfx: SfxNameSchema.default('none'),
+});
+
+export const HandArrowOverlaySchema = z.object({
+  type: z.literal('hand_arrow'),
+  delayFrac: z.number().min(0).max(0.95).default(0.35),
+  fromX: z.number().min(0).max(1920),
+  fromY: z.number().min(0).max(1080),
+  toX: z.number().min(0).max(1920),
+  toY: z.number().min(0).max(1080),
+  curveX: z.number().min(0).max(1920),
+  curveY: z.number().min(0).max(1080),
+  color: z.string().default('#ffffff'),
+  sfx: SfxNameSchema.default('none'),
+});
+
+export const StickerOverlaySchema = z.object({
+  type: z.literal('sticker'),
+  src: z.string().min(1),
+  delayFrac: z.number().min(0).max(0.95).default(0.15),
+  xPct: z.number().min(0).max(100),
+  yPct: z.number().min(0).max(100),
+  widthPx: z.number().min(60).max(1200).default(320),
+  rotateDeg: z.number().min(-35).max(35).default(0),
+  label: z.string().optional(),
+  sfx: SfxNameSchema.default('none'),
+});
+
+export const OverlaySchema = z.discriminatedUnion('type', [
+  ImpactTextOverlaySchema,
+  TapeBannerOverlaySchema,
+  HandArrowOverlaySchema,
+  StickerOverlaySchema,
+]);
+
+export type SceneOverlay = z.infer<typeof OverlaySchema>;
+
+// ---------- Fireship v2 Raw Visual Scene Types ----------
+
+export const FullBleedVisualSchema = z.object({
+  type: z.literal('full_bleed'),
+  src: z.string().min(1),
+  mediaType: z.enum(['image', 'video']).default('image'),
+  motion: z
+    .enum(['zoom_in', 'zoom_out', 'shake', 'pan_left', 'pan_right', 'none'])
+    .default('zoom_in'),
+  dim: z.number().min(0).max(0.85).default(0),
+  reportBadge: z.boolean().default(false),
+});
+
+export const RawVersusSideSchema = z.object({
+  image: z.string().min(1),
+  kicker: z.string().optional(),
+  title: z.string().min(1),
+  subtitle: z.string().optional(),
+  titleColor: z.string().default('#ffffff'),
+});
+
+export const RawVersusVisualSchema = z.object({
+  type: z.literal('raw_versus'),
+  left: RawVersusSideSchema,
+  right: RawVersusSideSchema,
+  revealRightFrac: z.number().min(0).max(0.8).default(0.35),
+});
+
+export const AnnotatedChartVisualSchema = z.object({
+  type: z.literal('annotated_chart'),
+  title: z.string().min(1),
+  yAxisLabel: z.string().optional(),
+  paperStyle: z.enum(['light', 'dark']).default('light'),
+  unitPrefix: z.string().optional(),
+  unitSuffix: z.string().optional(),
+  bars: z
+    .array(
+      z.object({
+        label: z.string().min(1),
+        sublabel: z.string().optional(),
+        value: z.number(),
+        color: z.string().optional(),
+        striped: z.boolean().optional(),
+      })
+    )
+    .min(2)
+    .max(8),
+});
+
+export const RealXPostVisualSchema = z.object({
+  type: z.literal('real_x_post'),
+  author: z.string().min(1),
+  handle: z.string().min(1),
+  avatarColor: z.string().default('#38bdf8'),
+  verified: z.boolean().default(true),
+  body: z.string().min(1),
+  highlightPhrase: z.string().optional(),
+  timestamp: z.string().default('9:10 AM · Jan 25, 2025'),
+  views: z.string().default('2.4M Views'),
+  replies: z.string().default('2K'),
+  reposts: z.string().default('1.6K'),
+  likes: z.string().default('14K'),
+  bookmarks: z.string().default('1.9K'),
+});
+
+export const CrtCompositeVisualSchema = z.object({
+  type: z.literal('crt_composite'),
+  frameImage: z.string().min(1),
+  windowTitle: z.string().min(1),
+  screenLines: z
+    .array(
+      z.object({
+        text: z.string(),
+        color: z.string().optional(),
+      })
+    )
+    .min(1)
+    .max(12),
+});
+
+export const PunchTitleVisualSchema = z.object({
+  type: z.literal('punch_title'),
+  heroImage: z.string().optional(),
+  kicker: z.string().optional(),
+  headline: z.string().min(1),
+  headlineColor: z.string().default('#ff4f5e'),
+  subline: z.string().optional(),
+  reportBadge: z.boolean().default(false),
+});
+
+// ---------- Legacy v1 Deck Visuals (still supported) ----------
 
 export const KineticHookVisualSchema = z.object({
   type: z.literal('kinetic_hook'),
@@ -137,6 +292,14 @@ export const MediaCutVisualSchema = z.object({
 });
 
 export const VisualSchema = z.discriminatedUnion('type', [
+  // Fireship v2 raw primitives
+  FullBleedVisualSchema,
+  RawVersusVisualSchema,
+  AnnotatedChartVisualSchema,
+  RealXPostVisualSchema,
+  CrtCompositeVisualSchema,
+  PunchTitleVisualSchema,
+  // Legacy v1 cards
   KineticHookVisualSchema,
   HeadlineCardVisualSchema,
   BigStatVisualSchema,
@@ -153,10 +316,11 @@ export type SceneVisual = z.infer<typeof VisualSchema>;
 export const SceneSchema = z.object({
   id: z.string().regex(/^[a-z0-9_-]+$/i, 'Scene id must be alphanumeric/hyphen/underscore'),
   narration: z.string().min(1),
-  pauseAfterMs: z.number().int().min(0).max(2000).default(180),
-  sfx: SfxNameSchema.default('whoosh'),
+  pauseAfterMs: z.number().int().min(0).max(2000).default(110),
+  sfx: SfxNameSchema.default('none'),
   accent: AccentColorSchema.optional(),
   visual: VisualSchema,
+  overlays: z.array(OverlaySchema).default([]),
 });
 
 export type Scene = z.infer<typeof SceneSchema>;
@@ -164,27 +328,29 @@ export type Scene = z.infer<typeof SceneSchema>;
 export const EpisodeSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/, 'Slug must be lowercase kebab-case'),
   title: z.string().min(1),
-  channelTag: z.string().default('STARTUP REPORT'),
+  style: z.enum(['fireship', 'deck']).default('fireship'),
+  showCaptions: z.boolean().default(false),
+  channelTag: z.string().default('THE STARTUP REPORT'),
   fps: z.number().int().min(24).max(60).default(30),
   voice: z
     .object({
       model: z.literal('kokoro').default('kokoro'),
       voiceId: z.string().default('am_michael'),
-      speed: z.number().min(0.75).max(1.4).default(1.08),
+      speed: z.number().min(0.75).max(1.4).default(1.12),
     })
     .default({
       model: 'kokoro',
       voiceId: 'am_michael',
-      speed: 1.08,
+      speed: 1.12,
     }),
   music: z
     .object({
       track: z.string().default('dark-pulse.wav'),
-      volume: z.number().min(0).max(0.5).default(0.11),
+      volume: z.number().min(0).max(0.5).default(0.08),
     })
     .default({
       track: 'dark-pulse.wav',
-      volume: 0.11,
+      volume: 0.08,
     }),
   scenes: z.array(SceneSchema).min(1),
 });
@@ -225,18 +391,14 @@ export const WordsFileSchema = z.object({
 
 export type WordsFile = z.infer<typeof WordsFileSchema>;
 
-/**
- * Deterministic fallback timing estimator (~165 WPM) used for instant local
- * visual previews before Google Colab generates real Kokoro WAV durations.
- */
 export function estimateTimingFromEpisode(episode: Episode): TimingFile {
-  const wordsPerMinute = 165 * episode.voice.speed;
+  const wordsPerMinute = 170 * episode.voice.speed;
   const msPerWord = 60000 / wordsPerMinute;
 
   let cursorMs = 0;
   const scenes: SceneTiming[] = episode.scenes.map((scene) => {
-    const wordCount = Math.max(3, scene.narration.trim().split(/\s+/).length);
-    const speechDurationMs = Math.max(1800, Math.round(wordCount * msPerWord));
+    const wordCount = Math.max(2, scene.narration.trim().split(/\s+/).length);
+    const speechDurationMs = Math.max(1300, Math.round(wordCount * msPerWord));
     const startMs = cursorMs;
     const speechEndMs = startMs + speechDurationMs;
     const endMs = speechEndMs + scene.pauseAfterMs;
@@ -260,10 +422,6 @@ export function estimateTimingFromEpisode(episode: Episode): TimingFile {
   };
 }
 
-/**
- * Fallback word timestamps synthesized evenly across each scene's speech window
- * so captions work smoothly in local preview even before Whisper runs in Colab.
- */
 export function estimateWordsFromTiming(
   episode: Episode,
   timing: TimingFile

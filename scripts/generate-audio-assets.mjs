@@ -133,6 +133,55 @@ function generateChime() {
   return out;
 }
 
+function generateBoom() {
+  // Iconic Fireship vine-boom-style cinematic sub drop
+  const dur = 0.65;
+  const len = Math.floor(SAMPLE_RATE * dur);
+  const out = new Float32Array(len);
+  let phase = 0;
+
+  for (let i = 0; i < len; i++) {
+    const t = i / SAMPLE_RATE;
+    const env = Math.min(1, t / 0.008) * Math.exp(-t * 4.8);
+    const freq = 38 + 95 * Math.exp(-t * 14);
+    phase += (2 * Math.PI * freq) / SAMPLE_RATE;
+    const body = Math.sin(phase) * 0.9 + Math.sin(phase * 2.0) * 0.25;
+    out[i] = Math.tanh(body * 1.9) * env * 0.92;
+  }
+  return out;
+}
+
+function generateDing() {
+  const dur = 0.35;
+  const len = Math.floor(SAMPLE_RATE * dur);
+  const out = new Float32Array(len);
+
+  for (let i = 0; i < len; i++) {
+    const t = i / SAMPLE_RATE;
+    const env = Math.min(1, t / 0.004) * Math.exp(-t * 9.5);
+    const s = Math.sin(2 * Math.PI * 1318.5 * t) * 0.7 + Math.sin(2 * Math.PI * 2637 * t) * 0.25;
+    out[i] = s * env * 0.75;
+  }
+  return out;
+}
+
+function generateScratch() {
+  const dur = 0.28;
+  const len = Math.floor(SAMPLE_RATE * dur);
+  const out = new Float32Array(len);
+  const rand = createRng(909);
+  let phase = 0;
+
+  for (let i = 0; i < len; i++) {
+    const t = i / len;
+    const env = Math.sin(Math.PI * t) ** 0.7;
+    const freq = 900 - 750 * t + Math.sin(t * 24) * 180;
+    phase += (2 * Math.PI * Math.max(80, freq)) / SAMPLE_RATE;
+    out[i] = (Math.sin(phase) * 0.5 + rand() * 0.35) * env * 0.65;
+  }
+  return out;
+}
+
 function generateDarkPulseBed() {
   // Clean 8-second seamless loop at 120 BPM (16 beats) in D minor
   const dur = 8.0;
@@ -188,8 +237,11 @@ const musicDir = path.join(root, 'public', 'music');
 writeWav(path.join(sfxDir, 'whoosh.wav'), generateWhoosh());
 writeWav(path.join(sfxDir, 'pop.wav'), generatePop());
 writeWav(path.join(sfxDir, 'thud.wav'), generateThud());
+writeWav(path.join(sfxDir, 'boom.wav'), generateBoom());
 writeWav(path.join(sfxDir, 'glitch.wav'), generateGlitch());
 writeWav(path.join(sfxDir, 'chime.wav'), generateChime());
+writeWav(path.join(sfxDir, 'ding.wav'), generateDing());
+writeWav(path.join(sfxDir, 'scratch.wav'), generateScratch());
 writeWav(path.join(musicDir, 'dark-pulse.wav'), generateDarkPulseBed());
 
-console.log('Generated SFX (whoosh, pop, thud, glitch, chime) and music/dark-pulse.wav');
+console.log('Generated SFX (whoosh, pop, thud, boom, glitch, chime, ding, scratch) and music/dark-pulse.wav');

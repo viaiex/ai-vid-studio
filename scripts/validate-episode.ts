@@ -37,9 +37,17 @@ if (episode.slug !== slug) {
   process.exit(1);
 }
 
-// Ensure unique scene IDs and verify any media_cut file paths exist
 const seenIds = new Set<string>();
 const errors: string[] = [];
+const usedSfx = new Set<string>();
+
+function checkPublicAsset(relPath: string, context: string) {
+  if (relPath.startsWith('http://') || relPath.startsWith('https://')) return;
+  const full = path.join(rootDir, 'public', relPath.replace(/^\/+/, ''));
+  if (!fs.existsSync(full)) {
+    errors.push(`${context} references missing asset: public/${relPath}`);
+  }
+}
 
 for (const scene of episode.scenes) {
   if (seenIds.has(scene.id)) {
@@ -47,38 +55,36 @@ for (const scene of episode.scenes) {
   }
   seenIds.add(scene.id);
 
-  if (scene.visual.type === 'media_cut') {
-    const mediaPath = path.join(rootDir, 'public', scene.visual.src.replace(/^\/+/, ''));
-    if (!fs.existsSync(mediaPath)) {
-      errors.push(
-        `Scene "${scene.id}" references missing media asset: public/${scene.visual.src}`
-      );
+  if (scene.sfx !== 'none') usedSfx.add(scene.sfx);
+
+  const v = scene.visual;
+  if (v.type === 'media_cut' || v.type === 'full_bleed') {
+    checkPublicAsset(v.src, `Scene "${scene.id}"`);
+  } else if (v.type === 'raw_versus') {
+    checkPublicAsset(v.left.image, `Scene "${scene.id}" (left)`);
+    checkPublicAsset(v.right.image, `Scene "${scene.id}" (right)`);
+  } else if (v.type === 'crt_composite') {
+    checkPublicAsset(v.frameImage, `Scene "${scene.id}" (frameImage)`);
+  } else if (v.type === 'punch_title' && v.heroImage) {
+    checkPublicAsset(v.heroImage, `Scene "${scene.id}" (heroImage)`);
+  }
+
+  for (const overlay of scene.overlays) {
+    if (overlay.sfx !== 'none') usedSfx.add(overlay.sfx);
+    if (overlay.type === 'sticker') {
+      checkPublicAsset(overlay.src, `Scene "${scene.id}" sticker`);
     }
   }
 }
 
-// Verify background music file exists
-const musicPath = path.join(rootDir, 'public', 'music', episode.music.track);
-if (!fs.existsSync(musicPath)) {
-  errors.push(
-    `Missing music track: public/music/${episode.music.track} (run "npm run gen:audio" first)`
-  );
+if (episode.music.volume > 0) {
+  checkPublicAsset(`music/${episode.music.track}`, 'Episode music');
 }
 
-// Verify SFX files used in scenes exist
-const usedSfx = new Set(
-  episode.scenes.map((s) => s.sfx).filter((s) => s !== 'none')
-);
 for (const sfx of usedSfx) {
-  const sfxPath = path.join(rootDir, 'public', 'sfx', `${sfx}.wav`);
-  if (!fs.existsSync(sfxPath)) {
-    errors.push(
-      `Missing SFX file: public/sfx/${sfx}.wav (run "npm run gen:audio" first)`
-    );
-  }
+  checkPublicAsset(`sfx/${sfx}.wav`, `SFX "${sfx}"`);
 }
 
-// Validate optional timing.json and words.json if present
 const timingPath = path.join(episodeDir, 'timing.json');
 let totalSeconds = 0;
 let timingSource = 'estimated';
@@ -126,10 +132,12 @@ const wordCount = episode.scenes.reduce(
   (acc, s) => acc + s.narration.trim().split(/\s+/).filter(Boolean).length,
   0
 );
+const avgSecPerScene = totalSeconds / episode.scenes.length;
 
 console.log(`OK: Episode "${episode.slug}" passed all checks.`);
+console.log(`  Style:    ${episode.style} (captions: ${episode.showCaptions ? 'on' : 'off'})`);
 console.log(`  Title:    ${episode.title}`);
-console.log(`  Scenes:   ${episode.scenes.length}`);
+console.log(`  Scenes:   ${episode.scenes.length} (avg ${avgSecPerScene.toFixed(1)}s/cut)`);
 console.log(`  Words:    ${wordCount}`);
 console.log(`  Duration: ${totalSeconds.toFixed(1)}s (${timingSource})`);
 console.log(`  Voice:    ${episode.voice.model}/${episode.voice.voiceId} @ ${episode.voice.speed}x`);

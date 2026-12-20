@@ -17,6 +17,7 @@ import type {
 } from './schema/episode';
 import {BackgroundCanvas} from './components/BackgroundCanvas';
 import {CaptionsOverlay} from './components/CaptionsOverlay';
+import {OverlaysLayer} from './components/OverlaysLayer';
 import {SceneTransition} from './components/SceneTransition';
 import {SceneRenderer} from './components/scenes/SceneRenderer';
 
@@ -36,6 +37,15 @@ type ScheduledScene = {
   accent?: AccentColor;
 };
 
+const RAW_SCENE_TYPES = new Set([
+  'full_bleed',
+  'raw_versus',
+  'annotated_chart',
+  'real_x_post',
+  'crt_composite',
+  'punch_title',
+]);
+
 export const EpisodeVideo: React.FC<EpisodeVideoProps> = ({
   episode,
   timing,
@@ -54,12 +64,12 @@ export const EpisodeVideo: React.FC<EpisodeVideoProps> = ({
         startMs: index * 3000,
         endMs: (index + 1) * 3000,
         durationMs: 3000,
-        speechEndMs: (index + 1) * 3000 - 180,
+        speechEndMs: (index + 1) * 3000 - 110,
       };
 
       const fromFrame = Math.round((t.startMs / 1000) * fps);
       const nextEndFrame = Math.round((t.endMs / 1000) * fps);
-      const durFrames = Math.max(15, nextEndFrame - fromFrame);
+      const durFrames = Math.max(12, nextEndFrame - fromFrame);
       const visualAccent =
         'accent' in scene.visual ? scene.visual.accent : undefined;
 
@@ -78,7 +88,7 @@ export const EpisodeVideo: React.FC<EpisodeVideoProps> = ({
     return (
       <AbsoluteFill
         style={{
-          backgroundColor: '#090b10',
+          backgroundColor: '#111216',
           color: '#f8fafc',
           display: 'flex',
           alignItems: 'center',
@@ -92,7 +102,6 @@ export const EpisodeVideo: React.FC<EpisodeVideoProps> = ({
     );
   }
 
-  // Find currently active scene for top HUD counter & ambient accent glow
   let activeIdx = 0;
   for (let i = 0; i < scheduled.length; i++) {
     if (frame >= scheduled[i].fromFrame) {
@@ -100,6 +109,7 @@ export const EpisodeVideo: React.FC<EpisodeVideoProps> = ({
     }
   }
   const activeScene = scheduled[activeIdx] ?? scheduled[0];
+  const isFireshipMode = episode.style === 'fireship';
 
   const musicVolume = (f: number) => {
     const base = episode.music.volume;
@@ -109,7 +119,7 @@ export const EpisodeVideo: React.FC<EpisodeVideoProps> = ({
     });
     const fadeOut = interpolate(
       f,
-      [Math.max(0, durationInFrames - fps * 1.5), durationInFrames],
+      [Math.max(0, durationInFrames - fps * 1.2), durationInFrames],
       [base, 0],
       {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}
     );
@@ -117,17 +127,19 @@ export const EpisodeVideo: React.FC<EpisodeVideoProps> = ({
   };
 
   return (
-    <AbsoluteFill>
-      {/* Background canvas & HUD */}
-      <BackgroundCanvas
-        accent={activeScene?.accent}
-        channelTag={episode.channelTag}
-        episodeTitle={episode.title}
-        sceneIndex={activeIdx}
-        totalScenes={scheduled.length}
-      />
+    <AbsoluteFill style={{backgroundColor: '#111216'}}>
+      {/* Deck chrome only in legacy deck mode; Fireship mode is raw & full-bleed */}
+      {!isFireshipMode && (
+        <BackgroundCanvas
+          accent={activeScene?.accent}
+          channelTag={episode.channelTag}
+          episodeTitle={episode.title}
+          sceneIndex={activeIdx}
+          totalScenes={scheduled.length}
+        />
+      )}
 
-      {/* Background ambient synthwave/lo-fi music bed */}
+      {/* Subtle looping background music bed */}
       {episode.music.volume > 0 && (
         <Audio
           src={staticFile(`music/${episode.music.track}`)}
@@ -136,7 +148,7 @@ export const EpisodeVideo: React.FC<EpisodeVideoProps> = ({
         />
       )}
 
-      {/* Master Voiceover (added automatically once Colab generates voiceover.wav) */}
+      {/* Master Voiceover */}
       {timing.hasVoiceover && timing.voiceoverFile && (
         <Audio
           src={staticFile(`episodes/${episode.slug}/${timing.voiceoverFile}`)}
@@ -144,29 +156,50 @@ export const EpisodeVideo: React.FC<EpisodeVideoProps> = ({
         />
       )}
 
-      {/* Scene visuals + transition SFX */}
-      {scheduled.map((item) => (
-        <Sequence
-          key={item.scene.id}
-          from={item.fromFrame}
-          durationInFrames={item.durationInFrames}
-          name={`${item.index + 1}. ${item.scene.id} (${item.scene.visual.type})`}
-        >
-          {item.scene.sfx !== 'none' && (
-            <Audio
-              src={staticFile(`sfx/${item.scene.sfx}.wav`)}
-              volume={0.28}
+      {/* Fast-cut scene sequences + per-scene SFX + timed Fireship overlays */}
+      {scheduled.map((item) => {
+        const isRawScene = RAW_SCENE_TYPES.has(item.scene.visual.type);
+
+        return (
+          <Sequence
+            key={item.scene.id}
+            from={item.fromFrame}
+            durationInFrames={item.durationInFrames}
+            name={`${item.index + 1}. ${item.scene.id} (${item.scene.visual.type})`}
+          >
+            {item.scene.sfx !== 'none' && (
+              <Audio
+                src={staticFile(`sfx/${item.scene.sfx}.wav`)}
+                volume={0.32}
+              />
+            )}
+
+            {isRawScene ? (
+              <AbsoluteFill>
+                <SceneRenderer
+                  visual={item.scene.visual}
+                  accent={item.accent}
+                />
+              </AbsoluteFill>
+            ) : (
+              <SceneTransition durationInFrames={item.durationInFrames}>
+                <SceneRenderer
+                  visual={item.scene.visual}
+                  accent={item.accent}
+                />
+              </SceneTransition>
+            )}
+
+            <OverlaysLayer
+              overlays={item.scene.overlays}
+              sceneDurationInFrames={item.durationInFrames}
             />
-          )}
+          </Sequence>
+        );
+      })}
 
-          <SceneTransition durationInFrames={item.durationInFrames}>
-            <SceneRenderer visual={item.scene.visual} accent={item.accent} />
-          </SceneTransition>
-        </Sequence>
-      ))}
-
-      {/* Word-highlighted bottom captions */}
-      {words && words.words.length > 0 && (
+      {/* Bottom word-highlighted captions ONLY when explicitly opted in */}
+      {episode.showCaptions && words && words.words.length > 0 && (
         <CaptionsOverlay words={words.words} accent={activeScene?.accent} />
       )}
     </AbsoluteFill>

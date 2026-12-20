@@ -1,168 +1,268 @@
 {
   "slug": "cursor-pilot",
-  "title": "How a 12-Person Startup Outpaced GitHub Copilot",
-  "channelTag": "STARTUP REPORT",
+  "title": "How a Tiny VS Code Fork Embarrassed Microsoft",
+  "style": "fireship",
+  "showCaptions": false,
+  "channelTag": "THE STARTUP REPORT",
   "fps": 30,
   "voice": {
     "model": "kokoro",
     "voiceId": "am_michael",
-    "speed": 1.08
+    "speed": 1.12
   },
   "music": {
     "track": "dark-pulse.wav",
-    "volume": 0.11
+    "volume": 0.07
   },
   "scenes": [
     {
-      "id": "hook",
-      "narration": "Microsoft owns GitHub, owns VS Code, and backed OpenAI with billions. Yet somehow, a tiny startup forked their own editor and stole the AI coding market.",
-      "pauseAfterMs": 220,
-      "sfx": "thud",
-      "visual": {
-        "type": "kinetic_hook",
-        "kicker": "STARTUP TACTICS • 60 SEC PILOT",
-        "headline": "How a Tiny Fork Beat Big Tech",
-        "highlightWord": "Fork",
-        "subtext": "The product bet that turned Cursor into the fastest-growing dev tool in history.",
-        "accent": "orange"
-      }
-    },
-    {
-      "id": "headline",
-      "narration": "Within twenty-four months of launch, Anysphere's editor Cursor crossed one hundred million dollars in annual recurring revenue with almost zero traditional marketing.",
-      "pauseAfterMs": 180,
+      "id": "castle_moat",
+      "narration": "Microsoft built a trillion-dollar castle: they own GitHub, they own VS Code, and they backed OpenAI with billions.",
+      "pauseAfterMs": 90,
       "sfx": "whoosh",
       "visual": {
-        "type": "headline_card",
-        "source": "TECH BRIEFING",
-        "date": "CASE STUDY",
-        "badge": "BREAKOUT",
-        "headline": "Cursor hits $100M ARR faster than Slack, Zoom, and Wiz",
-        "highlightPhrase": "$100M ARR",
-        "summary": "Zero enterprise sales team at launch. Pure bottom-up developer adoption.",
-        "accent": "cyan"
-      }
+        "type": "full_bleed",
+        "src": "episodes/cursor-pilot/media/castle_moat.jpg",
+        "mediaType": "image",
+        "motion": "zoom_in",
+        "dim": 0.1,
+        "reportBadge": false
+      },
+      "overlays": [
+        {
+          "type": "impact_text",
+          "text": "MICROSOFT'S MOAT",
+          "delayFrac": 0.08,
+          "position": "center",
+          "color": "#ffffff",
+          "size": "lg",
+          "rotateDeg": 0,
+          "sfx": "none"
+        },
+        {
+          "type": "tape_banner",
+          "text": "GITHUB + VS CODE + OPENAI",
+          "delayFrac": 0.45,
+          "yPct": 72,
+          "rotateDeg": -2.4,
+          "bgColor": "#ff5c6c",
+          "textColor": "#0b0d12",
+          "sfx": "pop"
+        }
+      ]
     },
     {
-      "id": "stat",
-      "narration": "They reached one hundred million dollars in recurring revenue in roughly twenty-one months, with a core engineering team small enough to fit inside one coffee shop.",
-      "pauseAfterMs": 200,
-      "sfx": "pop",
+      "id": "smug_fork",
+      "narration": "And then a twelve-person startup forked their own open-source editor and stole the entire AI coding market.",
+      "pauseAfterMs": 120,
+      "sfx": "boom",
       "visual": {
-        "type": "big_stat",
-        "label": "ANNUAL RECURRING REVENUE",
-        "prefix": "$",
-        "value": 100,
-        "suffix": "M+",
-        "decimals": 0,
-        "comparison": "Reached in under 2 years with zero paid ad blitz",
-        "icon": "rocket",
-        "accent": "emerald"
-      }
+        "type": "full_bleed",
+        "src": "episodes/cursor-pilot/media/laughing_founder.jpg",
+        "mediaType": "image",
+        "motion": "shake",
+        "dim": 0.05,
+        "reportBadge": true
+      },
+      "overlays": [
+        {
+          "type": "impact_text",
+          "text": "CURSOR",
+          "delayFrac": 0.12,
+          "position": "upper-right",
+          "color": "#ffffff",
+          "size": "xl",
+          "rotateDeg": -3,
+          "sfx": "none"
+        },
+        {
+          "type": "impact_text",
+          "text": "12 ENGINEERS.",
+          "delayFrac": 0.55,
+          "position": "lower-right",
+          "color": "#facc15",
+          "size": "md",
+          "rotateDeg": 2,
+          "sfx": "pop"
+        }
+      ]
     },
     {
-      "id": "versus",
-      "narration": "Why did they win? GitHub Copilot stayed trapped inside a sidebar extension. Cursor forked VS Code itself, giving them total control over autocomplete, diffs, and multi-file edits.",
-      "pauseAfterMs": 220,
+      "id": "one_shotted",
+      "narration": "GitHub Copilot's untouchable lead got one-shotted in under two years.",
+      "pauseAfterMs": 120,
+      "sfx": "boom",
+      "visual": {
+        "type": "punch_title",
+        "heroImage": "episodes/cursor-pilot/media/popping_bubble.jpg",
+        "headline": "ONE-SHOTTED",
+        "headlineColor": "#ff4f5e",
+        "reportBadge": false
+      },
+      "overlays": []
+    },
+    {
+      "id": "benchmark_chart",
+      "narration": "Slack took twenty-four months to hit one hundred million in recurring revenue. Cursor blew past it in twenty-one months with basically zero ad spend.",
+      "pauseAfterMs": 100,
       "sfx": "whoosh",
       "visual": {
-        "type": "versus_split",
-        "title": "Plugin Constraint vs. Full-Editor Control",
+        "type": "annotated_chart",
+        "title": "Months to Reach $100M ARR (Fastest SaaS Startups)",
+        "yAxisLabel": "Months (Lower = Faster)",
+        "paperStyle": "light",
+        "unitSuffix": " mo",
+        "bars": [
+          {"label": "Shopify", "sublabel": "E-commerce", "value": 84, "color": "#d1d5db"},
+          {"label": "Stripe", "sublabel": "Payments", "value": 60, "color": "#cbd5e1"},
+          {"label": "Zoom", "sublabel": "Video", "value": 42, "color": "#cbd5e1"},
+          {"label": "Slack", "sublabel": "Workplace", "value": 24, "color": "#94a3b8"},
+          {"label": "Cursor", "sublabel": "AI IDE", "value": 21, "striped": true}
+        ]
+      },
+      "overlays": [
+        {
+          "type": "hand_arrow",
+          "delayFrac": 0.42,
+          "fromX": 960,
+          "fromY": 280,
+          "curveX": 1240,
+          "curveY": 310,
+          "toX": 1455,
+          "toY": 620,
+          "color": "#ffffff",
+          "sfx": "pop"
+        },
+        {
+          "type": "impact_text",
+          "text": "ZERO AD SPEND",
+          "delayFrac": 0.56,
+          "position": "center",
+          "color": "#ffffff",
+          "size": "lg",
+          "rotateDeg": -2,
+          "sfx": "ding"
+        }
+      ]
+    },
+    {
+      "id": "doge_versus",
+      "narration": "Why did they win? Because Copilot stayed trapped inside a polite sidebar extension, while Cursor forked the entire editor.",
+      "pauseAfterMs": 120,
+      "sfx": "scratch",
+      "visual": {
+        "type": "raw_versus",
+        "revealRightFrac": 0.44,
         "left": {
-          "name": "Extension Model",
-          "tag": "SANDBOXED",
-          "accent": "rose",
-          "points": [
-            "Limited to official VS Code extension APIs",
-            "Single-line ghost text & isolated chat pane",
-            "Slow UI iteration tied to upstream roadmap"
-          ]
+          "image": "episodes/cursor-pilot/media/small_doge.jpg",
+          "kicker": "sandboxed plugin",
+          "title": "COPILOT",
+          "subtitle": "stuck in a sidebar",
+          "titleColor": "#94a3b8"
         },
         "right": {
-          "name": "Forked Editor",
-          "tag": "FULL CONTROL",
-          "accent": "emerald",
-          "points": [
-            "Owns the entire editor chrome & keybindings",
-            "Next-cursor prediction across multiple lines",
-            "Zero migration friction — keeps every VS Code plugin"
-          ]
+          "image": "episodes/cursor-pilot/media/buff_doge.jpg",
+          "kicker": "forked VS Code",
+          "title": "CURSOR",
+          "subtitle": "owns every pixel",
+          "titleColor": "#38bdf8"
         }
-      }
+      },
+      "overlays": []
     },
     {
-      "id": "chart",
-      "narration": "Because every developer could import their extensions in one click, switching cost dropped to near zero—and revenue compounded vertically quarter after quarter.",
-      "pauseAfterMs": 200,
-      "sfx": "chime",
-      "visual": {
-        "type": "metric_chart",
-        "title": "Illustrative Hyper-Growth Trajectory (ARR)",
-        "subtitle": "Bottom-up developer adoption curve ($M)",
-        "chartType": "bar",
-        "unitPrefix": "$",
-        "unitSuffix": "M",
-        "callout": "0 → $100M IN <24 MOS",
-        "accent": "cyan",
-        "points": [
-          {"label": "Q1 '23", "value": 1},
-          {"label": "Q3 '23", "value": 4},
-          {"label": "Q1 '24", "value": 15},
-          {"label": "Q3 '24", "value": 48},
-          {"label": "Q4 '24", "value": 100, "highlight": true}
-        ]
-      }
-    },
-    {
-      "id": "playbook",
-      "narration": "The startup playbook here is ruthless: piggyback on an open ecosystem to eliminate switching pain, own the core UX surface, and let product speed become your distribution.",
-      "pauseAfterMs": 220,
-      "sfx": "whoosh",
-      "visual": {
-        "type": "timeline_steps",
-        "title": "The 3-Part Startup Playbook",
-        "subtitle": "How small teams outmaneuver trillion-dollar incumbents",
-        "accent": "amber",
-        "steps": [
-          {
-            "stepNumber": "01",
-            "title": "Eliminate Switching Cost",
-            "detail": "Import existing settings, themes, and extensions in 10 seconds.",
-            "icon": "layers"
-          },
-          {
-            "stepNumber": "02",
-            "title": "Own the Surface",
-            "detail": "Never build your moat inside a competitor's restrictive plugin API.",
-            "icon": "code"
-          },
-          {
-            "stepNumber": "03",
-            "title": "Ship Faster Than Sales",
-            "detail": "Win individual engineers first; enterprise contracts follow automatically.",
-            "icon": "zap"
-          }
-        ]
-      }
-    },
-    {
-      "id": "terminal",
-      "narration": "And the kicker? This entire video was compiled from one JSON storyboard, voiced with open-source Kokoro AI, and rendered in the cloud for zero dollars.",
-      "pauseAfterMs": 300,
+      "id": "burning_crt",
+      "narration": "Owning the editor meant custom tab-prediction, multi-file diffs, and zero friction—every developer imported their VS Code setup in ten seconds.",
+      "pauseAfterMs": 100,
       "sfx": "glitch",
       "visual": {
-        "type": "terminal_card",
-        "windowTitle": "ai-vid-pipeline — cloud-render",
-        "command": "produce --episode cursor-pilot --tts kokoro --render 1080p",
-        "lines": [
-          {"text": "✓ Validated episode.json (7 scenes, strict Zod schema)", "tone": "success"},
-          {"text": "✓ Generated scene-locked Kokoro-82M voiceover (0ms drift)", "tone": "accent"},
-          {"text": "✓ Aligned word-level captions via faster-whisper", "tone": "accent"},
-          {"text": "✓ Rendered 1920x1080 @ 30fps MP4 on Google Colab", "tone": "success"}
-        ],
-        "footerNote": "Subscribe for weekly 3-minute breakdowns of how startups actually win.",
-        "accent": "violet"
-      }
+        "type": "crt_composite",
+        "frameImage": "episodes/cursor-pilot/media/burning_crt.jpg",
+        "windowTitle": "cursor-ide — composer.ts",
+        "screenLines": [
+          {"text": "$ cursor --import-vscode", "color": "#38bdf8"},
+          {"text": "✓ 42 extensions imported (0.8s)", "color": "#34d399"},
+          {"text": "✓ keybindings synced", "color": "#34d399"},
+          {"text": "⚡ TAB -> predicting 6 files...", "color": "#facc15"},
+          {"text": "DIFF +184 / -62 applied", "color": "#f8fafc"},
+          {"text": "SHIPPED TO PROD.", "color": "#ff4f5e"}
+        ]
+      },
+      "overlays": [
+        {
+          "type": "impact_text",
+          "text": "10-SECOND SWITCH",
+          "delayFrac": 0.58,
+          "position": "bottom",
+          "color": "#facc15",
+          "size": "lg",
+          "rotateDeg": 0,
+          "sfx": "pop"
+        }
+      ]
+    },
+    {
+      "id": "stressed_enterprise",
+      "narration": "Meanwhile, enterprise VP's were still scheduling committee meetings to approve an AI pilot—while half their engineers were already swiping personal cards for Cursor.",
+      "pauseAfterMs": 100,
+      "sfx": "whoosh",
+      "visual": {
+        "type": "full_bleed",
+        "src": "episodes/cursor-pilot/media/stressed_dev.jpg",
+        "mediaType": "image",
+        "motion": "zoom_in",
+        "dim": 0.14,
+        "reportBadge": false
+      },
+      "overlays": [
+        {
+          "type": "tape_banner",
+          "text": "SHADOW IT GOES VIRAL",
+          "delayFrac": 0.25,
+          "yPct": 22,
+          "rotateDeg": -3,
+          "bgColor": "#facc15",
+          "textColor": "#0b0d12",
+          "sfx": "pop"
+        }
+      ]
+    },
+    {
+      "id": "x_post",
+      "narration": "That's the real startup cheat code: don't sell to the boss, make a tool so addictive that engineers smuggle it into the building for you.",
+      "pauseAfterMs": 110,
+      "sfx": "ding",
+      "visual": {
+        "type": "real_x_post",
+        "author": "Startup Playbook",
+        "handle": "@startupreport",
+        "avatarColor": "#ff5c6c",
+        "verified": true,
+        "body": "Rule #1 of beating a trillion-dollar incumbent:\n\nPiggyback on their open ecosystem to kill switching costs, own the core UX surface, and let product speed replace your sales team.",
+        "highlightPhrase": "kill switching costs",
+        "timestamp": "11:42 AM · Bottom-Up SaaS",
+        "views": "4.1M Views",
+        "replies": "1.2K",
+        "reposts": "8.4K",
+        "likes": "42K",
+        "bookmarks": "19K"
+      },
+      "overlays": []
+    },
+    {
+      "id": "outro_stamp",
+      "narration": "Drop a follow for three-minute breakdowns of how tiny startups outsmart tech giants.",
+      "pauseAfterMs": 260,
+      "sfx": "boom",
+      "visual": {
+        "type": "punch_title",
+        "kicker": "EVERY WEEK • NO FLUFF",
+        "headline": "OUTSMART BIG TECH",
+        "headlineColor": "#ffffff",
+        "subline": "Subscribe for the next Startup Report.",
+        "reportBadge": true
+      },
+      "overlays": []
     }
   ]
 }
