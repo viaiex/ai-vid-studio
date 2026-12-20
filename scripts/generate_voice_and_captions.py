@@ -43,7 +43,7 @@ def main() -> None:
     lang_code = "b" if voice_id.startswith("b") else "a"
 
     log(f"Loading Kokoro-82M (lang={lang_code}, voice={voice_id}, speed={speed})...")
-    pipeline = KPipeline(lang_code=lang_code)
+    pipeline = KPipeline(lang_code=lang_code, repo_id="hexgrad/Kokoro-82M")
 
     segments = []
     scene_timings = []

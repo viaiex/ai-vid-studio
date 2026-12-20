@@ -81,10 +81,16 @@ if not os.path.exists(f"{TTS_VENV}/bin/python"):
     run(f"uv venv --python 3.12 {TTS_VENV}")
     run(
         f"uv pip install --python {TTS_VENV}/bin/python "
-        "'kokoro>=0.9.4' soundfile numpy faster-whisper torch"
+        "'kokoro>=0.9.4' soundfile numpy faster-whisper torch "
+        "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"
     )
 else:
-    log("Python 3.12 TTS venv already provisioned.")
+    log("Python 3.12 TTS venv already provisioned; ensuring en_core_web_sm is present...")
+    run(
+        f"{TTS_VENV}/bin/python -c 'import en_core_web_sm' || "
+        f"uv pip install --python {TTS_VENV}/bin/python "
+        "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"
+    )
 
 # 2. Clone or update repository + Remotion deps
 log("Step 2/5: Cloning/updating repo and installing Remotion...")
