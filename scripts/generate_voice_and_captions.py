@@ -113,9 +113,10 @@ def main() -> None:
 
     log(f"Saved voiceover.wav ({timing_payload['totalDurationMs']/1000:.2f}s) and timing.json")
 
-    device = "cuda" if torch.cuda.is_available() else "cpu"
-    compute_type = "float16" if device == "cuda" else "int8"
-    log(f"Running faster-whisper small.en on {device}/{compute_type}...")
+    # Use int8 on multi-core CPU for faster-whisper so it is 100% immune to
+    # Colab CUDA 12 vs CUDA 13 libcublas mismatches (takes ~4s on 12-core VM).
+    cpu_threads = min(8, os.cpu_count() or 4)
+    log(f"Running faster-whisper small.en on cpu/int8 ({cpu_threads} threads)...")
     # Pass 16kHz float32 numpy array directly to bypass PyAV decode_audio version quirks
     target_len = int(round(len(full_wav) * 16000 / SAMPLE_RATE))
     wav_16k = np.interp(
@@ -123,7 +124,12 @@ def main() -> None:
         np.arange(len(full_wav)),
         full_wav,
     ).astype(np.float32)
-    whisper_model = WhisperModel("small.en", device=device, compute_type=compute_type)
+    whisper_model = WhisperModel(
+        "small.en",
+        device="cpu",
+        compute_type="int8",
+        cpu_threads=cpu_threads,
+    )
     w_segments, _info = whisper_model.transcribe(wav_16k, word_timestamps=True, vad_filter=True)
 
     words = []
