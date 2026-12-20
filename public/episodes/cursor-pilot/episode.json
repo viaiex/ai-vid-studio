@@ -1,0 +1,168 @@
+{
+  "slug": "cursor-pilot",
+  "title": "How a 12-Person Startup Outpaced GitHub Copilot",
+  "channelTag": "STARTUP REPORT",
+  "fps": 30,
+  "voice": {
+    "model": "kokoro",
+    "voiceId": "am_michael",
+    "speed": 1.08
+  },
+  "music": {
+    "track": "dark-pulse.wav",
+    "volume": 0.11
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "Microsoft owns GitHub, owns VS Code, and backed OpenAI with billions. Yet somehow, a tiny startup forked their own editor and stole the AI coding market.",
+      "pauseAfterMs": 220,
+      "sfx": "thud",
+      "visual": {
+        "type": "kinetic_hook",
+        "kicker": "STARTUP TACTICS • 60 SEC PILOT",
+        "headline": "How a Tiny Fork Beat Big Tech",
+        "highlightWord": "Fork",
+        "subtext": "The product bet that turned Cursor into the fastest-growing dev tool in history.",
+        "accent": "orange"
+      }
+    },
+    {
+      "id": "headline",
+      "narration": "Within twenty-four months of launch, Anysphere's editor Cursor crossed one hundred million dollars in annual recurring revenue with almost zero traditional marketing.",
+      "pauseAfterMs": 180,
+      "sfx": "whoosh",
+      "visual": {
+        "type": "headline_card",
+        "source": "TECH BRIEFING",
+        "date": "CASE STUDY",
+        "badge": "BREAKOUT",
+        "headline": "Cursor hits $100M ARR faster than Slack, Zoom, and Wiz",
+        "highlightPhrase": "$100M ARR",
+        "summary": "Zero enterprise sales team at launch. Pure bottom-up developer adoption.",
+        "accent": "cyan"
+      }
+    },
+    {
+      "id": "stat",
+      "narration": "They reached one hundred million dollars in recurring revenue in roughly twenty-one months, with a core engineering team small enough to fit inside one coffee shop.",
+      "pauseAfterMs": 200,
+      "sfx": "pop",
+      "visual": {
+        "type": "big_stat",
+        "label": "ANNUAL RECURRING REVENUE",
+        "prefix": "$",
+        "value": 100,
+        "suffix": "M+",
+        "decimals": 0,
+        "comparison": "Reached in under 2 years with zero paid ad blitz",
+        "icon": "rocket",
+        "accent": "emerald"
+      }
+    },
+    {
+      "id": "versus",
+      "narration": "Why did they win? GitHub Copilot stayed trapped inside a sidebar extension. Cursor forked VS Code itself, giving them total control over autocomplete, diffs, and multi-file edits.",
+      "pauseAfterMs": 220,
+      "sfx": "whoosh",
+      "visual": {
+        "type": "versus_split",
+        "title": "Plugin Constraint vs. Full-Editor Control",
+        "left": {
+          "name": "Extension Model",
+          "tag": "SANDBOXED",
+          "accent": "rose",
+          "points": [
+            "Limited to official VS Code extension APIs",
+            "Single-line ghost text & isolated chat pane",
+            "Slow UI iteration tied to upstream roadmap"
+          ]
+        },
+        "right": {
+          "name": "Forked Editor",
+          "tag": "FULL CONTROL",
+          "accent": "emerald",
+          "points": [
+            "Owns the entire editor chrome & keybindings",
+            "Next-cursor prediction across multiple lines",
+            "Zero migration friction — keeps every VS Code plugin"
+          ]
+        }
+      }
+    },
+    {
+      "id": "chart",
+      "narration": "Because every developer could import their extensions in one click, switching cost dropped to near zero—and revenue compounded vertically quarter after quarter.",
+      "pauseAfterMs": 200,
+      "sfx": "chime",
+      "visual": {
+        "type": "metric_chart",
+        "title": "Illustrative Hyper-Growth Trajectory (ARR)",
+        "subtitle": "Bottom-up developer adoption curve ($M)",
+        "chartType": "bar",
+        "unitPrefix": "$",
+        "unitSuffix": "M",
+        "callout": "0 → $100M IN <24 MOS",
+        "accent": "cyan",
+        "points": [
+          {"label": "Q1 '23", "value": 1},
+          {"label": "Q3 '23", "value": 4},
+          {"label": "Q1 '24", "value": 15},
+          {"label": "Q3 '24", "value": 48},
+          {"label": "Q4 '24", "value": 100, "highlight": true}
+        ]
+      }
+    },
+    {
+      "id": "playbook",
+      "narration": "The startup playbook here is ruthless: piggyback on an open ecosystem to eliminate switching pain, own the core UX surface, and let product speed become your distribution.",
+      "pauseAfterMs": 220,
+      "sfx": "whoosh",
+      "visual": {
+        "type": "timeline_steps",
+        "title": "The 3-Part Startup Playbook",
+        "subtitle": "How small teams outmaneuver trillion-dollar incumbents",
+        "accent": "amber",
+        "steps": [
+          {
+            "stepNumber": "01",
+            "title": "Eliminate Switching Cost",
+            "detail": "Import existing settings, themes, and extensions in 10 seconds.",
+            "icon": "layers"
+          },
+          {
+            "stepNumber": "02",
+            "title": "Own the Surface",
+            "detail": "Never build your moat inside a competitor's restrictive plugin API.",
+            "icon": "code"
+          },
+          {
+            "stepNumber": "03",
+            "title": "Ship Faster Than Sales",
+            "detail": "Win individual engineers first; enterprise contracts follow automatically.",
+            "icon": "zap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "terminal",
+      "narration": "And the kicker? This entire video was compiled from one JSON storyboard, voiced with open-source Kokoro AI, and rendered in the cloud for zero dollars.",
+      "pauseAfterMs": 300,
+      "sfx": "glitch",
+      "visual": {
+        "type": "terminal_card",
+        "windowTitle": "ai-vid-pipeline — cloud-render",
+        "command": "produce --episode cursor-pilot --tts kokoro --render 1080p",
+        "lines": [
+          {"text": "✓ Validated episode.json (7 scenes, strict Zod schema)", "tone": "success"},
+          {"text": "✓ Generated scene-locked Kokoro-82M voiceover (0ms drift)", "tone": "accent"},
+          {"text": "✓ Aligned word-level captions via faster-whisper", "tone": "accent"},
+          {"text": "✓ Rendered 1920x1080 @ 30fps MP4 on Google Colab", "tone": "success"}
+        ],
+        "footerNote": "Subscribe for weekly 3-minute breakdowns of how startups actually win.",
+        "accent": "violet"
+      }
+    }
+  ]
+}

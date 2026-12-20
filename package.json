@@ -1,0 +1,31 @@
+{
+  "name": "ai-vid-studio",
+  "version": "1.0.0",
+  "description": "Open-source Fireship-style programmatic video pipeline (Remotion + Google Colab Kokoro-82M TTS + faster-whisper)",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "validate": "tsx scripts/validate-episode.ts",
+    "new:episode": "tsx scripts/new-episode.ts",
+    "gen:audio": "node scripts/generate-audio-assets.mjs",
+    "typecheck": "tsc --noEmit",
+    "render:local": "remotion render EpisodeVideo out/video.mp4 --concurrency=2",
+    "render:still": "remotion still EpisodeVideo out/preview.png"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "@remotion/media": "4.0.550",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "remotion": "4.0.550",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}
