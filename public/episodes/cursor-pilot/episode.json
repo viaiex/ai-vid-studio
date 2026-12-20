@@ -3,7 +3,7 @@
   "title": "How a Tiny VS Code Fork Embarrassed Microsoft",
   "style": "fireship",
   "showCaptions": false,
-  "channelTag": "THE STARTUP REPORT",
+  "channelTag": "TECH BRIEF",
   "fps": 30,
   "voice": {
     "model": "qwen3",
@@ -243,8 +243,8 @@
       "sfx": "ding",
       "visual": {
         "type": "real_x_post",
-        "author": "Startup Playbook",
-        "handle": "@startupreport",
+        "author": "Founder Playbook",
+        "handle": "@techbrief",
         "avatarColor": "#ff5c6c",
         "verified": true,
         "body": "Rule #1 of beating a trillion-dollar incumbent:\n\nPiggyback on their open ecosystem to kill switching costs, own the core UX surface, and let product speed replace your sales team.",
@@ -269,7 +269,7 @@
         "kicker": "EVERY WEEK • NO FLUFF",
         "headline": "OUTSMART BIG TECH",
         "headlineColor": "#ffffff",
-        "subline": "Subscribe for the next Startup Report.",
+        "subline": "Subscribe for the next breakdown.",
         "reportBadge": true
       },
       "overlays": []

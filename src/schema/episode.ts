@@ -345,7 +345,7 @@ export const EpisodeSchema = z.object({
   title: z.string().min(1),
   style: z.enum(['fireship', 'deck']).default('fireship'),
   showCaptions: z.boolean().default(false),
-  channelTag: z.string().default('THE STARTUP REPORT'),
+  channelTag: z.string().default('TECH BRIEF'),
   fps: z.number().int().min(24).max(60).default(30),
   voice: z
     .object({

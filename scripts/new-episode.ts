@@ -22,7 +22,7 @@ const template = {
   title: 'Untitled Startup Breakdown',
   style: 'fireship',
   showCaptions: false,
-  channelTag: 'THE STARTUP REPORT',
+  channelTag: 'TECH BRIEF',
   fps: 30,
   voice: {
     model: 'qwen3',

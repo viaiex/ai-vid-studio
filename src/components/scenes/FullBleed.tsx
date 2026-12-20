@@ -22,7 +22,7 @@ export const ReportBug: React.FC = () => (
       position: 'absolute',
       left: 52,
       bottom: 48,
-      padding: '10px 14px',
+      padding: '10px 16px',
       border: '4px solid #ffffff',
       backgroundColor: '#0e0f14',
       display: 'flex',
@@ -37,11 +37,11 @@ export const ReportBug: React.FC = () => (
         fontFamily: FONTS.sans,
         fontSize: 13,
         fontWeight: 700,
-        letterSpacing: '0.14em',
+        letterSpacing: '0.16em',
         color: '#cbd5e1',
       }}
     >
-      THE
+      DEEP DIVE
     </span>
     <span
       style={{
@@ -51,7 +51,7 @@ export const ReportBug: React.FC = () => (
         letterSpacing: '0.03em',
       }}
     >
-      STARTUP
+      TECH
     </span>
     <span
       style={{
@@ -61,7 +61,7 @@ export const ReportBug: React.FC = () => (
         letterSpacing: '0.03em',
       }}
     >
-      REPORT
+      BRIEF
     </span>
   </div>
 );
