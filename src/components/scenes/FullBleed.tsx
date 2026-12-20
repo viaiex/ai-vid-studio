@@ -138,10 +138,10 @@ export const FullBleed: React.FC<Props> = ({visual}) => {
             position: 'relative',
             width: '100%',
             height: '100%',
-            borderRadius: 22,
+            borderRadius: 0,
             overflow: 'hidden',
-            border: '2px solid rgba(255, 255, 255, 0.16)',
-            boxShadow: '0 36px 96px rgba(0, 0, 0, 0.78)',
+            border: '4px solid rgba(255, 255, 255, 0.85)',
+            boxShadow: '18px 18px 0 #000000',
             transform: `rotate(${floatTilt}deg)`,
           }}
         >

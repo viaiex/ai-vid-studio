@@ -42,7 +42,7 @@
           "fromValue": 1,
           "toValue": 13,
           "suffix": "B+",
-          "accentColor": "#38bdf8",
+          "accentColor": "#facc15",
           "sfx": "none"
         },
         {
@@ -167,7 +167,7 @@
           "fromValue": 0,
           "toValue": 100,
           "suffix": "M+",
-          "accentColor": "#34d399",
+          "accentColor": "#a3e635",
           "sfx": "none"
         },
         {

@@ -55,11 +55,10 @@ execFileSync(
     '--hide-scrollbars',
     '--window-size=1920,1080',
     '--force-device-scale-factor=1',
-    '--virtual-time-budget=5000',
     `--screenshot=${outPath}`,
     url,
   ],
-  {stdio: 'inherit'}
+  {stdio: 'inherit', timeout: 25000}
 );
 
 if (!fs.existsSync(outPath)) {

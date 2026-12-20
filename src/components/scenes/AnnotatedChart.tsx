@@ -53,12 +53,13 @@ export const AnnotatedChart: React.FC<Props> = ({visual}) => {
           width: 1460,
           height: 940,
           backgroundColor: paperBg,
-          borderRadius: 10,
+          borderRadius: 0,
+          border: '5px solid #000000',
           padding: '44px 64px',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          boxShadow: '0 32px 96px rgba(0, 0, 0, 0.8)',
+          boxShadow: '18px 18px 0 #000000',
           transform: `scale(${driftScale}) rotate(${driftTilt}deg)`,
         }}
       >

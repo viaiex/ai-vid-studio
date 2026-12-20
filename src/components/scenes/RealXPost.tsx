@@ -85,8 +85,8 @@ export const RealXPost: React.FC<Props> = ({visual}) => {
         style={{
           width: 1220,
           backgroundColor: '#000000',
-          border: '1.5px solid #2f3336',
-          borderRadius: 12,
+          border: '2px solid #2f3336',
+          borderRadius: 0,
           padding: '44px 52px 36px',
           display: 'flex',
           flexDirection: 'column',

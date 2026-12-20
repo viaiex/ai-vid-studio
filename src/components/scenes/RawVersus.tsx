@@ -177,12 +177,13 @@ export const RawVersus: React.FC<Props> = ({visual}) => {
           top: '50%',
           transform: `translate(-50%, -50%) scale(${dividerGrow}) rotate(-6deg)`,
           backgroundColor: '#ff4f5e',
-          color: '#0b0d12',
+          color: '#000000',
           fontFamily: FONTS.display,
-          fontSize: 46,
-          padding: '8px 22px',
-          borderRadius: 10,
-          boxShadow: '0 12px 32px rgba(0, 0, 0, 0.7)',
+          fontSize: 52,
+          padding: '8px 24px',
+          borderRadius: 0,
+          border: '4px solid #000000',
+          boxShadow: '8px 8px 0 #000000',
           zIndex: 12,
         }}
       >

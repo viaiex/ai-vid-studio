@@ -266,8 +266,9 @@ const StickerItem: React.FC<{
         style={{
           width: overlay.widthPx,
           height: 'auto',
-          borderRadius: 14,
-          boxShadow: '0 20px 55px rgba(0, 0, 0, 0.68)',
+          borderRadius: 0,
+          border: '4px solid #000000',
+          boxShadow: '10px 10px 0 #000000',
         }}
       />
       {overlay.label && (
@@ -329,11 +330,11 @@ const PipCardItem: React.FC<{
         position: 'absolute',
         ...cornerPos,
         width: overlay.widthPx,
-        borderRadius: 16,
+        borderRadius: 0,
         overflow: 'hidden',
-        backgroundColor: '#11131a',
-        border: '3px solid rgba(255, 255, 255, 0.92)',
-        boxShadow: '0 28px 70px rgba(0, 0, 0, 0.82)',
+        backgroundColor: '#000000',
+        border: '5px solid #ffffff',
+        boxShadow: '14px 14px 0 #000000',
         transform: `translateY(${slideY + floatY}px) rotate(${overlay.rotateDeg}deg) scale(${interpolate(
           pop,
           [0, 1],
@@ -381,15 +382,16 @@ const PipCardItem: React.FC<{
           <div
             style={{
               position: 'absolute',
-              top: 12,
-              left: 12,
+              top: 0,
+              left: 0,
               backgroundColor: '#ff4f5e',
-              color: '#0b0d12',
-              fontFamily: FONTS.mono,
-              fontSize: 16,
-              fontWeight: 700,
-              padding: '4px 12px',
-              borderRadius: 6,
+              color: '#000000',
+              fontFamily: FONTS.display,
+              fontSize: 22,
+              padding: '5px 14px',
+              borderRadius: 0,
+              borderRight: '3px solid #000000',
+              borderBottom: '3px solid #000000',
               letterSpacing: '0.06em',
               textTransform: 'uppercase',
             }}
@@ -402,12 +404,13 @@ const PipCardItem: React.FC<{
       {overlay.caption && (
         <div
           style={{
-            padding: '10px 16px',
-            backgroundColor: '#0e1017',
+            padding: '10px 18px',
+            backgroundColor: '#facc15',
+            borderTop: '4px solid #000000',
             fontFamily: FONTS.display,
-            fontSize: 30,
+            fontSize: 34,
             letterSpacing: '0.03em',
-            color: '#ffffff',
+            color: '#000000',
             textTransform: 'uppercase',
             textAlign: 'center',
           }}
@@ -428,19 +431,21 @@ const LiveCounterItem: React.FC<{
   const pop = spring({
     frame,
     fps,
-    config: {damping: 15, stiffness: 260, mass: 0.6},
+    config: {damping: 13, stiffness: 290, mass: 0.58},
   });
   const countProgress = spring({
     frame: Math.max(0, frame - 3),
     fps,
-    config: {damping: 22, stiffness: 120, mass: 0.9},
-    durationInFrames: 34,
+    config: {damping: 20, stiffness: 135, mass: 0.85},
+    durationInFrames: 32,
   });
 
   const currentVal = Math.round(
     overlay.fromValue + (overlay.toValue - overlay.fromValue) * countProgress
   );
-  const pulse = 0.55 + 0.45 * Math.sin(frame / 4);
+
+  const isRight = overlay.corner.includes('right');
+  const tiltDeg = isRight ? 2.2 : -2.2;
 
   const cornerPos: React.CSSProperties = (() => {
     switch (overlay.corner) {
@@ -456,56 +461,60 @@ const LiveCounterItem: React.FC<{
     }
   })();
 
+  // Bold neo-brutalist sticker block — sharp 0px corners, vivid solid fill, thick black border & hard offset shadow
   return (
     <div
       style={{
         position: 'absolute',
         ...cornerPos,
-        padding: '14px 24px',
-        borderRadius: 14,
-        backgroundColor: 'rgba(12, 14, 20, 0.92)',
-        border: `2.5px solid ${overlay.accentColor}`,
-        boxShadow: '0 18px 44px rgba(0, 0, 0, 0.72)',
+        minWidth: 270,
+        borderRadius: 0,
+        backgroundColor: overlay.accentColor,
+        border: '5px solid #000000',
+        boxShadow: '12px 12px 0 #000000',
         display: 'flex',
         flexDirection: 'column',
-        gap: 4,
-        transform: `translateY(${interpolate(pop, [0, 1], [-30, 0])}px) scale(${pop})`,
-        opacity: Math.min(1, pop * 2),
+        transform: `translateY(${interpolate(pop, [0, 1], [-36, 0])}px) rotate(${tiltDeg}deg) scale(${interpolate(
+          pop,
+          [0, 1],
+          [1.18, 1]
+        )})`,
+        opacity: Math.min(1, pop * 2.2),
         pointerEvents: 'none',
         zIndex: 49,
       }}
     >
+      {/* Sharp jet-black editorial top header strip */}
       <div
         style={{
+          backgroundColor: '#000000',
+          padding: '8px 20px',
           display: 'flex',
           alignItems: 'center',
-          gap: 8,
+          justifyContent: 'space-between',
+          gap: 14,
           fontFamily: FONTS.mono,
-          fontSize: 16,
+          fontSize: 19,
           fontWeight: 700,
           letterSpacing: '0.12em',
-          color: '#cbd5e1',
+          color: '#ffffff',
           textTransform: 'uppercase',
         }}
       >
-        <span
-          style={{
-            width: 10,
-            height: 10,
-            borderRadius: '50%',
-            backgroundColor: overlay.accentColor,
-            opacity: pulse,
-          }}
-        />
         <span>{overlay.label}</span>
+        <span style={{color: overlay.accentColor}}>▲</span>
       </div>
 
+      {/* Oversized high-contrast jet-black Anton stat */}
       <div
         style={{
+          padding: '12px 26px 14px',
           fontFamily: FONTS.display,
-          fontSize: 56,
-          lineHeight: 1.0,
-          color: overlay.accentColor,
+          fontSize: 88,
+          lineHeight: 0.95,
+          letterSpacing: '0.01em',
+          color: '#000000',
+          textAlign: 'center',
           fontVariantNumeric: 'tabular-nums',
         }}
       >
