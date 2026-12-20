@@ -49,7 +49,7 @@ run("nproc && free -h", check=False)
 
 # 1. System dependencies + Node 22 + isolated Python 3.12 venv via uv
 log("Step 1/5: Ensuring system dependencies, Node 22, and Python 3.12 TTS venv...")
-if not shutil.which("espeak-ng") or not os.path.exists("/usr/share/fonts/truetype/inter"):
+if not shutil.which("espeak-ng") or not shutil.which("ffmpeg"):
     run("apt-get -qq update")
     run(
         "DEBIAN_FRONTEND=noninteractive apt-get -qq install -y "

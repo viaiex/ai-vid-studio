@@ -116,8 +116,15 @@ def main() -> None:
     device = "cuda" if torch.cuda.is_available() else "cpu"
     compute_type = "float16" if device == "cuda" else "int8"
     log(f"Running faster-whisper small.en on {device}/{compute_type}...")
+    # Pass 16kHz float32 numpy array directly to bypass PyAV decode_audio version quirks
+    target_len = int(round(len(full_wav) * 16000 / SAMPLE_RATE))
+    wav_16k = np.interp(
+        np.linspace(0, len(full_wav) - 1, target_len),
+        np.arange(len(full_wav)),
+        full_wav,
+    ).astype(np.float32)
     whisper_model = WhisperModel("small.en", device=device, compute_type=compute_type)
-    w_segments, _info = whisper_model.transcribe(vo_path, word_timestamps=True, vad_filter=True)
+    w_segments, _info = whisper_model.transcribe(wav_16k, word_timestamps=True, vad_filter=True)
 
     words = []
     for seg in w_segments:
