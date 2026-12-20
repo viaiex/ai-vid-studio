@@ -19,6 +19,7 @@ import {BackgroundCanvas} from './components/BackgroundCanvas';
 import {CaptionsOverlay} from './components/CaptionsOverlay';
 import {OverlaysLayer} from './components/OverlaysLayer';
 import {SceneTransition} from './components/SceneTransition';
+import {LivingStageBackdrop, StageTransition} from './components/StageCanvas';
 import {SceneRenderer} from './components/scenes/SceneRenderer';
 
 export type EpisodeVideoProps = {
@@ -127,9 +128,11 @@ export const EpisodeVideo: React.FC<EpisodeVideoProps> = ({
   };
 
   return (
-    <AbsoluteFill style={{backgroundColor: '#111216'}}>
-      {/* Deck chrome only in legacy deck mode; Fireship mode is raw & full-bleed */}
-      {!isFireshipMode && (
+    <AbsoluteFill style={{backgroundColor: '#0c0d11'}}>
+      {/* Living dark stage backdrop in Fireship mode; deck chrome in legacy mode */}
+      {isFireshipMode ? (
+        <LivingStageBackdrop />
+      ) : (
         <BackgroundCanvas
           accent={activeScene?.accent}
           channelTag={episode.channelTag}
@@ -156,7 +159,7 @@ export const EpisodeVideo: React.FC<EpisodeVideoProps> = ({
         />
       )}
 
-      {/* Fast-cut scene sequences + per-scene SFX + timed Fireship overlays */}
+      {/* Fast-cut scene sequences + per-scene SFX + kinetic stage transitions + PiP overlays */}
       {scheduled.map((item) => {
         const isRawScene = RAW_SCENE_TYPES.has(item.scene.visual.type);
 
@@ -175,12 +178,15 @@ export const EpisodeVideo: React.FC<EpisodeVideoProps> = ({
             )}
 
             {isRawScene ? (
-              <AbsoluteFill>
+              <StageTransition
+                transition={item.scene.transition}
+                durationInFrames={item.durationInFrames}
+              >
                 <SceneRenderer
                   visual={item.scene.visual}
                   accent={item.accent}
                 />
-              </AbsoluteFill>
+              </StageTransition>
             ) : (
               <SceneTransition durationInFrames={item.durationInFrames}>
                 <SceneRenderer

@@ -1,5 +1,5 @@
 import React from 'react';
-import {Audio} from '@remotion/media';
+import {Audio, Video} from '@remotion/media';
 import {
   AbsoluteFill,
   Img,
@@ -64,7 +64,6 @@ const ImpactTextItem: React.FC<{
       ? posStyle.transform
       : `rotate(${overlay.rotateDeg}deg) scale(${scale})`;
 
-  // Crisp, thick black meme outline matching Fireship's DEEPSEEK / CHINESE MATH SUPREMACY text
   const strokeWidth = Math.round(fontSize * 0.14);
 
   return (
@@ -75,7 +74,7 @@ const ImpactTextItem: React.FC<{
         transform: baseTransform,
         opacity: Math.min(1, pop * 2),
         pointerEvents: 'none',
-        zIndex: 50,
+        zIndex: 55,
       }}
     >
       <span
@@ -123,7 +122,7 @@ const TapeBannerItem: React.FC<{
         display: 'flex',
         justifyContent: 'center',
         pointerEvents: 'none',
-        zIndex: 48,
+        zIndex: 52,
       }}
     >
       <div
@@ -131,7 +130,7 @@ const TapeBannerItem: React.FC<{
           backgroundColor: overlay.bgColor,
           color: overlay.textColor,
           fontFamily: FONTS.display,
-          fontSize: 96,
+          fontSize: 94,
           lineHeight: 1,
           letterSpacing: '0.03em',
           textTransform: 'uppercase',
@@ -163,7 +162,6 @@ const HandArrowItem: React.FC<{
   const {fromX, fromY, curveX, curveY, toX, toY} = overlay;
   const pathD = `M ${fromX} ${fromY} Q ${curveX} ${curveY} ${toX} ${toY}`;
 
-  // Tangent at end of quadratic Bezier is (to - curve)
   const angle = Math.atan2(toY - curveY, toX - curveX);
   const headLen = 58;
   const wing1X = toX - headLen * Math.cos(angle - 0.55);
@@ -188,10 +186,9 @@ const HandArrowItem: React.FC<{
         position: 'absolute',
         inset: 0,
         pointerEvents: 'none',
-        zIndex: 46,
+        zIndex: 50,
       }}
     >
-      {/* Thick black cartoon outer stroke */}
       <path
         d={pathD}
         fill="none"
@@ -210,7 +207,6 @@ const HandArrowItem: React.FC<{
         strokeLinejoin="round"
         opacity={headOpacity}
       />
-      {/* Inner crisp white/colored stroke */}
       <path
         d={pathD}
         fill="none"
@@ -244,6 +240,7 @@ const StickerItem: React.FC<{
     fps,
     config: {damping: 12, stiffness: 260, mass: 0.65},
   });
+  const floatY = Math.sin(frame / 9) * 5;
 
   const resolvedSrc = overlay.src.startsWith('http')
     ? overlay.src
@@ -255,13 +252,13 @@ const StickerItem: React.FC<{
         position: 'absolute',
         left: `${overlay.xPct}%`,
         top: `${overlay.yPct}%`,
-        transform: `translate(-50%, -50%) rotate(${overlay.rotateDeg}deg) scale(${pop})`,
+        transform: `translate(-50%, -50%) translateY(${floatY}px) rotate(${overlay.rotateDeg}deg) scale(${pop})`,
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
         gap: 10,
         pointerEvents: 'none',
-        zIndex: 45,
+        zIndex: 47,
       }}
     >
       <Img
@@ -291,6 +288,285 @@ const StickerItem: React.FC<{
   );
 };
 
+const PipCardItem: React.FC<{
+  overlay: Extract<SceneOverlay, {type: 'pip_card'}>;
+}> = ({overlay}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+
+  const pop = spring({
+    frame,
+    fps,
+    config: {damping: 14, stiffness: 270, mass: 0.65},
+  });
+
+  const floatY = Math.sin(frame / 11) * 5;
+  const mediaZoom = 1.02 + Math.min(0.08, frame * 0.0009);
+
+  const cornerPos: React.CSSProperties = (() => {
+    switch (overlay.corner) {
+      case 'top-left':
+        return {top: 48, left: 52};
+      case 'top-right':
+        return {top: 48, right: 52};
+      case 'bottom-left':
+        return {bottom: 52, left: 52};
+      case 'bottom-right':
+      default:
+        return {bottom: 52, right: 52};
+    }
+  })();
+
+  const resolvedSrc = overlay.src.startsWith('http')
+    ? overlay.src
+    : staticFile(overlay.src.replace(/^\/+/, ''));
+
+  const slideY = interpolate(pop, [0, 1], [70, 0]);
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        ...cornerPos,
+        width: overlay.widthPx,
+        borderRadius: 16,
+        overflow: 'hidden',
+        backgroundColor: '#11131a',
+        border: '3px solid rgba(255, 255, 255, 0.92)',
+        boxShadow: '0 28px 70px rgba(0, 0, 0, 0.82)',
+        transform: `translateY(${slideY + floatY}px) rotate(${overlay.rotateDeg}deg) scale(${interpolate(
+          pop,
+          [0, 1],
+          [0.82, 1]
+        )})`,
+        opacity: Math.min(1, pop * 2),
+        pointerEvents: 'none',
+        zIndex: 48,
+      }}
+    >
+      <div
+        style={{
+          position: 'relative',
+          width: '100%',
+          aspectRatio: '16 / 9',
+          overflow: 'hidden',
+          backgroundColor: '#0c0d11',
+        }}
+      >
+        {overlay.mediaType === 'video' ? (
+          <Video
+            src={resolvedSrc}
+            loop
+            muted
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              transform: `scale(${mediaZoom})`,
+            }}
+          />
+        ) : (
+          <Img
+            src={resolvedSrc}
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              transform: `scale(${mediaZoom})`,
+            }}
+          />
+        )}
+
+        {overlay.tag && (
+          <div
+            style={{
+              position: 'absolute',
+              top: 12,
+              left: 12,
+              backgroundColor: '#ff4f5e',
+              color: '#0b0d12',
+              fontFamily: FONTS.mono,
+              fontSize: 16,
+              fontWeight: 700,
+              padding: '4px 12px',
+              borderRadius: 6,
+              letterSpacing: '0.06em',
+              textTransform: 'uppercase',
+            }}
+          >
+            {overlay.tag}
+          </div>
+        )}
+      </div>
+
+      {overlay.caption && (
+        <div
+          style={{
+            padding: '10px 16px',
+            backgroundColor: '#0e1017',
+            fontFamily: FONTS.display,
+            fontSize: 30,
+            letterSpacing: '0.03em',
+            color: '#ffffff',
+            textTransform: 'uppercase',
+            textAlign: 'center',
+          }}
+        >
+          {overlay.caption}
+        </div>
+      )}
+    </div>
+  );
+};
+
+const LiveCounterItem: React.FC<{
+  overlay: Extract<SceneOverlay, {type: 'live_counter'}>;
+}> = ({overlay}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+
+  const pop = spring({
+    frame,
+    fps,
+    config: {damping: 15, stiffness: 260, mass: 0.6},
+  });
+  const countProgress = spring({
+    frame: Math.max(0, frame - 3),
+    fps,
+    config: {damping: 22, stiffness: 120, mass: 0.9},
+    durationInFrames: 34,
+  });
+
+  const currentVal = Math.round(
+    overlay.fromValue + (overlay.toValue - overlay.fromValue) * countProgress
+  );
+  const pulse = 0.55 + 0.45 * Math.sin(frame / 4);
+
+  const cornerPos: React.CSSProperties = (() => {
+    switch (overlay.corner) {
+      case 'top-left':
+        return {top: 44, left: 52};
+      case 'bottom-left':
+        return {bottom: 52, left: 52};
+      case 'bottom-right':
+        return {bottom: 52, right: 52};
+      case 'top-right':
+      default:
+        return {top: 44, right: 52};
+    }
+  })();
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        ...cornerPos,
+        padding: '14px 24px',
+        borderRadius: 14,
+        backgroundColor: 'rgba(12, 14, 20, 0.92)',
+        border: `2.5px solid ${overlay.accentColor}`,
+        boxShadow: '0 18px 44px rgba(0, 0, 0, 0.72)',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 4,
+        transform: `translateY(${interpolate(pop, [0, 1], [-30, 0])}px) scale(${pop})`,
+        opacity: Math.min(1, pop * 2),
+        pointerEvents: 'none',
+        zIndex: 49,
+      }}
+    >
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 8,
+          fontFamily: FONTS.mono,
+          fontSize: 16,
+          fontWeight: 700,
+          letterSpacing: '0.12em',
+          color: '#cbd5e1',
+          textTransform: 'uppercase',
+        }}
+      >
+        <span
+          style={{
+            width: 10,
+            height: 10,
+            borderRadius: '50%',
+            backgroundColor: overlay.accentColor,
+            opacity: pulse,
+          }}
+        />
+        <span>{overlay.label}</span>
+      </div>
+
+      <div
+        style={{
+          fontFamily: FONTS.display,
+          fontSize: 56,
+          lineHeight: 1.0,
+          color: overlay.accentColor,
+          fontVariantNumeric: 'tabular-nums',
+        }}
+      >
+        {overlay.prefix ?? ''}
+        {currentVal.toLocaleString('en-US')}
+        {overlay.suffix ?? ''}
+      </div>
+    </div>
+  );
+};
+
+const KineticTickerItem: React.FC<{
+  overlay: Extract<SceneOverlay, {type: 'kinetic_ticker'}>;
+}> = ({overlay}) => {
+  const frame = useCurrentFrame();
+  const scrollX = -(frame * 4.5) % 1920;
+  const repeated = [...overlay.items, ...overlay.items, ...overlay.items, ...overlay.items];
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: 0,
+        right: 0,
+        bottom: 0,
+        height: 54,
+        backgroundColor: overlay.bgColor,
+        borderTop: `3px solid ${overlay.accentColor}`,
+        display: 'flex',
+        alignItems: 'center',
+        overflow: 'hidden',
+        pointerEvents: 'none',
+        zIndex: 46,
+      }}
+    >
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 42,
+          whiteSpace: 'nowrap',
+          transform: `translate3d(${scrollX}px, 0, 0)`,
+          fontFamily: FONTS.mono,
+          fontSize: 22,
+          fontWeight: 700,
+          letterSpacing: '0.08em',
+          color: '#f8fafc',
+          textTransform: 'uppercase',
+        }}
+      >
+        {repeated.map((txt, i) => (
+          <React.Fragment key={i}>
+            <span>{txt}</span>
+            <span style={{color: overlay.accentColor}}>◆</span>
+          </React.Fragment>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 export const OverlaysLayer: React.FC<{
   overlays: SceneOverlay[];
   sceneDurationInFrames: number;
@@ -316,13 +592,16 @@ export const OverlaysLayer: React.FC<{
             {overlay.sfx !== 'none' && (
               <Audio
                 src={staticFile(`sfx/${overlay.sfx}.wav`)}
-                volume={0.34}
+                volume={0.32}
               />
             )}
             {overlay.type === 'impact_text' && <ImpactTextItem overlay={overlay} />}
             {overlay.type === 'tape_banner' && <TapeBannerItem overlay={overlay} />}
             {overlay.type === 'hand_arrow' && <HandArrowItem overlay={overlay} />}
             {overlay.type === 'sticker' && <StickerItem overlay={overlay} />}
+            {overlay.type === 'pip_card' && <PipCardItem overlay={overlay} />}
+            {overlay.type === 'live_counter' && <LiveCounterItem overlay={overlay} />}
+            {overlay.type === 'kinetic_ticker' && <KineticTickerItem overlay={overlay} />}
           </Sequence>
         );
       })}

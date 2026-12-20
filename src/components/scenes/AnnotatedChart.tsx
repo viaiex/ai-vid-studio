@@ -15,7 +15,7 @@ type Props = {
 
 export const AnnotatedChart: React.FC<Props> = ({visual}) => {
   const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
+  const {fps, durationInFrames} = useVideoConfig();
 
   const isLight = visual.paperStyle === 'light';
   const paperBg = isLight ? '#ffffff' : '#141720';
@@ -36,26 +36,30 @@ export const AnnotatedChart: React.FC<Props> = ({visual}) => {
   const fmt = (v: number) =>
     `${visual.unitPrefix ?? ''}${v.toLocaleString('en-US')}${visual.unitSuffix ?? ''}`;
 
+  const driftScale = 1 + Math.min(0.05, (frame / Math.max(1, durationInFrames)) * 0.05);
+  const driftTilt = Math.sin(frame / 36) * 0.45;
+
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: '#111216',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
       }}
     >
-      {/* Authentic matplotlib / paper benchmark sheet like DeepSeek's benchmark chart */}
+      {/* Authentic matplotlib / paper benchmark sheet floating on dark canvas */}
       <div
         style={{
           width: 1460,
-          height: 980,
+          height: 940,
           backgroundColor: paperBg,
+          borderRadius: 10,
           padding: '44px 64px',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          boxShadow: '0 28px 80px rgba(0, 0, 0, 0.65)',
+          boxShadow: '0 32px 96px rgba(0, 0, 0, 0.8)',
+          transform: `scale(${driftScale}) rotate(${driftTilt}deg)`,
         }}
       >
         <div

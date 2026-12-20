@@ -13,10 +13,16 @@ Use this guide when converting `script.md` into `public/episodes/<slug>/episode.
 | `crt_composite` | Live terminal commands, product diffs, pricing math, or "systems on fire" gag inside the burning CRT monitor | `impact_text` at `bottom` (`delayFrac: 0.55`) |
 | `punch_title` | Giant 1–3 word slam (`ONE-SHOTTED`, `ZERO MOAT`, `GAME OVER`) over `#111216` or bursting bubble hero image | Keep clean — zero clutter |
 
-## 2. Anti-Repetition & Rhythm Rules
+## 2. Black-Canvas Stage, PiP Layering & Natural Breathing Rules
+- **Never let the screen sit empty or static:** Every scene renders over `LivingStageBackdrop` (drifting dark dot-matrix + subtle ambient pools). Alternate `full_bleed` (`framed: false`) with floating black-canvas stage frames (`framed: true`), charts, X posts, and versus layouts!
+- **Physical stage transitions:** Vary `scene.transition` across `whip_left`, `whip_up`, `pop_in`, `zoom_punch`, and `hard_cut` so elements visibly shift and snap onto the dark canvas instead of teleporting.
+- **Layer secondary kinetic elements:** Use `pip_card` (floating reaction/B-roll corner window — image or looping MP4 clip), `live_counter` (animated ticking stat pill), `kinetic_ticker` (scrolling bottom tape), `tape_banner`, `hand_arrow`, and `impact_text` so **2–3 visual elements** stay alive on every 4–6s scene!
 - **Never use the same `visual.type` twice in a row.**
+- **Natural voice breathing pauses (`pauseAfterMs`):** Always give listeners a micro-breath to absorb each sentence:
+  - Normal scene transition: **`300–360ms`**
+  - After a big punchline, plot twist, or stat slam: **`400–480ms`**
+  - Fast back-to-back staccato combo: **`220–260ms`**
 - **Cut every 12–28 words (~3–6 seconds).** For a 3:15 video (~600 words), target **24–36 scenes**.
-- **Hit a mid-scene overlay every ~2–3 seconds** on longer (5–6s) scenes using `delayFrac: 0.35–0.62` + `sfx: "pop"` or `"ding"`.
 - **Use `reportBadge: true`** only on 1 early hook scene and the final outro scene — never permanently.
 - **SFX discipline:** Don't put `boom` on every scene!
   - `boom`: Major twists, punch titles, mic-drop reveals (3–5x per 3-min video).

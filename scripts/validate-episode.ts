@@ -71,8 +71,8 @@ for (const scene of episode.scenes) {
 
   for (const overlay of scene.overlays) {
     if (overlay.sfx !== 'none') usedSfx.add(overlay.sfx);
-    if (overlay.type === 'sticker') {
-      checkPublicAsset(overlay.src, `Scene "${scene.id}" sticker`);
+    if (overlay.type === 'sticker' || overlay.type === 'pip_card') {
+      checkPublicAsset(overlay.src, `Scene "${scene.id}" ${overlay.type}`);
     }
   }
 }

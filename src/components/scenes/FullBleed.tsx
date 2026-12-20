@@ -97,30 +97,69 @@ export const FullBleed: React.FC<Props> = ({visual}) => {
     transform = `translate(${sx}px, ${sy}px) scale(${s})`;
   }
 
+  const mediaNode =
+    visual.mediaType === 'video' ? (
+      <Video
+        src={resolvedSrc}
+        loop
+        muted
+        style={{
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          transform,
+        }}
+      />
+    ) : (
+      <Img
+        src={resolvedSrc}
+        style={{
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          transform,
+        }}
+      />
+    );
+
+  if (visual.framed) {
+    const floatTilt = Math.sin(frame / 28) * 0.7;
+    return (
+      <AbsoluteFill
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '54px 72px',
+        }}
+      >
+        <div
+          style={{
+            position: 'relative',
+            width: '100%',
+            height: '100%',
+            borderRadius: 22,
+            overflow: 'hidden',
+            border: '2px solid rgba(255, 255, 255, 0.16)',
+            boxShadow: '0 36px 96px rgba(0, 0, 0, 0.78)',
+            transform: `rotate(${floatTilt}deg)`,
+          }}
+        >
+          {mediaNode}
+          {visual.dim > 0 && (
+            <AbsoluteFill
+              style={{backgroundColor: `rgba(10, 11, 16, ${visual.dim})`}}
+            />
+          )}
+        </div>
+        {visual.reportBadge && <ReportBug />}
+      </AbsoluteFill>
+    );
+  }
+
   return (
-    <AbsoluteFill style={{backgroundColor: '#111216', overflow: 'hidden'}}>
-      {visual.mediaType === 'video' ? (
-        <Video
-          src={resolvedSrc}
-          muted
-          style={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            transform,
-          }}
-        />
-      ) : (
-        <Img
-          src={resolvedSrc}
-          style={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            transform,
-          }}
-        />
-      )}
+    <AbsoluteFill style={{overflow: 'hidden'}}>
+      {mediaNode}
 
       {visual.dim > 0 && (
         <AbsoluteFill

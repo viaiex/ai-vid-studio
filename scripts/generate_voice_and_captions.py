@@ -68,13 +68,21 @@ def log(msg: str) -> None:
     print(f"[tts] {msg}", flush=True)
 
 
-def trim_silence(wav: np.ndarray, threshold: float = 0.004, pad_samples: int = 1200) -> np.ndarray:
+def trim_silence(wav: np.ndarray, threshold: float = 0.0035, pad_samples: int = 2200) -> np.ndarray:
+    """Keep generous ~90ms breath tails & smooth 20ms micro-fades so sentences never slam abruptly."""
     mask = np.abs(wav) > threshold
     if not np.any(mask):
         return wav
     first = max(0, int(np.argmax(mask)) - pad_samples)
     last = min(len(wav), len(wav) - int(np.argmax(mask[::-1])) + pad_samples)
-    return wav[first:last]
+    clipped = wav[first:last].copy()
+    fade_in = min(480, len(clipped) // 8)
+    fade_out = min(720, len(clipped) // 8)
+    if fade_in > 0:
+        clipped[:fade_in] *= np.linspace(0.0, 1.0, fade_in, dtype=np.float32)
+    if fade_out > 0:
+        clipped[-fade_out:] *= np.linspace(1.0, 0.0, fade_out, dtype=np.float32)
+    return clipped
 
 
 def apply_tempo_ffmpeg(wav: np.ndarray, sr: int, speed: float) -> np.ndarray:
@@ -198,7 +206,8 @@ def main() -> None:
         gain = min(2.2, max(0.55, target_rms / scene_rms))
         scene_wav = np.clip(scene_wav * gain, -0.96, 0.96)
 
-        pause_ms = int(scene.get("pauseAfterMs", 110))
+        # Natural breathing pause between sentences so listeners absorb each beat
+        pause_ms = int(scene.get("pauseAfterMs", 320))
         pause_samples = int(round((pause_ms / 1000.0) * SAMPLE_RATE))
         silence = np.zeros(pause_samples, dtype=np.float32)
 

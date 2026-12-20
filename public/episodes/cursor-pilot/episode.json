@@ -8,7 +8,7 @@
   "voice": {
     "model": "qwen3",
     "voiceId": "Aiden",
-    "speed": 1.08,
+    "speed": 1.06,
     "baseDirection": "Speak like a sharp, charismatic American tech YouTuber with punchy dynamic energy, crisp enunciation, and witty insider timing."
   },
   "music": {
@@ -19,22 +19,36 @@
     {
       "id": "castle_moat",
       "tone": "hook",
+      "transition": "zoom_punch",
       "narration": "Microsoft built a trillion-dollar castle: they own GitHub, they own VS Code, and they backed OpenAI with billions.",
-      "pauseAfterMs": 90,
+      "pauseAfterMs": 360,
       "sfx": "whoosh",
       "visual": {
         "type": "full_bleed",
         "src": "episodes/cursor-pilot/media/castle_moat.jpg",
         "mediaType": "image",
         "motion": "zoom_in",
+        "framed": true,
         "dim": 0.1,
         "reportBadge": false
       },
       "overlays": [
         {
+          "type": "live_counter",
+          "delayFrac": 0.08,
+          "corner": "top-right",
+          "label": "OPENAI BACKING",
+          "prefix": "$",
+          "fromValue": 1,
+          "toValue": 13,
+          "suffix": "B+",
+          "accentColor": "#38bdf8",
+          "sfx": "none"
+        },
+        {
           "type": "impact_text",
           "text": "MICROSOFT'S MOAT",
-          "delayFrac": 0.08,
+          "delayFrac": 0.12,
           "position": "center",
           "color": "#ffffff",
           "size": "lg",
@@ -56,14 +70,16 @@
     {
       "id": "smug_fork",
       "tone": "twist",
+      "transition": "whip_left",
       "narration": "And then a twelve-person startup forked their own open-source editor and stole the entire AI coding market.",
-      "pauseAfterMs": 120,
+      "pauseAfterMs": 420,
       "sfx": "boom",
       "visual": {
         "type": "full_bleed",
         "src": "episodes/cursor-pilot/media/laughing_founder.jpg",
         "mediaType": "image",
         "motion": "shake",
+        "framed": false,
         "dim": 0.05,
         "reportBadge": true
       },
@@ -79,13 +95,14 @@
           "sfx": "none"
         },
         {
-          "type": "impact_text",
-          "text": "12 ENGINEERS.",
-          "delayFrac": 0.55,
-          "position": "lower-right",
-          "color": "#facc15",
-          "size": "md",
-          "rotateDeg": 2,
+          "type": "live_counter",
+          "delayFrac": 0.44,
+          "corner": "bottom-right",
+          "label": "CORE TEAM",
+          "fromValue": 1,
+          "toValue": 12,
+          "suffix": " DEVS",
+          "accentColor": "#facc15",
           "sfx": "pop"
         }
       ]
@@ -93,8 +110,9 @@
     {
       "id": "one_shotted",
       "tone": "deadpan",
+      "transition": "zoom_punch",
       "narration": "GitHub Copilot's untouchable lead got one-shotted in under two years.",
-      "pauseAfterMs": 120,
+      "pauseAfterMs": 440,
       "sfx": "boom",
       "visual": {
         "type": "punch_title",
@@ -103,13 +121,27 @@
         "headlineColor": "#ff4f5e",
         "reportBadge": false
       },
-      "overlays": []
+      "overlays": [
+        {
+          "type": "pip_card",
+          "src": "episodes/cursor-pilot/media/stressed_dev.jpg",
+          "mediaType": "image",
+          "delayFrac": 0.36,
+          "corner": "top-right",
+          "widthPx": 430,
+          "tag": "LIVE AT HQ",
+          "caption": "COPILOT PMs RN",
+          "rotateDeg": 3,
+          "sfx": "pop"
+        }
+      ]
     },
     {
       "id": "benchmark_chart",
       "tone": "hype",
+      "transition": "whip_up",
       "narration": "Slack took twenty-four months to hit one hundred million in recurring revenue. Cursor blew past it in twenty-one months with basically zero ad spend.",
-      "pauseAfterMs": 100,
+      "pauseAfterMs": 360,
       "sfx": "whoosh",
       "visual": {
         "type": "annotated_chart",
@@ -126,6 +158,18 @@
         ]
       },
       "overlays": [
+        {
+          "type": "live_counter",
+          "delayFrac": 0.14,
+          "corner": "top-right",
+          "label": "CURSOR ARR",
+          "prefix": "$",
+          "fromValue": 0,
+          "toValue": 100,
+          "suffix": "M+",
+          "accentColor": "#34d399",
+          "sfx": "none"
+        },
         {
           "type": "hand_arrow",
           "delayFrac": 0.42,
@@ -153,8 +197,9 @@
     {
       "id": "doge_versus",
       "tone": "punchy",
+      "transition": "pop_in",
       "narration": "Why did they win? Because Copilot stayed trapped inside a polite sidebar extension, while Cursor forked the entire editor.",
-      "pauseAfterMs": 120,
+      "pauseAfterMs": 380,
       "sfx": "scratch",
       "visual": {
         "type": "raw_versus",
@@ -174,13 +219,28 @@
           "titleColor": "#38bdf8"
         }
       },
-      "overlays": []
+      "overlays": [
+        {
+          "type": "kinetic_ticker",
+          "delayFrac": 0.08,
+          "items": [
+            "FULL EDITOR CONTROL",
+            "CUSTOM TAB PREDICTION",
+            "MULTI-FILE COMPOSER",
+            "ZERO EXTENSION LIMITS"
+          ],
+          "bgColor": "#11131a",
+          "accentColor": "#38bdf8",
+          "sfx": "none"
+        }
+      ]
     },
     {
       "id": "burning_crt",
       "tone": "hype",
+      "transition": "whip_left",
       "narration": "Owning the editor meant custom tab-prediction, multi-file diffs, and zero friction—every developer imported their VS Code setup in ten seconds.",
-      "pauseAfterMs": 100,
+      "pauseAfterMs": 360,
       "sfx": "glitch",
       "visual": {
         "type": "crt_composite",
@@ -197,6 +257,17 @@
       },
       "overlays": [
         {
+          "type": "live_counter",
+          "delayFrac": 0.16,
+          "corner": "top-left",
+          "label": "MIGRATION TIME",
+          "fromValue": 0,
+          "toValue": 10,
+          "suffix": " SEC",
+          "accentColor": "#facc15",
+          "sfx": "none"
+        },
+        {
           "type": "impact_text",
           "text": "10-SECOND SWITCH",
           "delayFrac": 0.58,
@@ -211,35 +282,50 @@
     {
       "id": "stressed_enterprise",
       "tone": "sarcastic",
+      "transition": "whip_up",
       "narration": "Meanwhile, enterprise VP's were still scheduling committee meetings to approve an AI pilot—while half their engineers were already swiping personal cards for Cursor.",
-      "pauseAfterMs": 100,
+      "pauseAfterMs": 400,
       "sfx": "whoosh",
       "visual": {
         "type": "full_bleed",
         "src": "episodes/cursor-pilot/media/stressed_dev.jpg",
         "mediaType": "image",
         "motion": "zoom_in",
-        "dim": 0.14,
+        "framed": true,
+        "dim": 0.12,
         "reportBadge": false
       },
       "overlays": [
         {
           "type": "tape_banner",
           "text": "SHADOW IT GOES VIRAL",
-          "delayFrac": 0.25,
-          "yPct": 22,
+          "delayFrac": 0.22,
+          "yPct": 20,
           "rotateDeg": -3,
           "bgColor": "#facc15",
           "textColor": "#0b0d12",
           "sfx": "pop"
+        },
+        {
+          "type": "pip_card",
+          "src": "episodes/cursor-pilot/media/laughing_founder.jpg",
+          "mediaType": "image",
+          "delayFrac": 0.52,
+          "corner": "bottom-right",
+          "widthPx": 460,
+          "tag": "BOTTOM-UP",
+          "caption": "NO SALES TEAM NEEDED",
+          "rotateDeg": -2.5,
+          "sfx": "ding"
         }
       ]
     },
     {
       "id": "x_post",
       "tone": "takeaway",
+      "transition": "pop_in",
       "narration": "That's the real startup cheat code: don't sell to the boss, make a tool so addictive that engineers smuggle it into the building for you.",
-      "pauseAfterMs": 110,
+      "pauseAfterMs": 380,
       "sfx": "ding",
       "visual": {
         "type": "real_x_post",
@@ -256,13 +342,27 @@
         "likes": "42K",
         "bookmarks": "19K"
       },
-      "overlays": []
+      "overlays": [
+        {
+          "type": "kinetic_ticker",
+          "delayFrac": 0.1,
+          "items": [
+            "KILL SWITCHING COSTS",
+            "OWN THE UX SURFACE",
+            "PRODUCT SPEED > SALES TEAM"
+          ],
+          "bgColor": "#11131a",
+          "accentColor": "#ff5c6c",
+          "sfx": "none"
+        }
+      ]
     },
     {
       "id": "outro_stamp",
       "tone": "punchy",
+      "transition": "zoom_punch",
       "narration": "Drop a follow for three-minute breakdowns of how tiny startups outsmart tech giants.",
-      "pauseAfterMs": 260,
+      "pauseAfterMs": 360,
       "sfx": "boom",
       "visual": {
         "type": "punch_title",

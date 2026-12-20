@@ -31,6 +31,10 @@ export const RealXPost: React.FC<Props> = ({visual}) => {
     config: {damping: 20, stiffness: 160, mass: 0.8},
   });
 
+  const floatY = Math.sin(frame / 18) * 6;
+  const subtleZoom = 1 + Math.min(0.055, frame * 0.0004);
+  const subtleTilt = Math.cos(frame / 28) * 0.8;
+
   const initials = visual.author
     .split(/\s+/)
     .slice(0, 2)
@@ -71,27 +75,28 @@ export const RealXPost: React.FC<Props> = ({visual}) => {
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: '#111216',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
       }}
     >
-      {/* Pixel-faithful dark X/Twitter screenshot card like Fireship's Sam Altman post */}
+      {/* Pixel-faithful dark X/Twitter screenshot floating live on dark stage */}
       <div
         style={{
           width: 1220,
           backgroundColor: '#000000',
           border: '1.5px solid #2f3336',
-          borderRadius: 4,
+          borderRadius: 12,
           padding: '44px 52px 36px',
           display: 'flex',
           flexDirection: 'column',
           gap: 28,
           fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-          transform: `scale(${interpolate(enter, [0, 1], [0.95, 1])})`,
+          transform: `translateY(${floatY}px) rotate(${subtleTilt}deg) scale(${
+            interpolate(enter, [0, 1], [0.93, 1]) * subtleZoom
+          })`,
           opacity: enter,
-          boxShadow: '0 24px 70px rgba(0,0,0,0.75)',
+          boxShadow: '0 32px 96px rgba(0,0,0,0.85)',
         }}
       >
         {/* Header */}

@@ -76,11 +76,53 @@ export const StickerOverlaySchema = z.object({
   sfx: SfxNameSchema.default('none'),
 });
 
+export const PipCardOverlaySchema = z.object({
+  type: z.literal('pip_card'),
+  src: z.string().min(1),
+  mediaType: z.enum(['image', 'video']).default('image'),
+  delayFrac: z.number().min(0).max(0.9).default(0.28),
+  corner: z
+    .enum(['bottom-right', 'bottom-left', 'top-right', 'top-left'])
+    .default('bottom-right'),
+  widthPx: z.number().min(220).max(860).default(520),
+  caption: z.string().optional(),
+  tag: z.string().optional(),
+  rotateDeg: z.number().min(-12).max(12).default(-2),
+  sfx: SfxNameSchema.default('pop'),
+});
+
+export const LiveCounterOverlaySchema = z.object({
+  type: z.literal('live_counter'),
+  delayFrac: z.number().min(0).max(0.9).default(0.18),
+  corner: z
+    .enum(['top-right', 'top-left', 'bottom-right', 'bottom-left'])
+    .default('top-right'),
+  label: z.string().min(1),
+  prefix: z.string().optional(),
+  fromValue: z.number().default(0),
+  toValue: z.number(),
+  suffix: z.string().optional(),
+  accentColor: z.string().default('#34d399'),
+  sfx: SfxNameSchema.default('none'),
+});
+
+export const KineticTickerOverlaySchema = z.object({
+  type: z.literal('kinetic_ticker'),
+  delayFrac: z.number().min(0).max(0.85).default(0.05),
+  items: z.array(z.string().min(1)).min(1).max(8),
+  bgColor: z.string().default('#141720'),
+  accentColor: z.string().default('#ff4f5e'),
+  sfx: SfxNameSchema.default('none'),
+});
+
 export const OverlaySchema = z.discriminatedUnion('type', [
   ImpactTextOverlaySchema,
   TapeBannerOverlaySchema,
   HandArrowOverlaySchema,
   StickerOverlaySchema,
+  PipCardOverlaySchema,
+  LiveCounterOverlaySchema,
+  KineticTickerOverlaySchema,
 ]);
 
 export type SceneOverlay = z.infer<typeof OverlaySchema>;
@@ -94,6 +136,7 @@ export const FullBleedVisualSchema = z.object({
   motion: z
     .enum(['zoom_in', 'zoom_out', 'shake', 'pan_left', 'pan_right', 'none'])
     .default('zoom_in'),
+  framed: z.boolean().default(false),
   dim: z.number().min(0).max(0.85).default(0),
   reportBadge: z.boolean().default(false),
 });
@@ -326,12 +369,23 @@ export const VoiceToneSchema = z.enum([
 
 export type VoiceTone = z.infer<typeof VoiceToneSchema>;
 
+export const StageTransitionSchema = z.enum([
+  'whip_left',
+  'whip_up',
+  'pop_in',
+  'zoom_punch',
+  'hard_cut',
+]);
+
+export type StageTransitionType = z.infer<typeof StageTransitionSchema>;
+
 export const SceneSchema = z.object({
   id: z.string().regex(/^[a-z0-9_-]+$/i, 'Scene id must be alphanumeric/hyphen/underscore'),
   narration: z.string().min(1),
   tone: VoiceToneSchema.default('punchy'),
   voiceDirection: z.string().optional(),
-  pauseAfterMs: z.number().int().min(0).max(2000).default(110),
+  transition: StageTransitionSchema.default('pop_in'),
+  pauseAfterMs: z.number().int().min(0).max(2000).default(320),
   sfx: SfxNameSchema.default('none'),
   accent: AccentColorSchema.optional(),
   visual: VisualSchema,

@@ -30,7 +30,13 @@ export const RawVersus: React.FC<Props> = ({visual}) => {
   const rightSpring = spring({
     frame: Math.max(0, frame - rightStart),
     fps,
-    config: {damping: 14, stiffness: 260, mass: 0.65},
+    config: {damping: 13, stiffness: 280, mass: 0.6},
+  });
+
+  const dividerGrow = spring({
+    frame: Math.max(0, frame - 6),
+    fps,
+    config: {damping: 18, stiffness: 220, mass: 0.7},
   });
 
   const renderSide = (
@@ -42,6 +48,11 @@ export const RawVersus: React.FC<Props> = ({visual}) => {
       ? side.image
       : staticFile(side.image.replace(/^\/+/, ''));
 
+    // Continuous living motion: small doge shivers subtly, buff doge flex-pulses
+    const idleTransform = isLeft
+      ? `translateX(${Math.sin(frame * 1.4) * 2.5}px) translateY(${Math.cos(frame * 0.4) * 4}px)`
+      : `scale(${1 + Math.sin(frame * 0.25) * 0.032}) translateY(${Math.sin(frame * 0.18) * -6}px)`;
+
     return (
       <div
         style={{
@@ -51,23 +62,37 @@ export const RawVersus: React.FC<Props> = ({visual}) => {
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          padding: '60px 44px',
-          gap: 14,
+          padding: '54px 44px',
+          gap: 12,
+          position: 'relative',
           opacity: anim,
-          transform: `translateY(${interpolate(anim, [0, 1], [44, 0])}px) scale(${interpolate(
+          transform: `translateY(${interpolate(anim, [0, 1], [48, 0])}px) scale(${interpolate(
             anim,
             [0, 1],
-            [0.9, 1]
+            [0.88, 1]
           )})`,
         }}
       >
+        {/* Subtle spotlight pool behind each side */}
+        <div
+          style={{
+            position: 'absolute',
+            width: 560,
+            height: 560,
+            borderRadius: '50%',
+            background: `radial-gradient(circle, ${side.titleColor}24 0%, transparent 68%)`,
+            bottom: 80,
+            pointerEvents: 'none',
+          }}
+        />
+
         {side.kicker && (
           <div
             style={{
               fontFamily: FONTS.sans,
-              fontSize: 46,
+              fontSize: 44,
               fontWeight: 700,
-              color: '#f8fafc',
+              color: '#e2e8f0',
               letterSpacing: '-0.02em',
               textAlign: 'center',
             }}
@@ -79,11 +104,12 @@ export const RawVersus: React.FC<Props> = ({visual}) => {
         <div
           style={{
             fontFamily: FONTS.display,
-            fontSize: 84,
+            fontSize: 88,
             lineHeight: 1.0,
             color: side.titleColor,
             letterSpacing: '0.02em',
             textAlign: 'center',
+            textShadow: `0 6px 28px ${side.titleColor}44`,
           }}
         >
           {side.title}
@@ -93,7 +119,7 @@ export const RawVersus: React.FC<Props> = ({visual}) => {
           <div
             style={{
               fontFamily: FONTS.sans,
-              fontSize: 48,
+              fontSize: 44,
               fontWeight: 700,
               color: '#ffffff',
               textAlign: 'center',
@@ -107,11 +133,12 @@ export const RawVersus: React.FC<Props> = ({visual}) => {
         <Img
           src={src}
           style={{
-            width: isLeft ? 580 : 480,
-            height: isLeft ? 580 : 480,
+            width: isLeft ? 500 : 580,
+            height: isLeft ? 500 : 580,
             objectFit: 'contain',
             mixBlendMode: 'lighten',
-            marginTop: 8,
+            transform: idleTransform,
+            marginTop: 4,
           }}
         />
       </div>
@@ -121,7 +148,6 @@ export const RawVersus: React.FC<Props> = ({visual}) => {
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: '#111216',
         display: 'flex',
         flexDirection: 'row',
         alignItems: 'center',
@@ -130,6 +156,39 @@ export const RawVersus: React.FC<Props> = ({visual}) => {
       }}
     >
       {renderSide(visual.left, leftSpring, true)}
+
+      {/* Snappy vertical divider + VS stamp */}
+      <div
+        style={{
+          position: 'absolute',
+          left: '50%',
+          top: '12%',
+          bottom: '12%',
+          width: 3,
+          background:
+            'linear-gradient(180deg, transparent, rgba(255,255,255,0.28), transparent)',
+          transform: `translateX(-50%) scaleY(${dividerGrow})`,
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          left: '50%',
+          top: '50%',
+          transform: `translate(-50%, -50%) scale(${dividerGrow}) rotate(-6deg)`,
+          backgroundColor: '#ff4f5e',
+          color: '#0b0d12',
+          fontFamily: FONTS.display,
+          fontSize: 46,
+          padding: '8px 22px',
+          borderRadius: 10,
+          boxShadow: '0 12px 32px rgba(0, 0, 0, 0.7)',
+          zIndex: 12,
+        }}
+      >
+        VS
+      </div>
+
       {renderSide(visual.right, rightSpring, false)}
     </AbsoluteFill>
   );

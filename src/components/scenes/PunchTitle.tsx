@@ -39,18 +39,46 @@ export const PunchTitle: React.FC<Props> = ({visual}) => {
       : staticFile(visual.heroImage.replace(/^\/+/, ''))
     : null;
 
+  const shakeDecay = Math.exp(-frame * 0.22);
+  const shakeX = Math.sin(frame * 3.1) * 10 * shakeDecay;
+  const shakeY = Math.cos(frame * 3.7) * 8 * shakeDecay;
+  const ringScale = 0.85 + Math.sin(frame / 14) * 0.08;
+
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: '#111216',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: resolvedHero ? 'flex-end' : 'center',
         paddingBottom: resolvedHero ? 100 : 0,
         overflow: 'hidden',
+        transform: `translate(${shakeX}px, ${shakeY}px)`,
       }}
     >
+      {/* Subtle animated concentric energy pulse behind punch title */}
+      <div
+        style={{
+          position: 'absolute',
+          width: 920,
+          height: 920,
+          borderRadius: '50%',
+          border: `2px solid ${visual.headlineColor}28`,
+          transform: `scale(${ringScale})`,
+          pointerEvents: 'none',
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          width: 620,
+          height: 620,
+          borderRadius: '50%',
+          background: `radial-gradient(circle, ${visual.headlineColor}22 0%, transparent 68%)`,
+          transform: `scale(${ringScale * 1.1})`,
+          pointerEvents: 'none',
+        }}
+      />
       {resolvedHero && (
         <Img
           src={resolvedHero}
