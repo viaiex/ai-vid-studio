@@ -53,7 +53,7 @@ if not shutil.which("espeak-ng") or not shutil.which("ffmpeg"):
     run("apt-get -qq update")
     run(
         "DEBIAN_FRONTEND=noninteractive apt-get -qq install -y "
-        "espeak-ng ffmpeg libnss3 libdbus-1-3 libatk1.0-0 libx11-xcb1 "
+        "espeak-ng ffmpeg sox libnss3 libdbus-1-3 libatk1.0-0 libx11-xcb1 "
         "libxcomposite1 libxcursor1 libxdamage1 libxi6 libxtst6 libcups2 "
         "libxss1 libxrandr2 libatk-bridge2.0-0 libpangocairo-1.0-0 "
         "libgtk-3-0 libgbm1 fonts-inter fonts-dejavu-core"
@@ -81,14 +81,14 @@ if not os.path.exists(f"{TTS_VENV}/bin/python"):
     run(f"uv venv --python 3.12 {TTS_VENV}")
     run(
         f"uv pip install --python {TTS_VENV}/bin/python "
-        "'kokoro>=0.9.4' soundfile numpy faster-whisper torch "
+        "'kokoro>=0.9.4' qwen-tts soundfile numpy faster-whisper torch "
         "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"
     )
 else:
-    log("Python 3.12 TTS venv already provisioned; ensuring en_core_web_sm is present...")
+    log("Python 3.12 TTS venv already provisioned; ensuring qwen-tts & en_core_web_sm are present...")
     run(
-        f"{TTS_VENV}/bin/python -c 'import en_core_web_sm' || "
-        f"uv pip install --python {TTS_VENV}/bin/python "
+        f"{TTS_VENV}/bin/python -c 'import en_core_web_sm, qwen_tts' || "
+        f"uv pip install --python {TTS_VENV}/bin/python qwen-tts "
         "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"
     )
 
@@ -116,16 +116,16 @@ run(f"{TTS_VENV}/bin/python {PROJECT_DIR}/scripts/generate_voice_and_captions.py
 log("Step 4/5: Validating episode & generated timing/audio...")
 run(f"npm run validate -- {EPISODE_SLUG}", cwd=PROJECT_DIR)
 
-# 5. Render final 1080p MP4 via Remotion
+# 5. Render final 1080p MP4 via Remotion (high-concurrency + fast x264)
 log("Step 5/5: Rendering 1920x1080 H.264 MP4 via Remotion...")
 os.makedirs(f"{PROJECT_DIR}/out", exist_ok=True)
 output_mp4 = f"{PROJECT_DIR}/out/{EPISODE_SLUG}.mp4"
 props_json = json.dumps({"episodeSlug": EPISODE_SLUG})
-concurrency = min(6, max(2, (os.cpu_count() or 2) // 2))
+concurrency = min(12, max(4, os.cpu_count() or 4))
 
 run(
     f"npx remotion render EpisodeVideo {output_mp4} "
-    f"--props='{props_json}' --concurrency={concurrency} --codec=h264",
+    f"--props='{props_json}' --concurrency={concurrency} --codec=h264 --x264-preset=veryfast",
     cwd=PROJECT_DIR,
 )
 

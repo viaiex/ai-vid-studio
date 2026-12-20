@@ -313,9 +313,24 @@ export const VisualSchema = z.discriminatedUnion('type', [
 
 export type SceneVisual = z.infer<typeof VisualSchema>;
 
+export const VoiceToneSchema = z.enum([
+  'hook',
+  'punchy',
+  'deadpan',
+  'sarcastic',
+  'hype',
+  'twist',
+  'takeaway',
+  'neutral',
+]);
+
+export type VoiceTone = z.infer<typeof VoiceToneSchema>;
+
 export const SceneSchema = z.object({
   id: z.string().regex(/^[a-z0-9_-]+$/i, 'Scene id must be alphanumeric/hyphen/underscore'),
   narration: z.string().min(1),
+  tone: VoiceToneSchema.default('punchy'),
+  voiceDirection: z.string().optional(),
   pauseAfterMs: z.number().int().min(0).max(2000).default(110),
   sfx: SfxNameSchema.default('none'),
   accent: AccentColorSchema.optional(),
@@ -334,14 +349,21 @@ export const EpisodeSchema = z.object({
   fps: z.number().int().min(24).max(60).default(30),
   voice: z
     .object({
-      model: z.literal('kokoro').default('kokoro'),
-      voiceId: z.string().default('am_michael'),
-      speed: z.number().min(0.75).max(1.4).default(1.12),
+      model: z.enum(['qwen3', 'kokoro']).default('qwen3'),
+      voiceId: z.string().default('Aiden'),
+      speed: z.number().min(0.75).max(1.4).default(1.08),
+      baseDirection: z
+        .string()
+        .default(
+          'Speak like a sharp, charismatic American tech YouTuber with punchy dynamic energy, crisp enunciation, and witty insider timing.'
+        ),
     })
     .default({
-      model: 'kokoro',
-      voiceId: 'am_michael',
-      speed: 1.12,
+      model: 'qwen3',
+      voiceId: 'Aiden',
+      speed: 1.08,
+      baseDirection:
+        'Speak like a sharp, charismatic American tech YouTuber with punchy dynamic energy, crisp enunciation, and witty insider timing.',
     }),
   music: z
     .object({

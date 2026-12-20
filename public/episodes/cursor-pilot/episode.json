@@ -6,9 +6,10 @@
   "channelTag": "THE STARTUP REPORT",
   "fps": 30,
   "voice": {
-    "model": "kokoro",
-    "voiceId": "am_michael",
-    "speed": 1.12
+    "model": "qwen3",
+    "voiceId": "Aiden",
+    "speed": 1.08,
+    "baseDirection": "Speak like a sharp, charismatic American tech YouTuber with punchy dynamic energy, crisp enunciation, and witty insider timing."
   },
   "music": {
     "track": "dark-pulse.wav",
@@ -17,6 +18,7 @@
   "scenes": [
     {
       "id": "castle_moat",
+      "tone": "hook",
       "narration": "Microsoft built a trillion-dollar castle: they own GitHub, they own VS Code, and they backed OpenAI with billions.",
       "pauseAfterMs": 90,
       "sfx": "whoosh",
@@ -53,6 +55,7 @@
     },
     {
       "id": "smug_fork",
+      "tone": "twist",
       "narration": "And then a twelve-person startup forked their own open-source editor and stole the entire AI coding market.",
       "pauseAfterMs": 120,
       "sfx": "boom",
@@ -89,6 +92,7 @@
     },
     {
       "id": "one_shotted",
+      "tone": "deadpan",
       "narration": "GitHub Copilot's untouchable lead got one-shotted in under two years.",
       "pauseAfterMs": 120,
       "sfx": "boom",
@@ -103,6 +107,7 @@
     },
     {
       "id": "benchmark_chart",
+      "tone": "hype",
       "narration": "Slack took twenty-four months to hit one hundred million in recurring revenue. Cursor blew past it in twenty-one months with basically zero ad spend.",
       "pauseAfterMs": 100,
       "sfx": "whoosh",
@@ -147,6 +152,7 @@
     },
     {
       "id": "doge_versus",
+      "tone": "punchy",
       "narration": "Why did they win? Because Copilot stayed trapped inside a polite sidebar extension, while Cursor forked the entire editor.",
       "pauseAfterMs": 120,
       "sfx": "scratch",
@@ -172,6 +178,7 @@
     },
     {
       "id": "burning_crt",
+      "tone": "hype",
       "narration": "Owning the editor meant custom tab-prediction, multi-file diffs, and zero friction—every developer imported their VS Code setup in ten seconds.",
       "pauseAfterMs": 100,
       "sfx": "glitch",
@@ -203,6 +210,7 @@
     },
     {
       "id": "stressed_enterprise",
+      "tone": "sarcastic",
       "narration": "Meanwhile, enterprise VP's were still scheduling committee meetings to approve an AI pilot—while half their engineers were already swiping personal cards for Cursor.",
       "pauseAfterMs": 100,
       "sfx": "whoosh",
@@ -229,6 +237,7 @@
     },
     {
       "id": "x_post",
+      "tone": "takeaway",
       "narration": "That's the real startup cheat code: don't sell to the boss, make a tool so addictive that engineers smuggle it into the building for you.",
       "pauseAfterMs": 110,
       "sfx": "ding",
@@ -251,6 +260,7 @@
     },
     {
       "id": "outro_stamp",
+      "tone": "punchy",
       "narration": "Drop a follow for three-minute breakdowns of how tiny startups outsmart tech giants.",
       "pauseAfterMs": 260,
       "sfx": "boom",

@@ -20,34 +20,38 @@ fs.mkdirSync(path.join(targetDir, 'media'), {recursive: true});
 const template = {
   slug: rawSlug,
   title: 'Untitled Startup Breakdown',
-  channelTag: 'STARTUP REPORT',
+  style: 'fireship',
+  showCaptions: false,
+  channelTag: 'THE STARTUP REPORT',
   fps: 30,
   voice: {
-    model: 'kokoro',
-    voiceId: 'am_michael',
+    model: 'qwen3',
+    voiceId: 'Aiden',
     speed: 1.08,
+    baseDirection:
+      'Speak like a sharp, charismatic American tech YouTuber with punchy dynamic energy, crisp enunciation, and witty insider timing.',
   },
   music: {
     track: 'dark-pulse.wav',
-    volume: 0.11,
+    volume: 0.07,
   },
   scenes: [
     {
       id: 'hook',
-      narration: 'Drop your punchy opening hook here.',
-      pauseAfterMs: 220,
-      sfx: 'thud',
+      tone: 'hook',
+      narration: 'Drop your punchy cold-open hook here.',
+      pauseAfterMs: 110,
+      sfx: 'boom',
       visual: {
-        type: 'kinetic_hook',
-        kicker: 'STARTUP REPORT',
-        headline: 'Your Hook Headline Here',
-        highlightWord: 'Hook',
-        subtext: 'One sharp sentence framing why this matters.',
-        accent: 'orange',
+        type: 'punch_title',
+        headline: 'HOOK TITLE',
+        headlineColor: '#ff4f5e',
+        reportBadge: true,
       },
+      overlays: [],
     },
   ],
 };
 
 fs.writeFileSync(targetFile, JSON.stringify(template, null, 2) + '\n', 'utf-8');
-console.log(`Created starter episode at ${targetFile}`);
+console.log(`Created starter Fireship v2 episode at ${targetFile}`);
