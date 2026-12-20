@@ -8,6 +8,14 @@ import sys
 import numpy as np
 import soundfile as sf
 import torch
+
+# Compatibility shim for PyTorch >=2.10 where torch.jit.script was removed,
+# which spacy's entry-point discovery still touches via spacy-curated-transformers.
+if not hasattr(torch.jit, "script"):
+    def _jit_script_noop(obj=None, *_args, **_kwargs):
+        return obj if obj is not None else (lambda fn: fn)
+    torch.jit.script = _jit_script_noop  # type: ignore[attr-defined]
+
 from faster_whisper import WhisperModel
 from kokoro import KPipeline
 
