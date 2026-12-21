@@ -6,4 +6,5 @@ dist/
 .DS_Store
 Thumbs.db
 public/episodes/*/voiceover.wav
-public/episodes/*/voiceover.mp3
+tools/
+tts_cache/

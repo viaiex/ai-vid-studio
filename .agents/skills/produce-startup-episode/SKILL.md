@@ -1,88 +1,93 @@
 ---
 name: produce-startup-episode
 description: >-
-  End-to-end showrunner, researcher, scriptwriter, visual director, credible
-  asset collector, and cloud producer for 3–4 minute Fireship-style startup/tech
-  YouTube videos. Activate whenever the user gives a startup/business/tech
-  topic, asks to write a video script, research an episode, build an episode
-  storyboard, or render a new video.
+  End-to-end showrunner, packager, researcher, comedy A/V scriptwriter,
+  word-bound visual editor, and split-cloud producer for viral Fireship-style
+  tech/startup YouTube videos. Activate whenever the user gives a topic, asks
+  to write a script, package an episode, build a storyboard, or render a video.
 ---
 
-# Produce Startup Episode (v4 Pipeline)
+# Produce Startup Episode (v5 Pro Fireship Workflow)
 
-Follow this strict **7-stage workflow** whenever the user gives a topic (or Notion idea) to turn into a video. **Never skip Stage 1 (Research), Stage 3 (Real Asset Collection), or Stage 7 (Post-Render Self-Audit).**
+Follow this **8-stage pro editor workflow**. Every stage exists to maximize entertainment, visual punch, and compute efficiency.
 
-## Stage 1 — Source-Backed Research (`research.md`)
-Read [research-protocol.md](./references/research-protocol.md).
-1. Choose a lowercase kebab-case `slug` (e.g., `linear-vs-jira`).
-2. Run targeted `search_web` queries for primary sources (official product sites, pricing/docs, funding/ARR milestones, competitor numbers, real founder tweets/quotes, controversies, and the hidden catch/twist).
-3. Write `public/episodes/<slug>/research.md` containing:
-   - The core paradox / hook angle + skeptical insider critique
-   - Verified numbers & chart series **with exact source URLs**
-   - Exact founder/exec/critic quotes & dates
-   - The mid-video twist / catch
-   - **Verified Real Visual URLs:** official product pages, GitHub repos, Hugging Face cards, press articles (`og:image` targets), and real founder/product press photos.
+## Stage 1 — Packaging & Source-Backed Research (`packaging.md` + `research.md`)
+Read [research-protocol.md](./references/research-protocol.md) and [fireship-style-bible.md](./references/fireship-style-bible.md).
+1. Choose a lowercase kebab-case `slug`.
+2. Run targeted `search_web` queries for verified numbers, timelines, primary receipts (product sites, GitHub, pricing, press headlines), official YouTube trailers/demos, controversies, and the hidden catch.
+3. Write `public/episodes/<slug>/research.md` with source URLs + exact URLs for screenshots, logos, and official video clips.
+4. Write `public/episodes/<slug>/packaging.md` containing:
+   - **Angle / Why Now** (the hook conflict)
+   - **3 Viral Title Options** (curiosity-gap Fireship style, never dry encyclopedia titles)
+   - **Thumbnail Concept** (≤3 words, unmistakable visual contrast)
 
-## Stage 2 — Fast-Cut Scriptwriting & Audit (`script.md`)
+## Stage 2 — Two-Column A/V Comedy Script (`script.md`) + **USER APPROVAL GATE**
 Read [scriptwriting-bible.md](./references/scriptwriting-bible.md).
-1. Draft a **520–640 word** (~3:20–4:00) script structured across the **6-Beat Tension Curve** (Hook → Fortress → Mechanism → Mid-Video Twist → Scoreboard → Mic-Drop Exit).
-2. Break the script into **34–46 rapid micro-scenes (10–20 words each, avg <=17 words/cut)** so visuals snap every **3.5–5.5 seconds** (never 8-second static slides!).
-3. Assign each scene a cohesive voice `tone` (`hook`, `punchy`, `deadpan`, `sarcastic`, `hype`, `twist`, `takeaway`) and mark 1–2 big reversal beats with `musicDrop: true` for dramatic audio tension.
-4. **TTS Phonetic Check:** Replace hyphenated acronyms (`D-Q-N` → `D Q N`), check tricky proper nouns so Qwen3-TTS pronounces them cleanly, and kill all AI clichés.
-5. Save to `public/episodes/<slug>/script.md`. *(If the user asked for script review first, pause here.)*
+1. Draft narration at **~185 WPM** (~480–650 words for 2:45–3:45), grouped into **14–22 natural multi-sentence voice chunks** (2–4 flowing sentences per chunk so Qwen3-TTS keeps natural prosody instead of resetting every line!).
+2. Write `public/episodes/<slug>/script.md` as a **Two-Column A/V Script**:
+   - **Left column:** Spoken narration (`[tone]`, phonetic TTS hygiene — `"D Q N"` not `"D-Q-N"`, natural contractions).
+   - **Right column:** **2–5 rapid word-bound visual beats per chunk** (`@word` → exact visual primitive, meme slug from `public/library/memes/catalog.json`, clip, tight `ui_zoom` receipt, or contrast gag text that adds a *second joke* instead of parroting narration!).
+3. **STOP AND GET USER APPROVAL:** Present `packaging.md` + `script.md` to the user. Do NOT spend GPU/render compute until the user signs off on the script and humor!
 
-## Stage 3 — Automated Credible Asset Collection (`assets-manifest.json` → `media/real/`)
-**Every full episode MUST ground its story in real visual receipts — never 100% AI illustrations.**
-1. Write `public/episodes/<slug>/assets-manifest.json` specifying:
-   - `screenshots`: 4–6 live webpage captures (official homepage/product UI, GitHub repo, Hugging Face card, pricing/docs, press headline)
-   - `ogScrapes`: 2–4 official article/trailer/press pages to extract real `og:image` hero photos or product stills
-   - `downloads`: any direct verified press/founder/product image URLs
-2. Run the automated collector:
+## Stage 3 — Voice-First GPU TTS (`scripts/colab_tts.py`) — *~3–4 min, ~0.15 units*
+Generate and lock the voiceover **BEFORE** finalizing beat timing!
+1. Create a lightweight starter `episode.json` with the approved narration chunks (`scenes[]` + `voice.speed: 1.13`, `music.track: "lofi-groove.wav"` or `"dark-pulse.wav"`), commit & push.
+2. Run ONLY the GPU voice job and **immediately shut down the GPU**:
    ```powershell
-   node scripts/collect_assets.mjs <slug>
+   colab new --gpu T4 --high-mem -s ai-vid-tts
+   colab exec -s ai-vid-tts --timeout 600 --env EPISODE_SLUG=<slug> -f scripts/colab_tts.py
+   colab download -s ai-vid-tts /content/ai-vid-studio/public/episodes/<slug>/voiceover.mp3 public/episodes/<slug>/voiceover.mp3
+   colab download -s ai-vid-tts /content/ai-vid-studio/public/episodes/<slug>/timing.json public/episodes/<slug>/timing.json
+   colab download -s ai-vid-tts /content/ai-vid-studio/public/episodes/<slug>/words.json public/episodes/<slug>/words.json
+   colab download -s ai-vid-tts /content/ai-vid-studio/public/episodes/<slug>/tts_qa_report.json public/episodes/<slug>/tts_qa_report.json
+   colab stop -s ai-vid-tts
    ```
-3. **Visual Verification Gate:** Inspect every collected asset in `public/episodes/<slug>/media/real/` with `read_file`! Discard any cookie-wall, 404, blank, or low-res capture and re-capture or replace it before building `episode.json`.
-4. **Identity Rule:** Never put a generic AI face under a real founder's name. If no clean real press photo is available, use a real webpage screenshot (`web_evidence`) or graphic typography instead.
+3. Listen to `public/episodes/<slug>/voiceover.mp3` via `read_file` and inspect `tts_qa_report.json` to confirm crisp pronunciation & energetic ~185 WPM cadence right away.
 
-## Stage 4 — Bespoke Metaphor Visuals (Only Where Real Assets Don't Exist)
-1. Reuse staple memes from `public/shared/memes/` (`buff_doge`, `small_doge`, `castle_moat`, `popping_bubble`, `burning_crt`, `stressed_dev`) sparingly.
-2. Generate 6–10 bespoke episode-specific metaphors/editorial illustrations (16:9) via `image-generator` for abstract hooks, comedic juxtapositions, and narrative beats — never reusing the same image back-to-back or >2x in one episode.
+## Stage 4 — Media, Footage, Meme & Logo Collection
+Collect real visual fuel — NEVER build a slideshow out of AI art!
+1. **Live Screenshots & Press Stills:** Write `public/episodes/<slug>/assets-manifest.json` and run `npm run collect:assets -- <slug>`. Visually verify every file in `media/real/` via `read_file`!
+2. **Real Video Clips (Mandatory 3–6 clips):** Clip 1.5–4s muted HD segments from official trailers/demos/launches:
+   ```powershell
+   node scripts/clip_video.mjs <slug> <clip_name> "<youtube-url>" <start-sec> <duration-sec>
+   ```
+3. **Logos:** Fetch any missing brand SVGs in 1 second:
+   ```powershell
+   node scripts/fetch_logo.mjs <slug1> <slug2>
+   ```
+4. **Memes:** Pick from our 45-template `public/library/memes/catalog.json` (`drake`, `two_buttons`, `distracted_boyfriend`, `this_is_fine`, `disaster_girl`, `always_has_been`, `grus_plan`, `panik_kalm`, `clown_makeup`, `trade_offer`, `anakin_padme`, `monkey_puppet`, `surprised_pikachu`, `hide_the_pain_harold`, `laughing_leo`, etc.).
+5. **Custom AI Visuals (Optional, MAX ≤3):** Generate ONLY when an absurd bespoke gag is itself the punchline.
 
-## Stage 5 — Storyboard Compilation, Validation & Local Still Check (`episode.json`)
+## Stage 5 — Word-Bound Beat Storyboard (`episode.json`)
 Read [visual-director-guide.md](./references/visual-director-guide.md).
-1. Compile `public/episodes/<slug>/episode.json` using the **9 Fireship v4 primitives**:
-   - `web_evidence` (real screenshots in neo-brutalist browser frames with highlight boxes/callouts — minimum 3–5 per full episode!)
-   - `flow_diagram` (animated 2–4 node architecture/mechanism explainers — use whenever explaining *how* a tech works!)
-   - `kinetic_slam` (beat-synced stacked typography slams for punch lines)
-   - `annotated_chart` (verified data with mandatory `source`, never center `impact_text` blocking bars)
-   - `full_bleed`, `raw_versus`, `crt_composite`, `real_x_post` (ONLY for real tweets with real numeric metrics!), `punch_title` (strictly <=16 words!)
-2. Run strict preflight checks:
+1. Wire **60–100+ rapid visual beats** using `scene.beats[]` with `atWord` bound to exact spoken words in `words.json`!
+2. Alternate: **Tight `ui_zoom` receipt → `meme_template` / `reaction_cut` punchline → `video_clip` real footage → `logo_slam` / `headline_stack` / `collage` → `annotated_chart` / `flow_diagram`**.
+3. Run strict preflight validation:
    ```powershell
    npm run typecheck
    npm run validate -- <slug>
    ```
-3. Render 2–3 key stills locally (`npx remotion still EpisodeVideo out/<slug>-check.png --frame=<N> --props='{"episodeSlug":"<slug>"}'`) for any charts, `web_evidence`, or `flow_diagram` scenes and visually inspect with `read_file` to guarantee zero overlap or safe-zone clipping.
-4. Commit `public/episodes/<slug>/` cleanly and `git push origin main`.
 
-## Stage 6 — Cloud Production on Google Colab
-1. Spin up a Colab GPU (`colab new --gpu T4 --high-mem -s ai-vid-prod`, or `--gpu L4` if unqueued).
-2. Execute the cloud producer (which now automatically runs Qwen3-TTS Aiden + per-scene **Whisper QA auto-reroll** + Remotion 1080p render):
-   ```powershell
-   colab exec -s ai-vid-prod --timeout 1200 --env EPISODE_SLUG=<slug> -f scripts/colab_produce.py
-   ```
-3. Download the MP4 and `tts_qa_report.json`:
-   ```powershell
-   colab download -s ai-vid-prod /content/ai-vid-studio/out/<slug>.mp4 out/<slug>.mp4
-   ```
-4. **Immediately terminate the VM** and verify zero burn:
-   ```powershell
-   colab stop -s ai-vid-prod
-   colab usage
-   ```
+## Stage 6 — Fast Local Proxy Contact-Sheet Review (`npm run proxy`)
+Bundle once and visually inspect every beat locally in ~1–2 minutes BEFORE final render:
+```powershell
+npm run proxy -- <slug>
+```
+Open `out/proxy/<slug>/proxy_sheet_*.jpg` via `read_file`. Fix any unreadable crop, empty frame, or bad alignment immediately (zero GPU cost!).
 
-## Stage 7 — Mandatory Post-Render Self-Audit
-Before declaring the episode done:
-1. Extract timestamped contact sheets (every ~4–5s) and `audio.mp3` from `out/<slug>.mp4` using Remotion's bundled `ffmpeg.exe` into your scratch folder.
-2. Visually inspect the contact sheets with `read_file` (confirm zero blank flashes, zero clipped overlays, zero overlapping chart labels, crisp real screenshots).
-3. Listen to `audio.mp3` with `read_file` (confirm zero garbled pronunciations, cohesive booth voice, balanced SFX/music drops).
-4. Report any subtle findings honestly alongside the embedded `out/<slug>.mp4`, exact duration, file size, and Colab compute units spent.
+## Stage 7 — Zero-GPU Parallel CPU Render (GitHub Actions Matrix)
+1. Commit `public/episodes/<slug>/` (including compact `voiceover.mp3`, `timing.json`, `words.json`, `media/`) and `git push origin main`.
+2. Trigger the **free 4-way parallel CPU render** (`0.00` Colab units, ~2.5–3.5 min!):
+   ```powershell
+   gh workflow run render-episode.yml -f slug=<slug> -f chunks=4
+   ```
+   *(Fallback if repo is private: run `scripts/colab_render.py` on a cheap CPU-only Colab session `colab new -s ai-vid-cpu` and `colab stop` after downloading.)*
+3. Download the merged 1080p MP4 artifact to `out/<slug>.mp4` via `gh run download`.
+
+## Stage 8 — Automated Fireship Taste Scorecard & Audio/Visual Audit
+Before presenting the video as done:
+1. Run the automated empirical scorecard:
+   ```powershell
+   npm run score -- <slug> out/<slug>.mp4
+   ```
+2. Extract contact sheets + audio and inspect both via `read_file`. Report the exact scorecard numbers honestly alongside the embedded `out/<slug>.mp4`.

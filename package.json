@@ -6,6 +6,10 @@
   "scripts": {
     "studio": "remotion studio",
     "validate": "tsx scripts/validate-episode.ts",
+    "proxy": "node scripts/render_proxy_sheet.mjs",
+    "score": "node scripts/score_video.mjs",
+    "collect:assets": "node scripts/collect_assets.mjs",
+    "build:memes": "node scripts/build_meme_library.mjs",
     "new:episode": "tsx scripts/new-episode.ts",
     "gen:audio": "node scripts/generate-audio-assets.mjs",
     "typecheck": "tsc --noEmit",

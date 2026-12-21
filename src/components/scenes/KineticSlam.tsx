@@ -41,12 +41,24 @@ export const KineticSlam: React.FC<Props> = ({visual}) => {
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '80px 96px',
+        padding: '64px 72px',
         overflow: 'hidden',
+        backgroundColor: '#141824',
       }}
     >
+      {/* Textured geometric glow backdrop so kinetic slams never read as empty black void */}
+      <AbsoluteFill
+        style={{
+          backgroundImage: `
+            radial-gradient(circle at 50% 48%, ${visual.accentColor}2e 0%, transparent 62%),
+            linear-gradient(rgba(255,255,255,0.06) 2px, transparent 2px),
+            linear-gradient(90deg, rgba(255,255,255,0.06) 2px, transparent 2px)
+          `,
+          backgroundSize: '100% 100%, 72px 72px, 72px 72px',
+        }}
+      />
       {resolvedBg && (
-        <AbsoluteFill style={{overflow: 'hidden', opacity: 0.24}}>
+        <AbsoluteFill style={{overflow: 'hidden', opacity: 0.34}}>
           <Img
             src={resolvedBg}
             style={{

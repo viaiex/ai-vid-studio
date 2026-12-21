@@ -1,0 +1,750 @@
+{
+  "count": 45,
+  "memes": [
+    {
+      "slug": "drake",
+      "name": "Drake Hotline Bling",
+      "file": "library/memes/drake.jpg",
+      "width": 1200,
+      "height": 1200,
+      "tags": [
+        "contrast",
+        "rejection",
+        "upgrade",
+        "choice"
+      ],
+      "layout": "drake",
+      "slots": [
+        {
+          "xPct": 52,
+          "yPct": 8,
+          "wPct": 45,
+          "hPct": 40,
+          "label": "reject"
+        },
+        {
+          "xPct": 52,
+          "yPct": 55,
+          "wPct": 45,
+          "hPct": 40,
+          "label": "approve"
+        }
+      ]
+    },
+    {
+      "slug": "two_buttons",
+      "name": "Two Buttons",
+      "file": "library/memes/two_buttons.jpg",
+      "width": 600,
+      "height": 908,
+      "tags": [
+        "dilemma",
+        "sweat",
+        "choice",
+        "trap"
+      ],
+      "layout": "top_bottom",
+      "slots": [
+        {
+          "xPct": 12,
+          "yPct": 12,
+          "wPct": 36,
+          "hPct": 24,
+          "label": "left_btn"
+        },
+        {
+          "xPct": 52,
+          "yPct": 6,
+          "wPct": 38,
+          "hPct": 24,
+          "label": "right_btn"
+        }
+      ]
+    },
+    {
+      "slug": "distracted_boyfriend",
+      "name": "Distracted Boyfriend",
+      "file": "library/memes/distracted_boyfriend.jpg",
+      "width": 1200,
+      "height": 800,
+      "tags": [
+        "pivot",
+        "hype",
+        "betrayal",
+        "shiny_new"
+      ],
+      "layout": "labels",
+      "slots": [
+        {
+          "xPct": 18,
+          "yPct": 66,
+          "wPct": 30,
+          "hPct": 18,
+          "label": "new_thing"
+        },
+        {
+          "xPct": 48,
+          "yPct": 54,
+          "wPct": 26,
+          "hPct": 18,
+          "label": "buyer"
+        },
+        {
+          "xPct": 72,
+          "yPct": 60,
+          "wPct": 26,
+          "hPct": 18,
+          "label": "old_thing"
+        }
+      ]
+    },
+    {
+      "slug": "buff_doge_cheems",
+      "name": "Buff Doge vs. Cheems",
+      "file": "library/memes/buff_doge_cheems.png",
+      "width": 937,
+      "height": 720,
+      "tags": [
+        "versus",
+        "flex",
+        "weak",
+        "contrast"
+      ],
+      "layout": "split",
+      "slots": [
+        {
+          "xPct": 6,
+          "yPct": 6,
+          "wPct": 42,
+          "hPct": 22,
+          "label": "strong"
+        },
+        {
+          "xPct": 54,
+          "yPct": 6,
+          "wPct": 42,
+          "hPct": 22,
+          "label": "weak"
+        }
+      ]
+    },
+    {
+      "slug": "expanding_brain",
+      "name": "Expanding Brain",
+      "file": "library/memes/expanding_brain.jpg",
+      "width": 857,
+      "height": 1202,
+      "tags": [
+        "escalation",
+        "galaxy_brain",
+        "absurd",
+        "irony"
+      ],
+      "layout": "stack",
+      "slots": [
+        {
+          "xPct": 4,
+          "yPct": 4,
+          "wPct": 45,
+          "hPct": 22,
+          "label": "lvl1"
+        },
+        {
+          "xPct": 4,
+          "yPct": 29,
+          "wPct": 45,
+          "hPct": 22,
+          "label": "lvl2"
+        },
+        {
+          "xPct": 4,
+          "yPct": 54,
+          "wPct": 45,
+          "hPct": 22,
+          "label": "lvl3"
+        },
+        {
+          "xPct": 4,
+          "yPct": 77,
+          "wPct": 45,
+          "hPct": 20,
+          "label": "lvl4"
+        }
+      ]
+    },
+    {
+      "slug": "change_my_mind",
+      "name": "Change My Mind",
+      "file": "library/memes/change_my_mind.jpg",
+      "width": 482,
+      "height": 361,
+      "tags": [
+        "hot_take",
+        "opinion",
+        "debate"
+      ],
+      "layout": "single",
+      "slots": [
+        {
+          "xPct": 34,
+          "yPct": 56,
+          "wPct": 52,
+          "hPct": 24,
+          "label": "sign"
+        }
+      ]
+    },
+    {
+      "slug": "disaster_girl",
+      "name": "Disaster Girl",
+      "file": "library/memes/disaster_girl.jpg",
+      "width": 500,
+      "height": 375,
+      "tags": [
+        "chaos",
+        "burn",
+        "smug",
+        "disruption"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    },
+    {
+      "slug": "always_has_been",
+      "name": "Always Has Been",
+      "file": "library/memes/always_has_been.png",
+      "width": 960,
+      "height": 540,
+      "tags": [
+        "twist",
+        "reveal",
+        "truth",
+        "betrayal"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    },
+    {
+      "slug": "grus_plan",
+      "name": "Gru's Plan",
+      "file": "library/memes/grus_plan.jpg",
+      "width": 700,
+      "height": 449,
+      "tags": [
+        "backfire",
+        "plan",
+        "fail",
+        "irony"
+      ],
+      "layout": "quad",
+      "slots": null
+    },
+    {
+      "slug": "panik_kalm",
+      "name": "Panik Kalm Panik",
+      "file": "library/memes/panik_kalm.png",
+      "width": 640,
+      "height": 881,
+      "tags": [
+        "panic",
+        "relief",
+        "twist",
+        "rollercoaster"
+      ],
+      "layout": "stack",
+      "slots": null
+    },
+    {
+      "slug": "uno_draw_25",
+      "name": "UNO Draw 25 Cards",
+      "file": "library/memes/uno_draw_25.jpg",
+      "width": 500,
+      "height": 494,
+      "tags": [
+        "refusal",
+        "stubborn",
+        "corporate",
+        "legacy"
+      ],
+      "layout": "split",
+      "slots": null
+    },
+    {
+      "slug": "bernie_asking",
+      "name": "Bernie I Am Once Again Asking For Your Support",
+      "file": "library/memes/bernie_asking.jpg",
+      "width": 750,
+      "height": 750,
+      "tags": [
+        "funding",
+        "money",
+        "vc",
+        "begging"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    },
+    {
+      "slug": "sad_pablo",
+      "name": "Sad Pablo Escobar",
+      "file": "library/memes/sad_pablo.jpg",
+      "width": 720,
+      "height": 709,
+      "tags": [
+        "waiting",
+        "bored",
+        "slow",
+        "loneliness"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    },
+    {
+      "slug": "hide_the_pain_harold",
+      "name": "Hide the Pain Harold",
+      "file": "library/memes/hide_the_pain_harold.jpg",
+      "width": 480,
+      "height": 601,
+      "tags": [
+        "pain",
+        "burnout",
+        "fake_smile",
+        "dev_pain"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    },
+    {
+      "slug": "leonardo_cheers",
+      "name": "Leonardo Dicaprio Cheers",
+      "file": "library/memes/leonardo_cheers.jpg",
+      "width": 600,
+      "height": 400,
+      "tags": [
+        "win",
+        "smug",
+        "rich",
+        "celebrate"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    },
+    {
+      "slug": "laughing_leo",
+      "name": "Laughing Leo",
+      "file": "library/memes/laughing_leo.png",
+      "width": 470,
+      "height": 470,
+      "tags": [
+        "mockery",
+        "sarcasm",
+        "lol",
+        "rich"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    },
+    {
+      "slug": "mocking_spongebob",
+      "name": "Mocking Spongebob",
+      "file": "library/memes/mocking_spongebob.jpg",
+      "width": 502,
+      "height": 353,
+      "tags": [
+        "sarcasm",
+        "pr_spin",
+        "buzzwords"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    },
+    {
+      "slug": "left_exit_12",
+      "name": "Left Exit 12 Off Ramp",
+      "file": "library/memes/left_exit_12.jpg",
+      "width": 804,
+      "height": 767,
+      "tags": [
+        "pivot",
+        "swerve",
+        "impulse",
+        "hype"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    },
+    {
+      "slug": "clown_makeup",
+      "name": "Clown Applying Makeup",
+      "file": "library/memes/clown_makeup.jpg",
+      "width": 750,
+      "height": 798,
+      "tags": [
+        "delusion",
+        "escalation",
+        "copium",
+        "fail"
+      ],
+      "layout": "stack",
+      "slots": null
+    },
+    {
+      "slug": "running_away_balloon",
+      "name": "Running Away Balloon",
+      "file": "library/memes/running_away_balloon.jpg",
+      "width": 761,
+      "height": 1024,
+      "tags": [
+        "distraction",
+        "block",
+        "reality_check"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    },
+    {
+      "slug": "batman_slapping",
+      "name": "Batman Slapping Robin",
+      "file": "library/memes/batman_slapping.jpg",
+      "width": 400,
+      "height": 387,
+      "tags": [
+        "interrupt",
+        "reality_check",
+        "roast"
+      ],
+      "layout": "split",
+      "slots": null
+    },
+    {
+      "slug": "waiting_skeleton",
+      "name": "Waiting Skeleton",
+      "file": "library/memes/waiting_skeleton.jpg",
+      "width": 298,
+      "height": 403,
+      "tags": [
+        "slow",
+        "waiting",
+        "enterprise",
+        "legacy"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    },
+    {
+      "slug": "trade_offer",
+      "name": "Trade Offer",
+      "file": "library/memes/trade_offer.jpg",
+      "width": 607,
+      "height": 794,
+      "tags": [
+        "deal",
+        "pricing",
+        "catch",
+        "business"
+      ],
+      "layout": "split",
+      "slots": null
+    },
+    {
+      "slug": "anakin_padme",
+      "name": "Anakin Padme 4 Panel",
+      "file": "library/memes/anakin_padme.png",
+      "width": 768,
+      "height": 768,
+      "tags": [
+        "twist",
+        "naive",
+        "red_flag",
+        "irony"
+      ],
+      "layout": "quad",
+      "slots": null
+    },
+    {
+      "slug": "theyre_the_same_picture",
+      "name": "They're The Same Picture",
+      "file": "library/memes/theyre_the_same_picture.jpg",
+      "width": 1363,
+      "height": 1524,
+      "tags": [
+        "wrapper",
+        "copycat",
+        "comparison"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    },
+    {
+      "slug": "epic_handshake",
+      "name": "Epic Handshake",
+      "file": "library/memes/epic_handshake.jpg",
+      "width": 900,
+      "height": 645,
+      "tags": [
+        "alliance",
+        "partnership",
+        "common_ground"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    },
+    {
+      "slug": "monkey_puppet",
+      "name": "Monkey Puppet",
+      "file": "library/memes/monkey_puppet.jpg",
+      "width": 923,
+      "height": 768,
+      "tags": [
+        "awkward",
+        "guilty",
+        "side_eye",
+        "catch"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    },
+    {
+      "slug": "surprised_pikachu",
+      "name": "Surprised Pikachu",
+      "file": "library/memes/surprised_pikachu.jpg",
+      "width": 1893,
+      "height": 1893,
+      "tags": [
+        "obvious",
+        "shock",
+        "irony",
+        "backfire"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    },
+    {
+      "slug": "x_everywhere",
+      "name": "X, X Everywhere",
+      "file": "library/memes/x_everywhere.jpg",
+      "width": 2118,
+      "height": 1440,
+      "tags": [
+        "trend",
+        "ai_slop",
+        "hype",
+        "ubiquitous"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    },
+    {
+      "slug": "this_is_fine",
+      "name": "This Is Fine",
+      "file": "library/memes/this_is_fine.jpg",
+      "width": 580,
+      "height": 282,
+      "tags": [
+        "fire",
+        "denial",
+        "burnout",
+        "chaos"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    },
+    {
+      "slug": "roll_safe",
+      "name": "Roll Safe Think About It",
+      "file": "library/memes/roll_safe.jpg",
+      "width": 702,
+      "height": 395,
+      "tags": [
+        "clever_hack",
+        "irony",
+        "loophole"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    },
+    {
+      "slug": "one_does_not_simply",
+      "name": "One Does Not Simply",
+      "file": "library/memes/one_does_not_simply.jpg",
+      "width": 568,
+      "height": 335,
+      "tags": [
+        "hard",
+        "fortress",
+        "impossible"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    },
+    {
+      "slug": "bernie_sanders_once_again_as",
+      "name": "Bernie Sanders Once Again Asking",
+      "file": "library/memes/bernie_sanders_once_again_as.png",
+      "width": 926,
+      "height": 688,
+      "tags": [
+        "general",
+        "reaction"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    },
+    {
+      "slug": "woman_yelling_at_cat",
+      "name": "Woman Yelling At Cat",
+      "file": "library/memes/woman_yelling_at_cat.jpg",
+      "width": 680,
+      "height": 438,
+      "tags": [
+        "general",
+        "reaction"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    },
+    {
+      "slug": "marked_safe_from",
+      "name": "Marked Safe From",
+      "file": "library/memes/marked_safe_from.jpg",
+      "width": 618,
+      "height": 499,
+      "tags": [
+        "general",
+        "reaction"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    },
+    {
+      "slug": "y_all_got_any_more_of_that",
+      "name": "Y'all Got Any More Of That",
+      "file": "library/memes/y_all_got_any_more_of_that.jpg",
+      "width": 600,
+      "height": 471,
+      "tags": [
+        "general",
+        "reaction"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    },
+    {
+      "slug": "0_days_without_lenny_simpson",
+      "name": "0 days without (Lenny, Simpsons)",
+      "file": "library/memes/0_days_without_lenny_simpson.png",
+      "width": 619,
+      "height": 403,
+      "tags": [
+        "general",
+        "reaction"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    },
+    {
+      "slug": "absolute_cinema",
+      "name": "Absolute Cinema",
+      "file": "library/memes/absolute_cinema.png",
+      "width": 936,
+      "height": 725,
+      "tags": [
+        "general",
+        "reaction"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    },
+    {
+      "slug": "is_this_a_pigeon",
+      "name": "Is This A Pigeon",
+      "file": "library/memes/is_this_a_pigeon.jpg",
+      "width": 1587,
+      "height": 1425,
+      "tags": [
+        "general",
+        "reaction"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    },
+    {
+      "slug": "you_guys_are_getting_paid",
+      "name": "You Guys are Getting Paid",
+      "file": "library/memes/you_guys_are_getting_paid.png",
+      "width": 520,
+      "height": 358,
+      "tags": [
+        "general",
+        "reaction"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    },
+    {
+      "slug": "bike_fall",
+      "name": "Bike Fall",
+      "file": "library/memes/bike_fall.jpg",
+      "width": 500,
+      "height": 680,
+      "tags": [
+        "general",
+        "reaction"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    },
+    {
+      "slug": "squidward_window",
+      "name": "Squidward window",
+      "file": "library/memes/squidward_window.jpg",
+      "width": 598,
+      "height": 420,
+      "tags": [
+        "general",
+        "reaction"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    },
+    {
+      "slug": "ancient_aliens",
+      "name": "Ancient Aliens",
+      "file": "library/memes/ancient_aliens.jpg",
+      "width": 500,
+      "height": 437,
+      "tags": [
+        "general",
+        "reaction"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    },
+    {
+      "slug": "mother_ignoring_kid_drowning",
+      "name": "Mother Ignoring Kid Drowning In A Pool",
+      "file": "library/memes/mother_ignoring_kid_drowning.jpg",
+      "width": 782,
+      "height": 1032,
+      "tags": [
+        "general",
+        "reaction"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    },
+    {
+      "slug": "this_is_where_i_d_put_my_tro",
+      "name": "This Is Where I'd Put My Trophy If I Had One",
+      "file": "library/memes/this_is_where_i_d_put_my_tro.jpg",
+      "width": 300,
+      "height": 418,
+      "tags": [
+        "general",
+        "reaction"
+      ],
+      "layout": "top_bottom",
+      "slots": null
+    }
+  ]
+}

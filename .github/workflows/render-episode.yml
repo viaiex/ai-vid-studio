@@ -1,0 +1,111 @@
+name: Render Episode (4-Way Parallel CPU)
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Episode slug inside public/episodes/<slug>/"
+        required: true
+        type: string
+      chunks:
+        description: "Number of parallel CPU render runners (2-6)"
+        required: false
+        default: "4"
+        type: string
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.calc.outputs.matrix }}
+      total_frames: ${{ steps.calc.outputs.total_frames }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Calculate parallel frame ranges
+        id: calc
+        run: |
+          node -e '
+            const fs = require("fs");
+            const slug = process.env.SLUG;
+            const chunks = Math.max(1, Math.min(6, Number(process.env.CHUNKS || 4)));
+            const ep = JSON.parse(fs.readFileSync(`public/episodes/${slug}/episode.json`, "utf8"));
+            const fps = ep.fps || 30;
+            const timingPath = `public/episodes/${slug}/timing.json`;
+            if (!fs.existsSync(timingPath)) {
+              throw new Error(`Missing ${timingPath}. Run Voice-First TTS first and commit timing.json + voiceover.mp3.`);
+            }
+            const timing = JSON.parse(fs.readFileSync(timingPath, "utf8"));
+            const totalFrames = Math.max(30, Math.ceil((timing.totalDurationMs / 1000) * fps));
+            const size = Math.ceil(totalFrames / chunks);
+            const include = [];
+            for (let i = 0; i < chunks; i++) {
+              const start = i * size;
+              const end = Math.min(totalFrames - 1, (i + 1) * size - 1);
+              if (start <= end) {
+                include.push({ idx: i, start, end });
+              }
+            }
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `total_frames=${totalFrames}\n`);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `matrix=${JSON.stringify({ include })}\n`);
+          '
+        env:
+          SLUG: ${{ inputs.slug }}
+          CHUNKS: ${{ inputs.chunks }}
+
+  render_chunk:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Cache Remotion Chromium
+        uses: actions/cache@v4
+        with:
+          path: node_modules/.remotion
+          key: remotion-chrome-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: Ensure Remotion browser
+        run: npx remotion browser ensure
+      - name: Render chunk ${{ matrix.idx }} (${{ matrix.start }}-${{ matrix.end }})
+        run: |
+          mkdir -p out/chunks
+          npx remotion render EpisodeVideo "out/chunks/part_${{ matrix.idx }}.mp4" \
+            --props="{\"episodeSlug\":\"${{ inputs.slug }}\"}" \
+            --frames="${{ matrix.start }}-${{ matrix.end }}" \
+            --concurrency=4 \
+            --codec=h264 \
+            --x264-preset=veryfast
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.idx }}
+          path: out/chunks/part_${{ matrix.idx }}.mp4
+          retention-days: 1
+
+  merge:
+    needs: [plan, render_chunk]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: chunks
+          merge-multiple: true
+      - name: Concatenate MP4 chunks seamlessly
+        run: |
+          ls -v chunks/part_*.mp4 | sed "s/^/file '/;s/$/'/" > concat.txt
+          cat concat.txt
+          mkdir -p out
+          ffmpeg -y -f concat -safe 0 -i concat.txt -c copy -movflags +faststart "out/${{ inputs.slug }}.mp4"
+          ls -lh "out/${{ inputs.slug }}.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: episode-${{ inputs.slug }}
+          path: out/${{ inputs.slug }}.mp4
+          retention-days: 7

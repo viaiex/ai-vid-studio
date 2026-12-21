@@ -316,6 +316,170 @@ function generateDarkPulseBed() {
   return out;
 }
 
+// Iconic exaggerated comedic Vine-style deep sub boom
+function generateVineBoom() {
+  const dur = 0.72;
+  const len = Math.floor(SAMPLE_RATE * dur);
+  const out = new Float32Array(len);
+  let phase = 0;
+
+  for (let i = 0; i < len; i++) {
+    const t = i / SAMPLE_RATE;
+    const env = Math.min(1, t / 0.005) * Math.exp(-t * 4.2);
+    const freq = 34 + 110 * Math.exp(-t * 22);
+    phase += (2 * Math.PI * freq) / SAMPLE_RATE;
+    const body = Math.sin(phase) * 0.95 + Math.sin(phase * 1.98) * 0.35 + Math.sin(phase * 3.0) * 0.14;
+    out[i] = Math.tanh(body * 2.2) * env * 0.92;
+  }
+  return out;
+}
+
+// Crisp cash-register ka-ching for valuations, revenue, funding & cost drops
+function generateCash() {
+  const dur = 0.42;
+  const len = Math.floor(SAMPLE_RATE * dur);
+  const out = new Float32Array(len);
+  const rand = createRng(888);
+
+  for (let i = 0; i < len; i++) {
+    const t = i / SAMPLE_RATE;
+    // Mechanical drawer slide (0..0.09s)
+    let mech = 0;
+    if (t < 0.09) {
+      mech = rand() * Math.sin((Math.PI * t) / 0.09) * 0.25;
+    }
+    // Crisp metallic double-bell ring (starts at 0.07s)
+    let bell = 0;
+    if (t >= 0.07) {
+      const bt = t - 0.07;
+      const env = Math.min(1, bt / 0.003) * Math.exp(-bt * 11);
+      bell =
+        (Math.sin(2 * Math.PI * 1568 * bt) * 0.55 +
+          Math.sin(2 * Math.PI * 2349 * bt) * 0.32 +
+          Math.sin(2 * Math.PI * 3136 * bt) * 0.16) *
+        env *
+        0.65;
+    }
+    out[i] = mech + bell;
+  }
+  return out;
+}
+
+// Classic comedic Windows-style error/fail buzz for blunders & bugs
+function generateError() {
+  const dur = 0.28;
+  const len = Math.floor(SAMPLE_RATE * dur);
+  const out = new Float32Array(len);
+
+  for (let i = 0; i < len; i++) {
+    const t = i / SAMPLE_RATE;
+    const env = Math.min(1, t / 0.006) * Math.exp(-t * 9.5);
+    const s =
+      Math.sin(2 * Math.PI * 196 * t) * 0.55 +
+      Math.sin(2 * Math.PI * 207.65 * t) * 0.45 + // minor second clash
+      Math.sin(2 * Math.PI * 392 * t) * 0.2;
+    out[i] = Math.tanh(s * 1.6) * env * 0.7;
+  }
+  return out;
+}
+
+// Upbeat 32-second lo-fi tech hip-hop groove (104 BPM) with crisp snare, swung hats & Rhodes chords
+function generateLofiGrooveBed() {
+  const bpm = 104;
+  const beatSec = 60 / bpm;
+  const bars = 12; // 48 beats ~ 27.69s seamless loop
+  const dur = bars * 4 * beatSec;
+  const len = Math.floor(SAMPLE_RATE * dur);
+  const out = new Float32Array(len);
+  const rand = createRng(404);
+
+  // Warm jazzy minor-9th chord cycle (Am9 -> Fmaj7 -> Dm9 -> E7sus)
+  const chords = [
+    [220.0, 261.63, 329.63, 392.0],
+    [174.61, 220.0, 261.63, 329.63],
+    [146.83, 174.61, 220.0, 261.63],
+    [164.81, 220.0, 246.94, 329.63],
+  ];
+  const bassRoots = [110.0, 87.31, 73.42, 82.41];
+
+  let snLp = 0;
+  let hatLp = 0;
+
+  for (let i = 0; i < len; i++) {
+    const t = i / SAMPLE_RATE;
+    const totalBeats = t / beatSec;
+    const barIdx = Math.floor(totalBeats / 4);
+    const chordIdx = barIdx % 4;
+    const section = Math.floor(barIdx / 4); // 0=intro groove, 1=full bounce, 2=extra Rhodes pluck
+    const beatInBar = totalBeats % 4;
+    const beatFrac = totalBeats % 1;
+    const eighthFrac = (totalBeats * 2) % 1;
+
+    // 1. Punchy lo-fi boom-bap kick on beats 0, 1.5, 2.5
+    let kick = 0;
+    for (const kb of [0, 1.5, 2.5]) {
+      const dt = (beatInBar - kb + 4) % 4;
+      if (dt < 0.25) {
+        const kSec = dt * beatSec;
+        const env = Math.exp(-kSec * 28);
+        const f = 46 + 90 * Math.exp(-kSec * 42);
+        kick += Math.sin(2 * Math.PI * f * kSec) * env * 0.48;
+      }
+    }
+
+    // 2. Crisp warm snare/rim on beats 1 and 3
+    let snare = 0;
+    const n = rand();
+    snLp += 0.22 * (n - snLp);
+    for (const sb of [1, 3]) {
+      const dt = (beatInBar - sb + 4) % 4;
+      if (dt < 0.18) {
+        const sSec = dt * beatSec;
+        const env = Math.exp(-sSec * 36);
+        const body = Math.sin(2 * Math.PI * 190 * sSec) * Math.exp(-sSec * 50);
+        snare += (snLp * 0.55 + body * 0.45) * env * 0.34;
+      }
+    }
+
+    // 3. Soft swung closed hi-hat
+    hatLp += 0.38 * (n - hatLp);
+    const hp = n - hatLp;
+    const hatGain = section === 0 ? 0.055 : 0.09;
+    const hat = hp * Math.exp(-eighthFrac * 34) * hatGain;
+
+    // 4. Smooth sub-bass groove
+    const bFreq = bassRoots[chordIdx];
+    const bassEnv = Math.exp(-beatFrac * 3.4);
+    const bass =
+      (Math.sin(2 * Math.PI * bFreq * t) * 0.78 +
+        Math.sin(2 * Math.PI * bFreq * 2 * t) * 0.14) *
+      bassEnv *
+      0.38;
+
+    // 5. Warm Rhodes electric piano stabs
+    let keys = 0;
+    const chordAttack = Math.min(1, (beatInBar % 2) / 0.03) * Math.exp(-(beatInBar % 2) * 1.4);
+    for (const f of chords[chordIdx]) {
+      keys += Math.sin(2 * Math.PI * f * t) * 0.095;
+    }
+    keys *= 0.35 + 0.65 * chordAttack;
+
+    // Section 2 adds a bright gentle bell counter-melody
+    let lead = 0;
+    if (section === 2) {
+      const step = Math.floor(totalBeats * 2) % 4;
+      const lf = chords[chordIdx][step] * 2;
+      lead = Math.sin(2 * Math.PI * lf * t) * Math.exp(-eighthFrac * 10) * 0.065;
+    }
+
+    const fade =
+      t < 0.04 ? t / 0.04 : t > dur - 0.04 ? (dur - t) / 0.04 : 1;
+
+    out[i] = Math.tanh((kick + snare + hat + bass + keys + lead) * 1.05) * fade * 0.78;
+  }
+  return out;
+}
+
 const root = process.cwd();
 const sfxDir = path.join(root, 'public', 'sfx');
 const musicDir = path.join(root, 'public', 'music');
@@ -325,13 +489,17 @@ writeWav(path.join(sfxDir, 'pop.wav'), generatePop());
 writeWav(path.join(sfxDir, 'click.wav'), generateClick());
 writeWav(path.join(sfxDir, 'thud.wav'), generateThud());
 writeWav(path.join(sfxDir, 'boom.wav'), generateBoom());
+writeWav(path.join(sfxDir, 'vine_boom.wav'), generateVineBoom());
+writeWav(path.join(sfxDir, 'cash.wav'), generateCash());
+writeWav(path.join(sfxDir, 'error.wav'), generateError());
 writeWav(path.join(sfxDir, 'riser.wav'), generateRiser());
 writeWav(path.join(sfxDir, 'glitch.wav'), generateGlitch());
 writeWav(path.join(sfxDir, 'chime.wav'), generateChime());
 writeWav(path.join(sfxDir, 'ding.wav'), generateDing());
 writeWav(path.join(sfxDir, 'scratch.wav'), generateScratch());
 writeWav(path.join(musicDir, 'dark-pulse.wav'), generateDarkPulseBed());
+writeWav(path.join(musicDir, 'lofi-groove.wav'), generateLofiGrooveBed());
 
 console.log(
-  'Generated studio foley SFX (whoosh, pop, click, thud, boom, riser, glitch, chime, ding, scratch) and 32s evolving music/dark-pulse.wav'
+  'Generated studio foley + meme SFX (incl. vine_boom, cash, error) and music tracks (dark-pulse.wav, lofi-groove.wav)'
 );

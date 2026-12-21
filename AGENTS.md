@@ -1,18 +1,22 @@
-# AI Vid Studio — Project Rules
+# AI Vid Studio — Project Rules (v5 Pro Fireship Workflow)
 
-This repository powers a 100% open-source, Fireship-style 3–4 minute YouTube startup/tech video pipeline (`channelTag: "TECH BRIEF"` placeholder until finalized — never use `"The Startup Report"`).
+This repository powers a 100% open-source, viral Fireship-style tech/startup YouTube pipeline (`channelTag: "TECH BRIEF"` placeholder until finalized — never use `"The Startup Report"`).
 
 ## Hard Rules
-1. **Cloud-First Compute:** The user's local machine is a lightweight laptop (Ryzen 3, 9.9 GB RAM, no NVIDIA GPU). Never install local Python ML/TTS stacks or run full multi-minute MP4 renders locally. Use the authenticated `colab` CLI (`colab new --gpu T4 --high-mem` or `--gpu L4`) to run `scripts/colab_produce.py`, download the MP4 to `out/`, and **always run `colab stop`** immediately after downloading.
-2. **Zero Paid APIs:** Never require paid API keys (no ElevenLabs, OpenAI, HeyGen, etc.). Default TTS is **Qwen3-TTS 1.7B CustomVoice (`Aiden`)** on Colab GPU with cohesive per-scene `tone` control + automated `faster-whisper` QA auto-reroll (`kokoro` is available as a lightweight fallback).
-3. **Fireship v4 Visual & Credibility Standard (Anti-AI-Slop):**
-   - Always default to `style: "fireship"` and `showCaptions: false`.
-   - Never use the legacy SaaS-deck HUD chrome for new episodes. Use the **9 raw/explainer primitives**: `full_bleed`, `web_evidence`, `flow_diagram`, `kinetic_slam`, `raw_versus`, `annotated_chart`, `real_x_post`, `crt_composite`, `punch_title` + timed overlays (`impact_text`, `tape_banner`, `hand_arrow`, `sticker`, `pip_card`, `live_counter`, `kinetic_ticker`).
-   - **Credible Real Evidence First:** Every full episode MUST collect real-world visuals into `public/episodes/<slug>/media/real/` via `assets-manifest.json` + `node scripts/collect_assets.mjs <slug>` (live product websites, GitHub repos, Hugging Face cards, press coverage, official stills/founder photos). Visually inspect every collected image via `read_file` before compiling `episode.json`.
-   - **Zero Fake Credibility:** Never fabricate founder photos with generic AI faces, never fabricate X post metrics (`"Dev Ready"`, `"26 Cuts"`), and never leave `annotated_chart` without a real `source`.
-   - **Fast Cuts & Zero Recycling:** Target **34–46 scenes (~12–18 words / ~4–5s per cut)** for a 3.5–4 minute video. Never repeat the exact same image back-to-back, and never hold an empty `punch_title` for >16 words.
-4. **Fact-First Scripts & TTS Hygiene:** Never hallucinate numbers, valuations, ARR milestones, or quotes. Every fact MUST be verified via web search and saved with source URLs in `public/episodes/<slug>/research.md`. Never put hyphenated single-letter acronyms (`D-Q-N`) in narration — write space-separated (`"D Q N"`) and spell tricky proper nouns phonetically if needed.
-5. **Preflight & Post-Render Self-Audit:**
-   - Before `git push` + Colab: run `npm run typecheck` and `npm run validate -- <slug>` (must pass with 0 errors), plus inspect 2–3 local preview stills if new layouts/charts are introduced.
-   - **After downloading the final MP4 from Colab:** ALWAYS extract contact-sheet frames + `audio.mp3` using bundled `ffmpeg` and inspect BOTH visually and aurally before presenting the video as finished.
-6. **Skill Activation:** Whenever asked to research, script, storyboard, or produce a new episode, load and follow `.agents/skills/produce-startup-episode/SKILL.md`.
+1. **Compute Efficiency & Split Cloud Pipeline (Zero GPU Waste):**
+   - Local machine is a lightweight laptop (Ryzen 3, 9.9 GB RAM, no NVIDIA GPU). Never install local Python ML stacks or render full MP4s locally.
+   - **Voice-First GPU Only:** Run `scripts/colab_tts.py` on Colab GPU (`T4` native `fp16` + GPU Whisper + hash cache), download `voiceover.mp3`, `timing.json`, `words.json`, and **immediately `colab stop`** (~3–4 min, ~`0.15` compute units).
+   - **CPU-Only Parallel Render:** NEVER use a GPU VM just to render Remotion! Trigger the free 4-way parallel GitHub Actions workflow (`gh workflow run render-episode.yml -f slug=<slug>`) for `0.00` compute units (~2.5–3 min), or fall back to a cheap CPU-only Colab session (`scripts/colab_render.py`, `~0.07/hr`).
+2. **Zero Paid APIs:** Never require paid API keys. Default TTS is **Qwen3-TTS 1.7B CustomVoice (`Aiden`)** @ `~1.13x` (`~185 WPM`) with cohesive single-booth `tone` control + GPU Whisper QA auto-reroll.
+3. **Mandatory Packaging & Script Sign-Off Gate:**
+   - Before spending ANY compute on a new episode, draft `packaging.md` (3 viral titles + thumbnail concept) and a **two-column A/V `script.md`** (Narration | Beat-by-Beat Visuals & Gags) and wait for the user's approval!
+4. **Fireship v5 Visual & Entertainment Standard (Empirical Targets):**
+   - Reference [fireship-style-bible.md](.agents/skills/produce-startup-episode/references/fireship-style-bible.md): target **≥20 visual changes/min**, **~2.0–2.5s median shot**, **≤25% shots >4s**, **~185 WPM**, **≥8 recognizable memes/reactions**, and **≥3 real trimmed video clips**.
+   - **Edit on Words, Not Sentences:** Use `scene.beats[]` with `atWord` bound to `words.json` so each natural multi-sentence narration chunk drives 2–5 rapid visual cuts.
+   - **Fill the Frame & Add a Second Joke:** Use `meme_template` (from `public/library/memes/`), `video_clip` (from `scripts/clip_video.mjs`), `ui_zoom` (tight readable crops, never shrunk unreadable full pages), `logo_slam` (from `public/library/logos/`), `headline_stack`, `collage`, `reaction_cut`, `annotated_chart`, `flow_diagram`, `kinetic_slam`.
+   - **Anti-AI-Slop Rule:** Cap moody AI illustrations to **≤3 per episode** and ONLY when the absurdity *is* the joke. Never fake a real founder's face, never fabricate X post metrics, and never let on-screen text lazily parrot what Aiden is already saying.
+5. **Fact-First Scripts & TTS Hygiene:** Verify every fact, number, and quote in `public/episodes/<slug>/research.md` with source URLs. Write acronyms space-separated (`"D Q N"`) and test tricky proper nouns phonetically.
+6. **Proxy Preview & Taste Scorecard Gate:**
+   - Before final render: run `npm run typecheck`, `npm run validate -- <slug>`, and `npm run proxy -- <slug>` (fast single-bundle local contact sheet) to inspect every beat visually.
+   - After final render: ALWAYS run `npm run score -- <slug>` (automated Fireship Taste Scorecard) + listen to extracted audio before declaring an episode done.
+7. **Skill Activation:** Whenever asked to research, package, script, storyboard, or produce an episode, load and follow `.agents/skills/produce-startup-episode/SKILL.md`.

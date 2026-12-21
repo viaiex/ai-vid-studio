@@ -17,6 +17,9 @@ export const SfxNameSchema = z.enum([
   'click',
   'thud',
   'boom',
+  'vine_boom',
+  'cash',
+  'error',
   'riser',
   'glitch',
   'chime',
@@ -269,6 +272,113 @@ export const KineticSlamVisualSchema = z.object({
   bgImage: z.string().optional(),
 });
 
+// ---------- Fireship v5 Comedy, Footage & Fast-Cut Primitives ----------
+
+export const MemePanelSchema = z.object({
+  xPct: z.number().min(0).max(95),
+  yPct: z.number().min(0).max(95),
+  wPct: z.number().min(10).max(96).default(44),
+  text: z.string().min(1),
+  color: z.string().default('#ffffff'),
+  delayFrac: z.number().min(0).max(0.9).default(0),
+});
+
+export const MemeTemplateVisualSchema = z.object({
+  type: z.literal('meme_template'),
+  template: z.string().min(1), // slug in library/memes/ (e.g. "drake") OR full public path
+  topText: z.string().optional(),
+  bottomText: z.string().optional(),
+  panels: z.array(MemePanelSchema).max(6).optional(),
+  motion: z.enum(['zoom_in', 'shake', 'none']).default('zoom_in'),
+  caption: z.string().optional(),
+});
+
+export const VideoClipVisualSchema = z.object({
+  type: z.literal('video_clip'),
+  src: z.string().min(1),
+  playbackRate: z.number().min(0.5).max(2.5).default(1),
+  startFromSec: z.number().min(0).default(0),
+  muted: z.boolean().default(true),
+  volume: z.number().min(0).max(1).default(0),
+  zoom: z.number().min(1).max(1.8).default(1.03),
+  dim: z.number().min(0).max(0.75).default(0.05),
+  sourceTag: z.string().optional(),
+});
+
+export const UiZoomVisualSchema = z.object({
+  type: z.literal('ui_zoom'),
+  src: z.string().min(1),
+  urlDisplay: z.string().optional(),
+  focusX: z.number().min(0).max(100).default(50),
+  focusY: z.number().min(0).max(100).default(35),
+  startZoom: z.number().min(1).max(4).default(1.35),
+  endZoom: z.number().min(1).max(4.5).default(2.15),
+  highlightRect: z
+    .object({
+      xPct: z.number().min(0).max(95),
+      yPct: z.number().min(0).max(95),
+      wPct: z.number().min(4).max(100),
+      hPct: z.number().min(2).max(100),
+      color: z.string().default('#facc15'),
+    })
+    .optional(),
+  showCursor: z.boolean().default(false),
+  callout: z.string().optional(),
+});
+
+export const LogoItemSchema = z.object({
+  src: z.string().min(1), // e.g. "library/logos/github.svg"
+  label: z.string().min(1),
+  accentColor: z.string().default('#38bdf8'),
+});
+
+export const LogoSlamVisualSchema = z.object({
+  type: z.literal('logo_slam'),
+  mode: z.enum(['single', 'versus', 'wall']).default('single'),
+  headline: z.string().optional(),
+  subline: z.string().optional(),
+  logos: z.array(LogoItemSchema).min(1).max(6),
+  bgTint: z.string().default('#1e293b'),
+});
+
+export const HeadlineCardItemSchema = z.object({
+  publication: z.string().min(1),
+  headline: z.string().min(1),
+  highlightPhrase: z.string().optional(),
+  date: z.string().optional(),
+  accentColor: z.string().default('#facc15'),
+});
+
+export const HeadlineStackVisualSchema = z.object({
+  type: z.literal('headline_stack'),
+  kicker: z.string().optional(),
+  bgImage: z.string().optional(),
+  items: z.array(HeadlineCardItemSchema).min(1).max(3),
+});
+
+export const CollagePanelSchema = z.object({
+  src: z.string().min(1),
+  mediaType: z.enum(['image', 'video']).default('image'),
+  label: z.string().optional(),
+  accentColor: z.string().default('#facc15'),
+  delayFrac: z.number().min(0).max(0.85).default(0),
+});
+
+export const CollageVisualSchema = z.object({
+  type: z.literal('collage'),
+  layout: z.enum(['split_2', 'trio_3', 'grid_4']).default('split_2'),
+  panels: z.array(CollagePanelSchema).min(2).max(4),
+});
+
+export const ReactionCutVisualSchema = z.object({
+  type: z.literal('reaction_cut'),
+  src: z.string().min(1),
+  mediaType: z.enum(['image', 'video']).default('image'),
+  punchText: z.string().optional(),
+  textColor: z.string().default('#facc15'),
+  shake: z.boolean().default(true),
+});
+
 // ---------- Legacy v1 Deck Visuals (still supported) ----------
 
 export const KineticHookVisualSchema = z.object({
@@ -386,7 +496,7 @@ export const MediaCutVisualSchema = z.object({
 });
 
 export const VisualSchema = z.discriminatedUnion('type', [
-  // Fireship v2 & v4 raw/explainer primitives
+  // Fireship v2, v4 & v5 raw/comedy/explainer primitives
   FullBleedVisualSchema,
   RawVersusVisualSchema,
   AnnotatedChartVisualSchema,
@@ -396,6 +506,13 @@ export const VisualSchema = z.discriminatedUnion('type', [
   WebEvidenceVisualSchema,
   FlowDiagramVisualSchema,
   KineticSlamVisualSchema,
+  MemeTemplateVisualSchema,
+  VideoClipVisualSchema,
+  UiZoomVisualSchema,
+  LogoSlamVisualSchema,
+  HeadlineStackVisualSchema,
+  CollageVisualSchema,
+  ReactionCutVisualSchema,
   // Legacy v1 cards
   KineticHookVisualSchema,
   HeadlineCardVisualSchema,
@@ -433,18 +550,33 @@ export const StageTransitionSchema = z.enum([
 
 export type StageTransitionType = z.infer<typeof StageTransitionSchema>;
 
+export const BeatSchema = z.object({
+  id: z.string().optional(),
+  atWord: z.string().optional(),
+  wordOccurrence: z.number().int().min(1).default(1),
+  atFrac: z.number().min(0).max(0.95).optional(),
+  transition: StageTransitionSchema.default('hard_cut'),
+  sfx: SfxNameSchema.default('none'),
+  visual: VisualSchema,
+  overlays: z.array(OverlaySchema).default([]),
+});
+
+export type Beat = z.infer<typeof BeatSchema>;
+
 export const SceneSchema = z.object({
   id: z.string().regex(/^[a-z0-9_-]+$/i, 'Scene id must be alphanumeric/hyphen/underscore'),
   narration: z.string().min(1),
   tone: VoiceToneSchema.default('punchy'),
   voiceDirection: z.string().optional(),
   transition: StageTransitionSchema.default('pop_in'),
-  pauseAfterMs: z.number().int().min(0).max(2000).default(320),
+  pauseAfterMs: z.number().int().min(0).max(2000).default(200),
   musicDrop: z.boolean().default(false),
   sfx: SfxNameSchema.default('none'),
   accent: AccentColorSchema.optional(),
   visual: VisualSchema,
   overlays: z.array(OverlaySchema).default([]),
+  // v5 Word-Bound Beats: lets a single multi-sentence narration chunk drive 2-6 rapid visual cuts!
+  beats: z.array(BeatSchema).optional(),
 });
 
 export type Scene = z.infer<typeof SceneSchema>;
