@@ -193,6 +193,21 @@
       "overlays": [],
       "beats": [
         {
+          "id": "b_polygon_badge",
+          "atWord": "Polygon",
+          "transition": "hard_cut",
+          "sfx": "pop",
+          "visual": {
+            "type": "logo_slam",
+            "mode": "single",
+            "headline": "J. D. KANANI",
+            "subline": "CO-FOUNDER OF POLYGON",
+            "logos": [{ "src": "library/logos/polygon.svg", "label": "EX-POLYGON", "accentColor": "#a855f7" }],
+            "bgTint": "#1d1430"
+          },
+          "overlays": []
+        },
+        {
           "id": "b_madlib",
           "atWord": "executive",
           "transition": "hard_cut",
@@ -276,7 +291,7 @@
             "layout": "split_2",
             "panels": [
               { "src": "episodes/morphic-ai-storytelling/media/anime_desk_burnout.jpg", "mediaType": "image", "label": "MONTH 1", "accentColor": "#facc15", "delayFrac": 0 },
-              { "src": "library/memes/this_is_fine.jpg", "mediaType": "image", "label": "MONTH 6", "accentColor": "#ff4f5e", "delayFrac": 0.25 }
+              { "src": "library/memes/this_is_fine.jpg", "mediaType": "image", "label": "MONTH 6", "accentColor": "#ff4f5e", "delayFrac": 0.1 }
             ]
           },
           "overlays": []
@@ -348,6 +363,22 @@
       "overlays": [],
       "beats": [
         {
+          "id": "b_slot_cut",
+          "atWord": "studio",
+          "transition": "hard_cut",
+          "sfx": "pop",
+          "visual": {
+            "type": "full_bleed",
+            "src": "episodes/morphic-ai-storytelling/media/director_canvas.jpg",
+            "mediaType": "image",
+            "motion": "zoom_in",
+            "framed": false,
+            "dim": 0.04,
+            "reportBadge": false
+          },
+          "overlays": []
+        },
+        {
           "id": "b_canvas_clip",
           "atWord": "Canvas",
           "transition": "whip_left",
@@ -405,6 +436,22 @@
       },
       "overlays": [],
       "beats": [
+        {
+          "id": "b_pin_wall",
+          "atWord": "start",
+          "transition": "hard_cut",
+          "sfx": "none",
+          "visual": {
+            "type": "full_bleed",
+            "src": "episodes/morphic-ai-storytelling/media/keyframe_lock_wall.jpg",
+            "mediaType": "image",
+            "motion": "zoom_in",
+            "framed": false,
+            "dim": 0.04,
+            "reportBadge": false
+          },
+          "overlays": []
+        },
         {
           "id": "b_f2v_clip2",
           "atWord": "five",
@@ -528,6 +575,20 @@
       },
       "overlays": [],
       "beats": [
+        {
+          "id": "b_mix_models",
+          "atWord": "Kling",
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "kinetic_slam",
+            "kicker": "ZERO VENDOR LOCK-IN",
+            "lines": ["KLING + VEO + WAN", "ON ONE TIMELINE"],
+            "accentLineIndex": 0,
+            "accentColor": "#38bdf8"
+          },
+          "overlays": []
+        },
         {
           "id": "b_demo3_clip",
           "atWord": "libraries",
@@ -693,6 +754,23 @@
               "sfx": "none"
             }
           ]
+        },
+        {
+          "id": "b_dqn_page",
+          "atWord": "D",
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "ui_zoom",
+            "src": "episodes/morphic-ai-storytelling/media/real/morphic_dqn_page.png",
+            "urlDisplay": "morphic.com/showcase/dqn",
+            "focusX": 50,
+            "focusY": 48,
+            "startZoom": 1.25,
+            "endZoom": 1.75,
+            "callout": "DQN ANIME"
+          },
+          "overlays": []
         }
       ]
     },
@@ -783,7 +861,10 @@
           "visual": {
             "type": "meme_template",
             "template": "woman_yelling_at_cat.jpg",
-            "topText": "ANIME FANS VS AI STARTUPS",
+            "panels": [
+              { "xPct": 3, "yPct": 6, "wPct": 46, "text": "ANIME TWITTER", "color": "#ff4f5e", "delayFrac": 0 },
+              { "xPct": 54, "yPct": 6, "wPct": 44, "text": "IT'S JUST A TOOL", "color": "#facc15", "delayFrac": 0.1 }
+            ],
             "bottomText": "INSTANT WARZONE",
             "motion": "zoom_in"
           },
@@ -880,12 +961,29 @@
       "visual": {
         "type": "meme_template",
         "template": "theyre_the_same_picture.jpg",
-        "topText": "BASE MODEL VS WORKFLOW WRAPPER",
-        "bottomText": "CORPORATE NEEDS YOU TO FIND THE MOAT",
+        "panels": [
+          { "xPct": 10, "yPct": 16, "wPct": 34, "text": "BASE MODEL", "color": "#ff4f5e", "delayFrac": 0 },
+          { "xPct": 54, "yPct": 16, "wPct": 38, "text": "AI WRAPPER", "color": "#facc15", "delayFrac": 0.1 }
+        ],
+        "bottomText": "FIND THE MOAT",
         "motion": "zoom_in"
       },
       "overlays": [],
       "beats": [
+        {
+          "id": "b_crushed",
+          "atWord": "crushed",
+          "transition": "hard_cut",
+          "sfx": "error",
+          "visual": {
+            "type": "kinetic_slam",
+            "kicker": "THE MIDDLE SQUEEZE",
+            "lines": ["NO MOAT =", "CRUSHED BY VEO"],
+            "accentLineIndex": 1,
+            "accentColor": "#ff4f5e"
+          },
+          "overlays": []
+        },
         {
           "id": "b_moat_collage",
           "atWord": "community",
@@ -896,7 +994,7 @@
             "layout": "split_2",
             "panels": [
               { "src": "episodes/morphic-ai-storytelling/media/real/dqn_trailer_real.jpg", "mediaType": "image", "label": "HIT ORIGINAL IP", "accentColor": "#facc15", "delayFrac": 0 },
-              { "src": "episodes/morphic-ai-storytelling/media/real/morphic_home.png", "mediaType": "image", "label": "STUDIO LOCK-IN", "accentColor": "#a3e635", "delayFrac": 0.2 }
+              { "src": "episodes/morphic-ai-storytelling/media/real/morphic_home.png", "mediaType": "image", "label": "STUDIO LOCK-IN", "accentColor": "#a3e635", "delayFrac": 0.1 }
             ]
           },
           "overlays": []
@@ -950,6 +1048,20 @@
         }
       ],
       "beats": [
+        {
+          "id": "b_ai_cheap",
+          "atWord": "pipelines",
+          "transition": "hard_cut",
+          "sfx": "cash",
+          "visual": {
+            "type": "meme_template",
+            "template": "you_guys_are_getting_paid.png",
+            "topText": "HOLLYWOOD: $14,000 / MIN",
+            "bottomText": "INDIE DEVS: $300?!",
+            "motion": "zoom_in"
+          },
+          "overlays": []
+        },
         {
           "id": "b_90_slam",
           "atWord": "ninety",
