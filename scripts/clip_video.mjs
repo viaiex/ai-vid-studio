@@ -1,24 +1,23 @@
 /**
  * Real Footage Clipper for AI Vid Studio v5.
- * Uses local `tools/yt-dlp.exe` (or PATH `yt-dlp`) + Remotion's bundled `ffmpeg`
- * to download and trim short 1.5s–5s 720p/1080p muted H.264 B-roll clips from
- * official trailers, product demos, or conference launches into:
- *   public/episodes/<slug>/media/real/clips/<clipName>.mp4
+ * Uses local `tools/yt-dlp.exe` (with `--js-runtimes node`) + Remotion's bundled `ffmpeg`
+ * to download a source video ONCE and trim 1 or more crisp 1.5s–5s 720p/30fps muted
+ * H.264 B-roll clips into `public/episodes/<slug>/media/real/clips/<name>.mp4`.
  *
- * Usage:
- *   node scripts/clip_video.mjs <episode-slug> <clip-name> <url> <start-sec> <duration-sec>
+ * Usage (single or multi-clip from same URL):
+ *   node scripts/clip_video.mjs <slug> <url> <name:start:dur> [name2:start2:dur2 ...]
  * Example:
- *   node scripts/clip_video.mjs morphic-ai-storytelling dqn_action "https://www.youtube.com/watch?v=n8im0wIU7X8" 12 3.5
+ *   node scripts/clip_video.mjs morphic-ai-storytelling "https://www.youtube.com/watch?v=rWCsRwSeUI0" demo1:6:3.5 demo2:16:3.5
  */
 import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-const [, , slug, clipName, url, startArg = '0', durArg = '3.5'] = process.argv;
-if (!slug || !clipName || !url) {
+const [, , slug, url, ...specs] = process.argv;
+if (!slug || !url || specs.length === 0) {
   console.error(
-    'Usage: node scripts/clip_video.mjs <episode-slug> <clip-name> <url> <start-sec> <duration-sec>'
+    'Usage: node scripts/clip_video.mjs <episode-slug> <url> <name:startSec:durSec> [...]'
   );
   process.exit(1);
 }
@@ -42,25 +41,21 @@ function findFfmpeg(dir) {
 }
 
 const ffBin = findFfmpeg(path.join(root, 'node_modules', '@remotion')) || 'ffmpeg';
-const startSec = Number(startArg);
-const durSec = Number(durArg);
-const endSec = startSec + durSec;
-
 const outDir = path.join(root, 'public', 'episodes', slug, 'media', 'real', 'clips');
 fs.mkdirSync(outDir, {recursive: true});
-const finalMp4 = path.join(outDir, `${clipName}.mp4`);
 
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'aivid-clip-'));
 const rawPath = path.join(tmpDir, 'source.mp4');
 
 try {
-  console.log(`[clip] Fetching ${url} [${startSec}s -> ${endSec}s]...`);
-  // Download fast 720p/1080p video stream (short section when supported)
+  console.log(`[clip] Downloading source once: ${url}`);
   execFileSync(
     ytBin,
     [
+      '--js-runtimes',
+      'node',
       '-f',
-      'bv*[height<=720][ext=mp4]/bv*[height<=1080][ext=mp4]/b[height<=720]/best',
+      'bv*[height<=720][protocol*=m3u8]/bv*[height<=720][ext=mp4]/b[height<=720]/bv*[height<=1080]/best',
       '--no-playlist',
       '-o',
       rawPath,
@@ -69,37 +64,41 @@ try {
     {stdio: 'inherit', timeout: 120000}
   );
 
-  // Trim exact clean 30fps muted H.264 clip with faststart for instant Remotion decoding
-  execFileSync(
-    ffBin,
-    [
-      '-y',
-      '-ss',
-      String(startSec),
-      '-t',
-      String(durSec),
-      '-i',
-      rawPath,
-      '-an',
-      '-vf',
-      'scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,fps=30',
-      '-c:v',
-      'libx264',
-      '-preset',
-      'veryfast',
-      '-crf',
-      '22',
-      '-pix_fmt',
-      'yuv420p',
-      '-movflags',
-      '+faststart',
-      finalMp4,
-    ],
-    {stdio: 'inherit', timeout: 60000}
-  );
-
-  const kb = Math.round(fs.statSync(finalMp4).size / 1024);
-  console.log(`[clip] Saved episodes/${slug}/media/real/clips/${clipName}.mp4 (${kb} KB, ${durSec}s)`);
+  for (const spec of specs) {
+    const [clipName, startStr = '0', durStr = '3.5'] = spec.split(':');
+    const finalMp4 = path.join(outDir, `${clipName}.mp4`);
+    execFileSync(
+      ffBin,
+      [
+        '-y',
+        '-ss',
+        String(Number(startStr)),
+        '-t',
+        String(Number(durStr)),
+        '-i',
+        rawPath,
+        '-an',
+        '-r',
+        '30',
+        '-s',
+        '1280x720',
+        '-c:v',
+        'libx264',
+        '-preset',
+        'veryfast',
+        '-crf',
+        '23',
+        '-pix_fmt',
+        'yuv420p',
+        '-movflags',
+        '+faststart',
+        finalMp4,
+      ],
+      {stdio: 'pipe', timeout: 60000}
+    );
+    const kb = Math.round(fs.statSync(finalMp4).size / 1024);
+    console.log(`[clip] Saved episodes/${slug}/media/real/clips/${clipName}.mp4 (${kb} KB, ${durStr}s)`);
+  }
 } finally {
   fs.rmSync(tmpDir, {recursive: true, force: true});
 }

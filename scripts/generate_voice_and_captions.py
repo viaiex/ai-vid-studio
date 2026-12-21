@@ -380,11 +380,19 @@ def main() -> None:
         "Speak like a sharp, charismatic American tech YouTuber with brisk Fireship energy, crisp enunciation, and steady studio volume.",
     )
 
+    cpu_threads = min(8, os.cpu_count() or 4)
+    whisper_model = None
     if torch.cuda.is_available():
-        log("Loading faster-whisper small.en on CUDA (float16) for fast QA & word alignment...")
-        whisper_model = WhisperModel("small.en", device="cuda", compute_type="float16")
-    else:
-        cpu_threads = min(8, os.cpu_count() or 4)
+        try:
+            log("Attempting faster-whisper small.en on CUDA (float16)...")
+            cand = WhisperModel("small.en", device="cuda", compute_type="float16")
+            # Quick smoke test so missing libcublas.so.12 falls back cleanly before TTS starts
+            list(cand.transcribe(np.zeros(8000, dtype=np.float32), vad_filter=False)[0])
+            whisper_model = cand
+            log("Using faster-whisper on CUDA.")
+        except Exception as exc:
+            log(f"CUDA faster-whisper unavailable ({exc}); falling back to fast cpu/int8 ({cpu_threads} threads).")
+    if whisper_model is None:
         log(f"Loading faster-whisper small.en on cpu/int8 ({cpu_threads} threads)...")
         whisper_model = WhisperModel(
             "small.en", device="cpu", compute_type="int8", cpu_threads=cpu_threads
