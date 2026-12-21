@@ -97,6 +97,8 @@ jobs:
           pattern: chunk-*
           path: chunks
           merge-multiple: true
+      - name: Install ffmpeg
+        run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg
       - name: Concatenate MP4 chunks seamlessly
         run: |
           ls -v chunks/part_*.mp4 | sed "s/^/file '/;s/$/'/" > concat.txt
