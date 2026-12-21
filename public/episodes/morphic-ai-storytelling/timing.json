@@ -1,0 +1,134 @@
+{
+  "slug": "morphic-ai-storytelling",
+  "hasVoiceover": true,
+  "voiceoverFile": "voiceover.mp3",
+  "totalDurationMs": 212292,
+  "scenes": [
+    {
+      "id": "c01_hook",
+      "startMs": 0,
+      "speechEndMs": 11415,
+      "endMs": 11585,
+      "durationMs": 11585
+    },
+    {
+      "id": "c02_slot_curse",
+      "startMs": 11585,
+      "speechEndMs": 22088,
+      "endMs": 22308,
+      "durationMs": 10723
+    },
+    {
+      "id": "c03_meet_morphic",
+      "startMs": 22308,
+      "speechEndMs": 35014,
+      "endMs": 35214,
+      "durationMs": 12906
+    },
+    {
+      "id": "c04_anime_math",
+      "startMs": 35214,
+      "speechEndMs": 47115,
+      "endMs": 47295,
+      "durationMs": 12081
+    },
+    {
+      "id": "c05_vegas_lever",
+      "startMs": 47295,
+      "speechEndMs": 58834,
+      "endMs": 59074,
+      "durationMs": 11779
+    },
+    {
+      "id": "c06_studio_canvas",
+      "startMs": 59074,
+      "speechEndMs": 72610,
+      "endMs": 72780,
+      "durationMs": 13706
+    },
+    {
+      "id": "c07_keyframe_f2v",
+      "startMs": 72780,
+      "speechEndMs": 83644,
+      "endMs": 83824,
+      "durationMs": 11044
+    },
+    {
+      "id": "c08_open_source",
+      "startMs": 83824,
+      "speechEndMs": 97369,
+      "endMs": 97569,
+      "durationMs": 13745
+    },
+    {
+      "id": "c09_multi_model",
+      "startMs": 97569,
+      "speechEndMs": 111314,
+      "endMs": 111534,
+      "durationMs": 13965
+    },
+    {
+      "id": "c10_creator_fund",
+      "startMs": 111534,
+      "speechEndMs": 124024,
+      "endMs": 124204,
+      "durationMs": 12670
+    },
+    {
+      "id": "c11_dqn_pedigree",
+      "startMs": 124204,
+      "speechEndMs": 136824,
+      "endMs": 136984,
+      "durationMs": 12780
+    },
+    {
+      "id": "c12_three_weeks",
+      "startMs": 136984,
+      "speechEndMs": 143606,
+      "endMs": 143826,
+      "durationMs": 6842
+    },
+    {
+      "id": "c13_pitchforks",
+      "startMs": 143826,
+      "speechEndMs": 160088,
+      "endMs": 160328,
+      "durationMs": 16502
+    },
+    {
+      "id": "c14_moat_trap",
+      "startMs": 160328,
+      "speechEndMs": 172098,
+      "endMs": 172278,
+      "durationMs": 11950
+    },
+    {
+      "id": "c15_wrapper_squeeze",
+      "startMs": 172278,
+      "speechEndMs": 181704,
+      "endMs": 181924,
+      "durationMs": 9646
+    },
+    {
+      "id": "c16_cost_collapse",
+      "startMs": 181924,
+      "speechEndMs": 194502,
+      "endMs": 194682,
+      "durationMs": 12758
+    },
+    {
+      "id": "c17_bedroom_taste",
+      "startMs": 194682,
+      "speechEndMs": 201884,
+      "endMs": 202084,
+      "durationMs": 7402
+    },
+    {
+      "id": "c18_next_pixar",
+      "startMs": 202084,
+      "speechEndMs": 211972,
+      "endMs": 212292,
+      "durationMs": 10208
+    }
+  ]
+}

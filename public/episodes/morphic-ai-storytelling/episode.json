@@ -23,8 +23,85 @@
       "pauseAfterMs": 170,
       "sfx": "boom",
       "narration": "AI video can render a breathtaking five-second shot of a samurai in outer space—right up until you cut to shot two, where he's wearing a pink puffer jacket, holding a rubber chicken, and sporting six fingers.",
-      "visual": { "type": "full_bleed", "src": "episodes/morphic-ai-storytelling/media/samurai_space.jpg", "mediaType": "image", "motion": "zoom_in", "framed": false, "dim": 0.04, "reportBadge": true },
-      "overlays": []
+      "visual": {
+        "type": "full_bleed",
+        "src": "episodes/morphic-ai-storytelling/media/samurai_space.jpg",
+        "mediaType": "image",
+        "motion": "zoom_in",
+        "framed": false,
+        "dim": 0.04,
+        "reportBadge": true
+      },
+      "overlays": [
+        {
+          "type": "impact_text",
+          "text": "SHOT #1",
+          "delayFrac": 0.1,
+          "position": "top",
+          "color": "#ffffff",
+          "size": "lg",
+          "rotateDeg": -1.5,
+          "sfx": "none"
+        }
+      ],
+      "beats": [
+        {
+          "id": "b_cinema",
+          "atWord": "samurai",
+          "transition": "hard_cut",
+          "sfx": "pop",
+          "visual": {
+            "type": "meme_template",
+            "template": "absolute_cinema.png",
+            "bottomText": "5 SECONDS OF GLORY",
+            "motion": "zoom_in"
+          },
+          "overlays": []
+        },
+        {
+          "id": "b_shot2",
+          "atWord": "shot",
+          "wordOccurrence": 2,
+          "transition": "hard_cut",
+          "sfx": "scratch",
+          "visual": {
+            "type": "full_bleed",
+            "src": "episodes/morphic-ai-storytelling/media/samurai_broken.jpg",
+            "mediaType": "image",
+            "motion": "shake",
+            "framed": false,
+            "dim": 0.02,
+            "reportBadge": false
+          },
+          "overlays": [
+            {
+              "type": "tape_banner",
+              "text": "SHOT #2: WHO IS THIS?",
+              "delayFrac": 0.25,
+              "yPct": 78,
+              "rotateDeg": 2.1,
+              "bgColor": "#ff4f5e",
+              "textColor": "#000000",
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "id": "b_six_fingers",
+          "atWord": "six",
+          "transition": "zoom_punch",
+          "sfx": "vine_boom",
+          "visual": {
+            "type": "reaction_cut",
+            "src": "library/memes/surprised_pikachu.jpg",
+            "mediaType": "image",
+            "punchText": "CONTINUITY: 0%",
+            "textColor": "#facc15",
+            "shake": true
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c02_slot_curse",
@@ -33,8 +110,68 @@
       "pauseAfterMs": 220,
       "sfx": "glitch",
       "narration": "New face, random jacket, completely different species. That's the slot-machine curse killing AI cinema—and one former crypto billionaire just walked away from blockchain to bet millions on a cure.",
-      "visual": { "type": "crt_composite", "frameImage": "shared/memes/burning_crt.jpg", "windowTitle": "ai-video-gen — shot_02.mp4", "screenLines": [ { "text": "ERR: identity_drift = 94%", "color": "#ff4f5e" } ] },
-      "overlays": []
+      "visual": {
+        "type": "crt_composite",
+        "frameImage": "shared/memes/burning_crt.jpg",
+        "windowTitle": "ai-video-gen — shot_02.mp4",
+        "screenLines": [
+          { "text": "WARN: finger_count = 6", "color": "#facc15" },
+          { "text": "WARN: weapon = RUBBER_CHICKEN", "color": "#facc15" },
+          { "text": "ERR: identity_drift = 94%", "color": "#ff4f5e" },
+          { "text": "SPECIES CHANGED.", "color": "#ff4f5e" }
+        ]
+      },
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b_slot",
+          "atWord": "slot",
+          "transition": "hard_cut",
+          "sfx": "pop",
+          "visual": {
+            "type": "meme_template",
+            "template": "two_buttons.jpg",
+            "panels": [
+              { "xPct": 10, "yPct": 12, "wPct": 38, "text": "COOL VISUALS", "color": "#ffffff", "delayFrac": 0 },
+              { "xPct": 52, "yPct": 6, "wPct": 40, "text": "SAME FACE TWICE", "color": "#facc15", "delayFrac": 0.2 }
+            ],
+            "motion": "zoom_in"
+          },
+          "overlays": []
+        },
+        {
+          "id": "b_crypto",
+          "atWord": "crypto",
+          "transition": "whip_left",
+          "sfx": "whoosh",
+          "visual": {
+            "type": "logo_slam",
+            "mode": "single",
+            "headline": "WAIT... POLYGON?",
+            "subline": "CO-FOUNDER EXITS WEB3",
+            "logos": [{ "src": "library/logos/polygon.svg", "label": "POLYGON", "accentColor": "#a855f7" }],
+            "bgTint": "#1d1430"
+          },
+          "overlays": []
+        },
+        {
+          "id": "b_millions",
+          "atWord": "millions",
+          "transition": "hard_cut",
+          "sfx": "cash",
+          "visual": {
+            "type": "meme_template",
+            "template": "distracted_boyfriend.jpg",
+            "panels": [
+              { "xPct": 12, "yPct": 64, "wPct": 32, "text": "AI ANIME", "color": "#a3e635", "delayFrac": 0 },
+              { "xPct": 44, "yPct": 50, "wPct": 28, "text": "CRYPTO FOUNDER", "color": "#facc15", "delayFrac": 0.1 },
+              { "xPct": 72, "yPct": 58, "wPct": 26, "text": "WEB3", "color": "#ff4f5e", "delayFrac": 0.2 }
+            ],
+            "motion": "zoom_in"
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c03_meet_morphic",
@@ -43,8 +180,47 @@
       "pauseAfterMs": 200,
       "sfx": "click",
       "narration": "Meet Morphic, founded by J. D. Kanani, the co-founder of Polygon. Yes, a crypto executive pivoting to AI anime sounds like a Silicon Valley mad-lib—right up until you look at traditional animation's brutal math.",
-      "visual": { "type": "ui_zoom", "src": "episodes/morphic-ai-storytelling/media/real/morphic_home.png", "urlDisplay": "morphic.com", "focusX": 34, "focusY": 34, "startZoom": 1.35, "endZoom": 1.9 },
-      "overlays": []
+      "visual": {
+        "type": "ui_zoom",
+        "src": "episodes/morphic-ai-storytelling/media/real/morphic_home.png",
+        "urlDisplay": "morphic.com",
+        "focusX": 34,
+        "focusY": 34,
+        "startZoom": 1.45,
+        "endZoom": 2.05,
+        "callout": "MORPHIC STUDIO"
+      },
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b_madlib",
+          "atWord": "executive",
+          "transition": "hard_cut",
+          "sfx": "error",
+          "visual": {
+            "type": "meme_template",
+            "template": "mocking_spongebob.jpg",
+            "topText": "WE'RE DISRUPTING ANIME",
+            "bottomText": "WITH AI & WEB3 MONEY",
+            "motion": "shake"
+          },
+          "overlays": []
+        },
+        {
+          "id": "b_math",
+          "atWord": "traditional",
+          "transition": "zoom_punch",
+          "sfx": "thud",
+          "visual": {
+            "type": "kinetic_slam",
+            "kicker": "UNTIL YOU CHECK THE RECEIPTS",
+            "lines": ["THE ANIME MATH", "IS ACTUALLY INSANE"],
+            "accentLineIndex": 1,
+            "accentColor": "#facc15"
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c04_anime_math",
@@ -53,18 +229,107 @@
       "pauseAfterMs": 180,
       "sfx": "cash",
       "narration": "A single twenty-two-minute anime episode costs up to three hundred thousand dollars, takes three to six months, and burns through an army of exhausted freelancers drawing thousands of tedious in-between frames by hand.",
-      "visual": { "type": "kinetic_slam", "kicker": "THE ANIME FORTRESS", "lines": ["1 ANIME EPISODE", "UP TO $300,000"], "accentLineIndex": 1, "accentColor": "#ff4f5e" },
-      "overlays": []
+      "visual": {
+        "type": "kinetic_slam",
+        "kicker": "THE ANIMATION FORTRESS",
+        "lines": ["1 ANIME EPISODE", "UP TO $300,000"],
+        "accentLineIndex": 1,
+        "accentColor": "#ff4f5e"
+      },
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b_months",
+          "atWord": "months",
+          "transition": "hard_cut",
+          "sfx": "none",
+          "visual": {
+            "type": "meme_template",
+            "template": "waiting_skeleton.jpg",
+            "topText": "3 TO 6 MONTHS",
+            "bottomText": "WAITING FOR SEASON 2",
+            "motion": "zoom_in"
+          },
+          "overlays": []
+        },
+        {
+          "id": "b_exhausted",
+          "atWord": "exhausted",
+          "transition": "hard_cut",
+          "sfx": "pop",
+          "visual": {
+            "type": "meme_template",
+            "template": "hide_the_pain_harold.jpg",
+            "topText": "ANIMATOR AT 3 AM",
+            "bottomText": "4,000 FRAMES LEFT",
+            "motion": "zoom_in"
+          },
+          "overlays": []
+        },
+        {
+          "id": "b_inbetween",
+          "atWord": "between",
+          "transition": "whip_left",
+          "sfx": "none",
+          "visual": {
+            "type": "collage",
+            "layout": "split_2",
+            "panels": [
+              { "src": "episodes/morphic-ai-storytelling/media/anime_desk_burnout.jpg", "mediaType": "image", "label": "MONTH 1", "accentColor": "#facc15", "delayFrac": 0 },
+              { "src": "library/memes/this_is_fine.jpg", "mediaType": "image", "label": "MONTH 6", "accentColor": "#ff4f5e", "delayFrac": 0.25 }
+            ]
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c05_vegas_lever",
-      "tone": "deadpan",
+      "tone": "sarcastic",
       "transition": "whip_up",
-      "pauseAfterMs": 240,
+      "pauseAfterMs": 220,
       "sfx": "whoosh",
       "narration": "So when generative video dropped, tech bros declared Hollywood dead by Tuesday. Except typing into a chat box isn't directing—it's pulling a Vegas slot lever and praying your protagonist keeps the same nose.",
-      "visual": { "type": "headline_stack", "kicker": "SILICON VALLEY HOT TAKE", "items": [{ "publication": "HYPE CYCLE DAILY", "headline": "Hollywood Is Finished By Next Tuesday", "highlightPhrase": "Finished", "date": "2024–2025", "accentColor": "#ff4f5e" }] },
-      "overlays": []
+      "visual": {
+        "type": "headline_stack",
+        "kicker": "SILICON VALLEY EVERY 6 MONTHS",
+        "items": [
+          { "publication": "TECH BRO TWITTER", "headline": "Hollywood Is Officially Finished By Next Tuesday", "highlightPhrase": "Finished By Next Tuesday", "date": "2024 – 2025", "accentColor": "#ff4f5e" }
+        ]
+      },
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b_except_drake",
+          "atWord": "Except",
+          "transition": "hard_cut",
+          "sfx": "scratch",
+          "visual": {
+            "type": "meme_template",
+            "template": "drake.jpg",
+            "panels": [
+              { "xPct": 52, "yPct": 12, "wPct": 44, "text": "TYPING 40 PROMPTS", "color": "#ffffff", "delayFrac": 0 },
+              { "xPct": 52, "yPct": 58, "wPct": 44, "text": "ACTUALLY DIRECTING", "color": "#a3e635", "delayFrac": 0.25 }
+            ],
+            "motion": "zoom_in"
+          },
+          "overlays": []
+        },
+        {
+          "id": "b_vegas_clown",
+          "atWord": "Vegas",
+          "transition": "zoom_punch",
+          "sfx": "vine_boom",
+          "visual": {
+            "type": "meme_template",
+            "template": "clown_makeup.jpg",
+            "topText": "ONE MORE REROLL",
+            "bottomText": "HE'LL KEEP THE SAME NOSE",
+            "motion": "shake"
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c06_studio_canvas",
@@ -73,8 +338,53 @@
       "pauseAfterMs": 170,
       "sfx": "boom",
       "narration": "Morphic bet AI didn't need another prettier slot machine—it needed a director's studio. Instead of a lonely prompt box, they built an infinite Canvas where artists lay out sketches, character sheets, and full storyboards side by side.",
-      "visual": { "type": "kinetic_slam", "kicker": "THE PIVOT", "lines": ["NOT A PROMPT BOX", "A DIRECTOR'S STUDIO"], "accentLineIndex": 1, "accentColor": "#a3e635" },
-      "overlays": []
+      "visual": {
+        "type": "kinetic_slam",
+        "kicker": "THE ARCHITECTURAL PIVOT",
+        "lines": ["NOT A PROMPT BOX", "A DIRECTOR'S STUDIO"],
+        "accentLineIndex": 1,
+        "accentColor": "#a3e635"
+      },
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b_canvas_clip",
+          "atWord": "Canvas",
+          "transition": "whip_left",
+          "sfx": "whoosh",
+          "visual": {
+            "type": "video_clip",
+            "src": "episodes/morphic-ai-storytelling/media/real/clips/morphic_f2v_demo_1.mp4",
+            "playbackRate": 1.15,
+            "startFromSec": 0,
+            "muted": true,
+            "volume": 0,
+            "zoom": 1.08,
+            "dim": 0.02,
+            "sourceTag": "MORPHIC LIVE CANVAS"
+          },
+          "overlays": []
+        },
+        {
+          "id": "b_docs_zoom",
+          "atWord": "character",
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "ui_zoom",
+            "src": "episodes/morphic-ai-storytelling/media/real/morphic_f2v_docs.png",
+            "urlDisplay": "morphic.com/docs/video/frames-to-video",
+            "focusX": 46,
+            "focusY": 24,
+            "startZoom": 1.4,
+            "endZoom": 2.05,
+            "highlightRect": { "xPct": 28, "yPct": 19, "wPct": 44, "hPct": 7, "color": "#a3e635" },
+            "showCursor": true,
+            "callout": "INFINITE WORKSPACE"
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c07_keyframe_f2v",
@@ -83,8 +393,51 @@
       "pauseAfterMs": 180,
       "sfx": "whoosh",
       "narration": "Their killer weapon is keyframe-locked Frames to Video. You pin the exact start pose, end pose, and up to five timing checkpoints in between—and let AI hallucinate only the motion connecting them.",
-      "visual": { "type": "flow_diagram", "kicker": "HOW FRAMES-TO-VIDEO WORKS", "title": "LOCK KEYFRAMES → AI DRAWS MOTION", "nodes": [{ "step": "01", "title": "START POSE", "accentColor": "#a3e635" }, { "step": "02", "title": "INTERPOLATE", "accentColor": "#facc15" }, { "step": "03", "title": "END BEAT", "accentColor": "#38bdf8" }] },
-      "overlays": []
+      "visual": {
+        "type": "flow_diagram",
+        "kicker": "HOW FRAMES-TO-VIDEO WORKS",
+        "title": "LOCK KEYFRAMES → AI DRAWS MOTION",
+        "nodes": [
+          { "step": "FRAME 01", "title": "START POSE", "detail": "Face & outfit locked", "accentColor": "#a3e635" },
+          { "step": "AI ENGINE", "title": "INTERPOLATE", "detail": "Draws in-betweens", "accentColor": "#facc15" },
+          { "step": "FRAME 05", "title": "END BEAT", "detail": "Exact landing pose", "accentColor": "#38bdf8" }
+        ]
+      },
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b_f2v_clip2",
+          "atWord": "five",
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "video_clip",
+            "src": "episodes/morphic-ai-storytelling/media/real/clips/morphic_f2v_demo_2.mp4",
+            "playbackRate": 1.2,
+            "startFromSec": 0,
+            "muted": true,
+            "volume": 0,
+            "zoom": 1.1,
+            "dim": 0.02,
+            "sourceTag": "KEYFRAME INTERPOLATION"
+          },
+          "overlays": []
+        },
+        {
+          "id": "b_roll_safe",
+          "atWord": "hallucinate",
+          "transition": "hard_cut",
+          "sfx": "pop",
+          "visual": {
+            "type": "meme_template",
+            "template": "roll_safe.jpg",
+            "topText": "CAN'T HALLUCINATE A NEW FACE",
+            "bottomText": "IF YOU LOCK EVERY KEYFRAME",
+            "motion": "zoom_in"
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c08_open_source",
@@ -93,8 +446,68 @@
       "pauseAfterMs": 200,
       "sfx": "whoosh",
       "narration": "Even wilder, instead of locking the weights behind an enterprise paywall, Morphic open-sourced their Frames to Video repo on GitHub under Apache two-point-zero, and dropped the live LoRA weights on Hugging Face for Alibaba's Wan two-point-two.",
-      "visual": { "type": "logo_slam", "mode": "wall", "headline": "100% OPEN WEIGHTS", "logos": [{ "src": "library/logos/github.svg", "label": "APACHE-2.0", "accentColor": "#a3e635" }, { "src": "library/logos/huggingface.svg", "label": "WAN 2.2 LORA", "accentColor": "#facc15" }], "bgTint": "#181d2c" },
-      "overlays": []
+      "visual": {
+        "type": "logo_slam",
+        "mode": "wall",
+        "headline": "ZERO PAYWALL LOCK-IN",
+        "logos": [
+          { "src": "library/logos/github.svg", "label": "APACHE-2.0", "accentColor": "#a3e635" },
+          { "src": "library/logos/huggingface.svg", "label": "WAN 2.2 LORA", "accentColor": "#facc15" }
+        ],
+        "bgTint": "#181d2c"
+      },
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b_gh_zoom",
+          "atWord": "GitHub",
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "ui_zoom",
+            "src": "episodes/morphic-ai-storytelling/media/real/github_f2v.png",
+            "urlDisplay": "github.com/morphicfilms/frames-to-video",
+            "focusX": 78,
+            "focusY": 55,
+            "startZoom": 1.6,
+            "endZoom": 2.35,
+            "highlightRect": { "xPct": 70, "yPct": 54, "wPct": 16, "hPct": 14, "color": "#facc15" },
+            "callout": "APACHE-2.0 • 179 STARS"
+          },
+          "overlays": []
+        },
+        {
+          "id": "b_hf_zoom",
+          "atWord": "Hugging",
+          "transition": "whip_left",
+          "sfx": "click",
+          "visual": {
+            "type": "ui_zoom",
+            "src": "episodes/morphic-ai-storytelling/media/real/hf_wan22.png",
+            "urlDisplay": "huggingface.co/morphic/Wan2.2-frames-to-video",
+            "focusX": 30,
+            "focusY": 62,
+            "startZoom": 1.45,
+            "endZoom": 2.1,
+            "callout": "LIVE KEYFRAME DEMO"
+          },
+          "overlays": []
+        },
+        {
+          "id": "b_leo_cheers",
+          "atWord": "Alibaba",
+          "transition": "hard_cut",
+          "sfx": "ding",
+          "visual": {
+            "type": "meme_template",
+            "template": "leonardo_cheers.jpg",
+            "topText": "OPEN-SOURCE DEVS:",
+            "bottomText": "$0 APACHE-2.0 WEIGHTS",
+            "motion": "zoom_in"
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c09_multi_model",
@@ -103,8 +516,55 @@
       "pauseAfterMs": 220,
       "sfx": "whoosh",
       "narration": "And inside Morphic Studio, creators aren't even trapped in one model. They mix Kling, Veo, and Wan with saved character libraries on the Canvas, then drag every shot straight into Compose to mix audio and cut a real film.",
-      "visual": { "type": "flow_diagram", "kicker": "MULTI-MODEL STUDIO", "title": "ORCHESTRATE → LOCK → COMPOSE", "nodes": [{ "step": "01", "title": "KLING + VEO + WAN", "accentColor": "#facc15" }, { "step": "02", "title": "CHARACTER LOCK", "accentColor": "#a3e635" }, { "step": "03", "title": "COMPOSE FILM", "accentColor": "#ff4f5e" }] },
-      "overlays": []
+      "visual": {
+        "type": "flow_diagram",
+        "kicker": "MULTI-MODEL ORCHESTRATION",
+        "title": "ORCHESTRATE → LOCK → COMPOSE",
+        "nodes": [
+          { "step": "01 MODELS", "title": "KLING + VEO + WAN", "detail": "Best model per shot", "accentColor": "#facc15" },
+          { "step": "02 CANVAS", "title": "ASSET LIBRARY", "detail": "Consistent cast", "accentColor": "#a3e635" },
+          { "step": "03 COMPOSE", "title": "FINAL CUT", "detail": "Audio + timeline", "accentColor": "#ff4f5e" }
+        ]
+      },
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b_demo3_clip",
+          "atWord": "libraries",
+          "transition": "hard_cut",
+          "sfx": "none",
+          "visual": {
+            "type": "video_clip",
+            "src": "episodes/morphic-ai-storytelling/media/real/clips/morphic_f2v_demo_3.mp4",
+            "playbackRate": 1.15,
+            "startFromSec": 0,
+            "muted": true,
+            "volume": 0,
+            "zoom": 1.12,
+            "dim": 0.02,
+            "sourceTag": "MORPHIC STUDIO OUTPUT"
+          },
+          "overlays": []
+        },
+        {
+          "id": "b_brain",
+          "atWord": "Compose",
+          "transition": "hard_cut",
+          "sfx": "pop",
+          "visual": {
+            "type": "meme_template",
+            "template": "expanding_brain.jpg",
+            "panels": [
+              { "xPct": 4, "yPct": 5, "wPct": 45, "text": "TEXT PROMPT", "color": "#ffffff", "delayFrac": 0 },
+              { "xPct": 4, "yPct": 30, "wPct": 45, "text": "IMAGE TO VIDEO", "color": "#ffffff", "delayFrac": 0.1 },
+              { "xPct": 4, "yPct": 55, "wPct": 45, "text": "KEYFRAME CANVAS", "color": "#facc15", "delayFrac": 0.2 },
+              { "xPct": 4, "yPct": 78, "wPct": 45, "text": "FULL COMPOSE STUDIO", "color": "#a3e635", "delayFrac": 0.3 }
+            ],
+            "motion": "zoom_in"
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c10_creator_fund",
@@ -113,8 +573,62 @@
       "pauseAfterMs": 180,
       "sfx": "scratch",
       "narration": "Most AI video startups only post four-second tech demos of glowing girls walking in slow motion because anything longer melts into nightmare fuel. Morphic called their own bluff with a one-million-dollar Creator Fund.",
-      "visual": { "type": "meme_template", "template": "x_everywhere", "topText": "4-SECOND SLOW-MO DEMOS", "bottomText": "EVERYWHERE" },
-      "overlays": []
+      "visual": {
+        "type": "meme_template",
+        "template": "x_everywhere.jpg",
+        "topText": "4-SECOND SLOW-MO DEMOS",
+        "bottomText": "4-SECOND DEMOS EVERYWHERE",
+        "motion": "zoom_in"
+      },
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b_nightmare",
+          "atWord": "nightmare",
+          "transition": "hard_cut",
+          "sfx": "error",
+          "visual": {
+            "type": "reaction_cut",
+            "src": "library/memes/this_is_fine.jpg",
+            "mediaType": "image",
+            "punchText": "SHOT #3 MELTDOWN",
+            "textColor": "#ff4f5e",
+            "shake": true
+          },
+          "overlays": []
+        },
+        {
+          "id": "b_fund_zoom",
+          "atWord": "bluff",
+          "transition": "whip_left",
+          "sfx": "cash",
+          "visual": {
+            "type": "ui_zoom",
+            "src": "episodes/morphic-ai-storytelling/media/real/morphic_fund.png",
+            "urlDisplay": "morphic.com/creator-fund",
+            "focusX": 50,
+            "focusY": 44,
+            "startZoom": 1.25,
+            "endZoom": 1.75,
+            "callout": "$1,000,000 CREATOR FUND"
+          },
+          "overlays": []
+        },
+        {
+          "id": "b_bernie",
+          "atWord": "Creator",
+          "transition": "hard_cut",
+          "sfx": "pop",
+          "visual": {
+            "type": "meme_template",
+            "template": "bernie_asking.jpg",
+            "topText": "INDIE ANIMATORS:",
+            "bottomText": "ONCE AGAIN ASKING FOR A GRANT",
+            "motion": "zoom_in"
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c11_dqn_pedigree",
@@ -123,8 +637,64 @@
       "pauseAfterMs": 160,
       "sfx": "boom",
       "narration": "Then they teamed up with Tokyo studio four-eight-six-one and veteran animator Kushagra Kushwaha—whose credits include JoJo's Bizarre Adventure and Vinland Saga—to ship an original cyberpunk anime called D Q N.",
-      "visual": { "type": "full_bleed", "src": "episodes/morphic-ai-storytelling/media/real/dqn_trailer_real.jpg", "mediaType": "image", "motion": "zoom_in", "framed": false, "dim": 0.04, "reportBadge": false },
-      "overlays": []
+      "visual": {
+        "type": "video_clip",
+        "src": "episodes/morphic-ai-storytelling/media/real/clips/dqn_clip_1.mp4",
+        "playbackRate": 1.05,
+        "startFromSec": 0,
+        "muted": true,
+        "volume": 0,
+        "zoom": 1.26,
+        "dim": 0.02,
+        "sourceTag": "DQN OFFICIAL TRAILER"
+      },
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b_anim_mag",
+          "atWord": "credits",
+          "transition": "whip_left",
+          "sfx": "click",
+          "visual": {
+            "type": "headline_stack",
+            "kicker": "REAL ANIME PEDIGREE",
+            "bgImage": "episodes/morphic-ai-storytelling/media/real/anim_mag_hero.jpg",
+            "items": [
+              { "publication": "ANIMATION MAGAZINE", "headline": "Morphic Launches AI Cyberpunk Anime 'DQN' With JoJo & Vinland Saga Alum", "highlightPhrase": "JoJo & Vinland Saga", "date": "May 2025", "accentColor": "#facc15" }
+            ]
+          },
+          "overlays": []
+        },
+        {
+          "id": "b_dqn_clip2",
+          "atWord": "cyberpunk",
+          "transition": "hard_cut",
+          "sfx": "whoosh",
+          "visual": {
+            "type": "video_clip",
+            "src": "episodes/morphic-ai-storytelling/media/real/clips/dqn_clip_2.mp4",
+            "playbackRate": 1.05,
+            "startFromSec": 0,
+            "muted": true,
+            "volume": 0,
+            "zoom": 1.26,
+            "dim": 0.02,
+            "sourceTag": "DQN TRAILER 2"
+          },
+          "overlays": [
+            {
+              "type": "impact_text",
+              "text": "STUDIO 4861 × MORPHIC",
+              "delayFrac": 0.15,
+              "position": "bottom",
+              "color": "#facc15",
+              "size": "md",
+              "rotateDeg": 0,
+              "sfx": "none"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "c12_three_weeks",
@@ -133,8 +703,60 @@
       "pauseAfterMs": 220,
       "sfx": "whoosh",
       "narration": "They turned around the series trailer in roughly three weeks—compared to three to six months for a traditional TV anime episode.",
-      "visual": { "type": "annotated_chart", "title": "Animation Turnaround Time (Weeks to Production Milestone)", "yAxisLabel": "Weeks (Lower = Faster)", "source": "Animation Magazine & Industry TV Anime Benchmarks (2025)", "paperStyle": "light", "unitSuffix": " wks", "bars": [{ "label": "TV Anime", "sublabel": "Max", "value": 24, "color": "#d1d5db" }, { "label": "TV Anime", "sublabel": "Min", "value": 12, "color": "#94a3b8" }, { "label": "DQN Trailer", "sublabel": "Morphic + 4861", "value": 3, "striped": true }] },
-      "overlays": []
+      "visual": {
+        "type": "annotated_chart",
+        "title": "Animation Turnaround Time (Weeks to Production Milestone)",
+        "yAxisLabel": "Weeks (Lower = Faster)",
+        "source": "Animation Magazine & Industry TV Anime Benchmarks (2025)",
+        "paperStyle": "light",
+        "unitSuffix": " wks",
+        "bars": [
+          { "label": "TV Anime", "sublabel": "Typical Ep (Max)", "value": 24, "color": "#d1d5db" },
+          { "label": "TV Anime", "sublabel": "Typical Ep (Min)", "value": 12, "color": "#94a3b8" },
+          { "label": "DQN Trailer", "sublabel": "Morphic + 4861", "value": 3, "striped": true }
+        ]
+      },
+      "overlays": [
+        {
+          "type": "live_counter",
+          "delayFrac": 0.1,
+          "corner": "top-right",
+          "label": "DQN TRAILER",
+          "fromValue": 24,
+          "toValue": 3,
+          "suffix": " WKS",
+          "accentColor": "#facc15",
+          "sfx": "click"
+        },
+        {
+          "type": "hand_arrow",
+          "delayFrac": 0.3,
+          "fromX": 960,
+          "fromY": 310,
+          "curveX": 1210,
+          "curveY": 350,
+          "toX": 1350,
+          "toY": 650,
+          "color": "#ff4f5e",
+          "sfx": "pop"
+        }
+      ],
+      "beats": [
+        {
+          "id": "b_leo_laugh",
+          "atWord": "traditional",
+          "transition": "hard_cut",
+          "sfx": "pop",
+          "visual": {
+            "type": "meme_template",
+            "template": "laughing_leo.png",
+            "topText": "3 WEEKS VS 6 MONTHS",
+            "bottomText": "TRADITIONAL STUDIOS SWEATING",
+            "motion": "zoom_in"
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c13_pitchforks",
@@ -144,8 +766,58 @@
       "pauseAfterMs": 240,
       "sfx": "vine_boom",
       "narration": "But the second you stamp AI anime on a trailer, the internet does not send flowers—it grabs pitchforks. Fans and veteran animators torched the project over training ethics, missing human soul, and wiping out the junior in-betweening jobs where rookies actually learn the craft.",
-      "visual": { "type": "meme_template", "template": "disaster_girl", "topText": "MORPHIC: CHECK OUT OUR AI ANIME", "bottomText": "ANIME TWITTER:" },
-      "overlays": []
+      "visual": {
+        "type": "meme_template",
+        "template": "disaster_girl.jpg",
+        "topText": "MORPHIC: CHECK OUT OUR AI ANIME",
+        "bottomText": "ANIME TWITTER:",
+        "motion": "shake"
+      },
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b_pitchfork_cat",
+          "atWord": "pitchforks",
+          "transition": "hard_cut",
+          "sfx": "glitch",
+          "visual": {
+            "type": "meme_template",
+            "template": "woman_yelling_at_cat.jpg",
+            "topText": "ANIME FANS VS AI STARTUPS",
+            "bottomText": "INSTANT WARZONE",
+            "motion": "zoom_in"
+          },
+          "overlays": []
+        },
+        {
+          "id": "b_ethics_slam",
+          "atWord": "ethics",
+          "transition": "whip_left",
+          "sfx": "thud",
+          "visual": {
+            "type": "kinetic_slam",
+            "kicker": "THE REAL PUSHBACK",
+            "lines": ["TRAINING ETHICS", "MISSING HUMAN SAKUGA", "ZERO JUNIOR JOBS"],
+            "accentLineIndex": 1,
+            "accentColor": "#ff4f5e"
+          },
+          "overlays": []
+        },
+        {
+          "id": "b_anakin",
+          "atWord": "junior",
+          "transition": "hard_cut",
+          "sfx": "error",
+          "visual": {
+            "type": "meme_template",
+            "template": "anakin_padme.png",
+            "topText": "WE AUTOMATED JUNIOR ANIMATORS",
+            "bottomText": "SENIORS STILL SPAWN SOMEHOW, RIGHT?",
+            "motion": "zoom_in"
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c14_moat_trap",
@@ -154,18 +826,82 @@
       "pauseAfterMs": 180,
       "sfx": "riser",
       "narration": "And hiding right behind the internet outrage is an even scarier business trap. Giants like Runway, Kling, and Google Veo are baking character locking and multi-shot storyboards straight into their base models.",
-      "visual": { "type": "meme_template", "template": "monkey_puppet", "topText": "WORKFLOW WRAPPERS WHEN VEO ADDS KEYFRAMES:" },
-      "overlays": []
+      "visual": {
+        "type": "meme_template",
+        "template": "monkey_puppet.jpg",
+        "topText": "AI WRAPPERS WHEN VEO ADDS KEYFRAMES:",
+        "motion": "zoom_in"
+      },
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b_giants_logos",
+          "atWord": "Runway",
+          "transition": "whip_left",
+          "sfx": "whoosh",
+          "visual": {
+            "type": "logo_slam",
+            "mode": "wall",
+            "headline": "THE MODEL GIANTS ARE COMING",
+            "logos": [
+              { "src": "library/logos/google.svg", "label": "GOOGLE VEO", "accentColor": "#38bdf8" },
+              { "src": "library/logos/googlegemini.svg", "label": "GEMINI", "accentColor": "#a855f7" },
+              { "src": "library/logos/youtube.svg", "label": "DISTRIBUTION", "accentColor": "#ff4f5e" }
+            ],
+            "bgTint": "#161e2e"
+          },
+          "overlays": []
+        },
+        {
+          "id": "b_base_flow",
+          "atWord": "storyboards",
+          "transition": "hard_cut",
+          "sfx": "thud",
+          "visual": {
+            "type": "flow_diagram",
+            "kicker": "THE PLATFORM SQUEEZE",
+            "title": "CAN A WORKFLOW LAYER SURVIVE?",
+            "nodes": [
+              { "step": "BASE LABS", "title": "VEO / KLING / RUNWAY", "detail": "Native character locking", "accentColor": "#ff4f5e" },
+              { "step": "SQUEEZED", "title": "WORKFLOW APPS", "detail": "Must own UX & original IP", "accentColor": "#facc15" }
+            ]
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c15_wrapper_squeeze",
       "tone": "deadpan",
-      "transition": "whip_left",
+      "transition": "hard_cut",
       "pauseAfterMs": 220,
       "sfx": "thud",
       "narration": "If foundational labs own the storyboard tools too, pure wrapper apps get crushed in the middle—unless they own the community, the workflow lock-in, or the actual hit IP.",
-      "visual": { "type": "meme_template", "template": "theyre_the_same_picture", "bottomText": "BASE MODEL VS WORKFLOW WRAPPER" },
-      "overlays": []
+      "visual": {
+        "type": "meme_template",
+        "template": "theyre_the_same_picture.jpg",
+        "topText": "BASE MODEL VS WORKFLOW WRAPPER",
+        "bottomText": "CORPORATE NEEDS YOU TO FIND THE MOAT",
+        "motion": "zoom_in"
+      },
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b_moat_collage",
+          "atWord": "community",
+          "transition": "whip_left",
+          "sfx": "pop",
+          "visual": {
+            "type": "collage",
+            "layout": "split_2",
+            "panels": [
+              { "src": "episodes/morphic-ai-storytelling/media/real/dqn_trailer_real.jpg", "mediaType": "image", "label": "HIT ORIGINAL IP", "accentColor": "#facc15", "delayFrac": 0 },
+              { "src": "episodes/morphic-ai-storytelling/media/real/morphic_home.png", "mediaType": "image", "label": "STUDIO LOCK-IN", "accentColor": "#a3e635", "delayFrac": 0.2 }
+            ]
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c16_cost_collapse",
@@ -174,8 +910,61 @@
       "pauseAfterMs": 180,
       "sfx": "cash",
       "narration": "Still, nobody in Hollywood can ignore the math: traditional animation burns seven to fourteen thousand dollars per finished minute, while AI-assisted pipelines reportedly run three hundred to seven hundred fifty—a ninety-percent cost collapse.",
-      "visual": { "type": "annotated_chart", "title": "Reported Cost per Finished Minute of Animation ($ USD)", "yAxisLabel": "USD per Minute", "source": "Industry TV Anime Benchmarks & Reported AI Production Estimates (2025)", "paperStyle": "light", "unitPrefix": "$", "bars": [{ "label": "TV Studio", "sublabel": "High", "value": 14000, "color": "#d1d5db" }, { "label": "TV Studio", "sublabel": "Low", "value": 7000, "color": "#94a3b8" }, { "label": "AI Pipeline", "sublabel": "High", "value": 750, "color": "#60a5fa" }, { "label": "AI Pipeline", "sublabel": "Low", "value": 300, "striped": true }] },
-      "overlays": []
+      "visual": {
+        "type": "annotated_chart",
+        "title": "Reported Cost per Finished Minute of Animation ($ USD)",
+        "yAxisLabel": "USD per Minute",
+        "source": "Industry TV Anime Benchmarks & Reported AI Production Estimates (2025)",
+        "paperStyle": "light",
+        "unitPrefix": "$",
+        "bars": [
+          { "label": "TV Studio", "sublabel": "High", "value": 14000, "color": "#d1d5db" },
+          { "label": "TV Studio", "sublabel": "Low", "value": 7000, "color": "#94a3b8" },
+          { "label": "AI Pipeline", "sublabel": "High", "value": 750, "color": "#60a5fa" },
+          { "label": "AI Pipeline", "sublabel": "Low", "value": 300, "striped": true }
+        ]
+      },
+      "overlays": [
+        {
+          "type": "live_counter",
+          "delayFrac": 0.14,
+          "corner": "top-right",
+          "label": "COST DROP",
+          "fromValue": 10,
+          "toValue": 90,
+          "suffix": "%+",
+          "accentColor": "#a3e635",
+          "sfx": "click"
+        },
+        {
+          "type": "hand_arrow",
+          "delayFrac": 0.35,
+          "fromX": 980,
+          "fromY": 310,
+          "curveX": 1240,
+          "curveY": 360,
+          "toX": 1410,
+          "toY": 670,
+          "color": "#ff4f5e",
+          "sfx": "pop"
+        }
+      ],
+      "beats": [
+        {
+          "id": "b_90_slam",
+          "atWord": "ninety",
+          "transition": "zoom_punch",
+          "sfx": "boom",
+          "visual": {
+            "type": "kinetic_slam",
+            "kicker": "THE NEW STUDIO ECONOMICS",
+            "lines": ["$14,000 / MIN → $300 / MIN", "90%+ COST COLLAPSE"],
+            "accentLineIndex": 1,
+            "accentColor": "#a3e635"
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c17_bedroom_taste",
@@ -184,8 +973,46 @@
       "pauseAfterMs": 200,
       "sfx": "whoosh",
       "narration": "That turns a two-person bedroom team into a mini animation studio—provided they bring real human taste instead of prompt-box slop.",
-      "visual": { "type": "full_bleed", "src": "episodes/morphic-ai-storytelling/media/bedroom_studio.jpg", "mediaType": "image", "motion": "zoom_out", "framed": true, "dim": 0.05, "reportBadge": false },
-      "overlays": []
+      "visual": {
+        "type": "full_bleed",
+        "src": "episodes/morphic-ai-storytelling/media/bedroom_studio.jpg",
+        "mediaType": "image",
+        "motion": "zoom_out",
+        "framed": false,
+        "dim": 0.05,
+        "reportBadge": false
+      },
+      "overlays": [
+        {
+          "type": "live_counter",
+          "delayFrac": 0.1,
+          "corner": "top-left",
+          "label": "NEW STUDIO",
+          "fromValue": 100,
+          "toValue": 2,
+          "suffix": " PEOPLE",
+          "accentColor": "#facc15",
+          "sfx": "click"
+        }
+      ],
+      "beats": [
+        {
+          "id": "b_doge_taste",
+          "atWord": "taste",
+          "transition": "hard_cut",
+          "sfx": "pop",
+          "visual": {
+            "type": "meme_template",
+            "template": "buff_doge_cheems.png",
+            "panels": [
+              { "xPct": 4, "yPct": 6, "wPct": 44, "text": "HUMAN TASTE + KEYFRAMES", "color": "#a3e635", "delayFrac": 0 },
+              { "xPct": 52, "yPct": 6, "wPct": 44, "text": "1-CLICK AI SLOP", "color": "#ff4f5e", "delayFrac": 0.15 }
+            ],
+            "motion": "zoom_in"
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c18_next_pixar",
@@ -193,10 +1020,51 @@
       "transition": "zoom_punch",
       "musicDrop": true,
       "pauseAfterMs": 320,
-      "sfx": "boom",
+      "sfx": "thud",
       "narration": "Making one viral five-second clip is a party trick. Keeping one character alive across fifty cuts is storytelling—and whoever owns the director's chair builds the next Pixar.",
-      "visual": { "type": "kinetic_slam", "kicker": "THE FINAL LAW", "lines": ["WHOEVER OWNS THE CHAIR", "BUILDS THE NEXT PIXAR"], "accentLineIndex": 1, "accentColor": "#facc15" },
-      "overlays": []
+      "visual": {
+        "type": "video_clip",
+        "src": "episodes/morphic-ai-storytelling/media/real/clips/dqn_clip_3.mp4",
+        "playbackRate": 1.15,
+        "startFromSec": 0,
+        "muted": true,
+        "volume": 0,
+        "zoom": 1.24,
+        "dim": 0.06,
+        "sourceTag": "5 SECONDS = PARTY TRICK"
+      },
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b_always_has_been",
+          "atWord": "fifty",
+          "transition": "hard_cut",
+          "sfx": "vine_boom",
+          "visual": {
+            "type": "meme_template",
+            "template": "always_has_been.png",
+            "topText": "WAIT, IT'S ALL ABOUT WORKFLOW?",
+            "bottomText": "ALWAYS HAS BEEN",
+            "motion": "zoom_in"
+          },
+          "overlays": []
+        },
+        {
+          "id": "b_next_pixar",
+          "atWord": "director",
+          "transition": "zoom_punch",
+          "sfx": "boom",
+          "visual": {
+            "type": "kinetic_slam",
+            "kicker": "THE FINAL LAW",
+            "lines": ["OWN THE DIRECTOR'S CHAIR", "BUILD THE NEXT PIXAR"],
+            "accentLineIndex": 1,
+            "accentColor": "#facc15",
+            "bgImage": "episodes/morphic-ai-storytelling/media/director_chair_finale.jpg"
+          },
+          "overlays": []
+        }
+      ]
     }
   ]
 }
