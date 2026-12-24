@@ -7,9 +7,9 @@ Every rule below is derived from our empirical Fireship teardown ([fireship-styl
 | `visual.type` | Purpose | Fireship Rule |
 | --- | --- | --- |
 | `meme_template` | Classic internet meme (`public/library/memes/<slug>.jpg`) with `topText`/`bottomText` or custom multi-panel `panels[]` over color-matched blurred fill | **Core comedy engine!** Target **8–15+ per video**. Zero black sidebars! |
-| `video_clip` | Real trimmed 1.5–4s MP4 footage (`media/real/clips/*.mp4`) with `playbackRate`, `zoom`, `sourceTag` | **Breaks slideshow fatigue!** Target **3–8 clips per video**. |
+| `video_clip` | Real trimmed 1.5–4s MP4 footage (`media/real/clips/*.mp4` from official demos OR founder podcast interviews via `clip_video.mjs`) with `playbackRate`, `zoom`, `sourceTag` | **Breaks slideshow fatigue + adds real human authority!** Target **3–8 clips per video**. |
 | `ui_zoom` | Tight 1.5x–2.8x crop onto `(focusX, focusY)` of a real webpage/GitHub/pricing screenshot + yellow `highlightRect` sweep + optional cursor | **Use instead of shrunk full pages!** Readable in <1.5s. |
-| `logo_slam` | Crisp brand SVGs (`public/library/logos/*.svg`) in `single`, `versus`, or `wall` mode over textured studio grid | Replaces boring text dividers when naming companies/models! |
+| `logo_slam` | Crisp brand SVGs (`public/library/logos/*.svg` or live startup DOM logos extracted by `capture_screenshot.mjs --logo-out`) in `single`, `versus`, or `wall` mode over textured studio grid | Replaces boring text dividers when naming startups/companies/models! |
 | `headline_stack` | 1–3 cascading press/news cards with animated highlighter sweeps | Instant journalistic credibility + fast visual motion. |
 | `collage` | Edge-to-edge `split_2`, `trio_3`, or `grid_4` panels slamming in on beat | Fills 100% of 1920×1080 with sequential motion. |
 | `reaction_cut` | Ultra-short `0.6–1.5s` full-frame meme/reaction punch-in with zoom & shake | Best mid-sentence comedic cutaway (`atWord`)! |

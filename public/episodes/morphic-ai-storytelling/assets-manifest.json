@@ -7,7 +7,8 @@
       "width": 1600,
       "height": 1000,
       "waitMs": 3000,
-      "note": "Official Morphic Studio homepage"
+      "logoName": "morphic_logo",
+      "note": "Official Morphic Studio homepage + live DOM logo"
     },
     {
       "name": "github_f2v",
@@ -75,6 +76,16 @@
       "name": "dqn_trailer_real",
       "url": "https://i.ytimg.com/vi/n8im0wIU7X8/maxresdefault.jpg",
       "note": "Official HD DQN cyberpunk anime trailer frame from YouTube"
+    }
+  ],
+  "videoSources": [
+    {
+      "url": "https://www.youtube.com/watch?v=4aAtmhuPK5A",
+      "note": "1947 Operators Podcast interview with Jaynti (JD) Kanani",
+      "items": [
+        "frame:jd_kanani_portrait:360:640,360,640,182",
+        "jd_kanani_interview:240:3.0:640,360,640,182"
+      ]
     }
   ]
 }

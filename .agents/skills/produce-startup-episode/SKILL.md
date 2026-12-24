@@ -44,19 +44,22 @@ Generate and lock the voiceover **BEFORE** finalizing beat timing!
    ```
 3. Listen to `public/episodes/<slug>/voiceover.mp3` via `read_file` and inspect `tts_qa_report.json` to confirm crisp pronunciation & energetic ~185 WPM cadence right away.
 
-## Stage 4 — Media, Footage, Meme & Logo Collection
+## Stage 4 — Media, Footage, Startup Logos, Founder Faces & Memes
 Collect real visual fuel — NEVER build a slideshow out of AI art!
-1. **Live Screenshots & Press Stills:** Write `public/episodes/<slug>/assets-manifest.json` and run `npm run collect:assets -- <slug>`. Visually verify every file in `media/real/` via `read_file`!
-2. **Real Video Clips (Mandatory 3–6 clips):** Clip 1.5–4s muted HD segments from official trailers/demos/launches:
+1. **Live Screenshots + Real Startup Logos (`assets-manifest.json`):** Add `"logoName": "<company>_logo"` (or `"logos": [...]` in `assets-manifest.json`) to automatically extract the company's real SVG/PNG logo straight from its live homepage DOM alongside full screenshots when running `npm run collect:assets -- <slug>`. You can also fetch any startup logo anytime with:
    ```powershell
-   node scripts/clip_video.mjs <slug> <clip_name> "<youtube-url>" <start-sec> <duration-sec>
+   node scripts/capture_screenshot.mjs "https://example.com" --logo-only --logo-out="public/episodes/<slug>/media/real/<company>_logo"
+   node scripts/fetch_logo.mjs github openai <company>=https://example.com
    ```
-3. **Logos:** Fetch any missing brand SVGs in 1 second:
+2. **Real Video Clips & Founder Faces / Interviews (Mandatory 3–6 clips + real founder visual):** Search and trim 1.5–4s muted HD segments + crisp portrait frames (`frame:<name>:<sec>[:crop]`) from official demos AND real founder YouTube interviews/podcasts (or verified Wikimedia/press portraits):
    ```powershell
-   node scripts/fetch_logo.mjs <slug1> <slug2>
+   node scripts/clip_video.mjs --search "<Founder Name> podcast interview"
+   node scripts/clip_video.mjs <slug> "<youtube-url>" <clip_name>:<start>:<dur> frame:<founder>_portrait:<sec>[:left|right]
    ```
-4. **Memes:** Pick from our 45-template `public/library/memes/catalog.json` (`drake`, `two_buttons`, `distracted_boyfriend`, `this_is_fine`, `disaster_girl`, `always_has_been`, `grus_plan`, `panik_kalm`, `clown_makeup`, `trade_offer`, `anakin_padme`, `monkey_puppet`, `surprised_pikachu`, `hide_the_pain_harold`, `laughing_leo`, etc.).
-5. **Custom AI Visuals (Optional, MAX ≤3):** Generate ONLY when an absurd bespoke gag is itself the punchline.
+   You can also put YouTube URLs + clip/frame specs in `assets-manifest.json` under `videoSources[]` so `npm run collect:assets -- <slug>` pulls everything in one pass. Visually verify every saved asset in `media/real/` via `read_file`!
+3. **Logos:** Saved automatically in `media/real/` or `public/library/logos/` (reusable library grows with every episode!).
+4. **Memes:** Pick from our expanding `public/library/memes/catalog.json` (`drake`, `two_buttons`, `distracted_boyfriend`, `this_is_fine`, `disaster_girl`, `always_has_been`, `grus_plan`, `panik_kalm`, `clown_makeup`, `trade_offer`, `anakin_padme`, `monkey_puppet`, `surprised_pikachu`, `hide_the_pain_harold`, `laughing_leo`, etc.).
+5. **Custom AI Visuals (Optional, MAX ≤3):** Generate ONLY when an absurd bespoke gag is itself the punchline. Never AI-fake a real founder's face.
 
 ## Stage 5 — Word-Bound Beat Storyboard (`episode.json`)
 Read [visual-director-guide.md](./references/visual-director-guide.md).

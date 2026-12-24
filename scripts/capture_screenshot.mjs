@@ -1,10 +1,11 @@
 /**
- * Zero-extra-dependency, rock-solid webpage screenshot capturer using
- * Remotion's cached Chrome Headless Shell + Chrome DevTools Protocol (CDP).
+ * Zero-extra-dependency, rock-solid webpage screenshot & real startup logo capturer
+ * using Remotion's cached Chrome Headless Shell + Chrome DevTools Protocol (CDP).
  * Never hangs on SPAs, video loops, or analytics scripts.
  *
  * Usage:
- *   node scripts/capture_screenshot.mjs "<url>" "<out.png>" [--width=1600] [--height=1000] [--wait=3000]
+ *   node scripts/capture_screenshot.mjs "<url>" "<out.png>" [--width=1600] [--height=1000] [--wait=3000] [--logo-out=<path>]
+ *   node scripts/capture_screenshot.mjs "<url>" --logo-only --logo-out="<out-logo-base-or-file>" [--wait=3000]
  */
 import {spawn} from 'node:child_process';
 import fs from 'node:fs';
@@ -17,15 +18,21 @@ const flags = Object.fromEntries(
   rawArgs
     .filter((a) => a.startsWith('--'))
     .map((a) => {
-      const [k, v] = a.slice(2).split('=');
-      return [k, v ?? 'true'];
+      const eqIdx = a.indexOf('=');
+      if (eqIdx === -1) return [a.slice(2), 'true'];
+      return [a.slice(2, eqIdx), a.slice(eqIdx + 1)];
     })
 );
 
+const logoOnly = flags['logo-only'] === 'true';
+const logoOutArg = flags['logo-out'];
 const [url, outArg] = positional;
-if (!url || !outArg) {
+
+if (!url || (!logoOnly && !outArg) || (logoOnly && !logoOutArg)) {
   console.error(
-    'Usage: node scripts/capture_screenshot.mjs <url> <output-png-path> [--width=1600] [--height=1000] [--wait=3000]'
+    'Usage:\n' +
+      '  node scripts/capture_screenshot.mjs <url> <output-png-path> [--width=1600] [--height=1000] [--wait=3000] [--logo-out=<path>]\n' +
+      '  node scripts/capture_screenshot.mjs <url> --logo-only --logo-out=<path> [--wait=3000]'
   );
   process.exit(1);
 }
@@ -33,6 +40,273 @@ if (!url || !outArg) {
 const width = Number(flags.width ?? 1600);
 const height = Number(flags.height ?? 1000);
 const waitMs = Number(flags.wait ?? 3000);
+
+const UA =
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+
+function detectImageExt(buf) {
+  if (buf.length >= 8 && buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) {
+    return '.png';
+  }
+  if (buf.length >= 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) {
+    return '.jpg';
+  }
+  if (
+    buf.length >= 12 &&
+    buf.subarray(0, 4).toString('ascii') === 'RIFF' &&
+    buf.subarray(8, 12).toString('ascii') === 'WEBP'
+  ) {
+    return '.webp';
+  }
+  const head = buf.subarray(0, Math.min(buf.length, 512)).toString('utf-8').trim();
+  if (head.includes('<svg') || (head.startsWith('<?xml') && buf.toString('utf-8').includes('<svg'))) {
+    return '.svg';
+  }
+  return null;
+}
+
+function resolveLogoOutPath(baseOrFile, ext) {
+  const abs = path.resolve(process.cwd(), baseOrFile);
+  const parsed = path.parse(abs);
+  const hasKnownExt = ['.svg', '.png', '.jpg', '.jpeg', '.webp', '.ico'].includes(
+    parsed.ext.toLowerCase()
+  );
+  const finalPath = hasKnownExt ? path.join(parsed.dir, `${parsed.name}${ext}`) : `${abs}${ext}`;
+  fs.mkdirSync(path.dirname(finalPath), {recursive: true});
+  return finalPath;
+}
+
+function decodeDataUri(dataUri) {
+  const m = dataUri.match(/^data:([^,;]+)?(?:;(base64))?,(.*)$/is);
+  if (!m) return null;
+  const mime = (m[1] || '').toLowerCase();
+  const isB64 = Boolean(m[2]);
+  const payload = m[3] || '';
+  const buf = isB64
+    ? Buffer.from(payload, 'base64')
+    : Buffer.from(decodeURIComponent(payload), 'utf-8');
+  let ext = detectImageExt(buf);
+  if (!ext && mime.includes('svg')) ext = '.svg';
+  if (!ext && mime.includes('png')) ext = '.png';
+  if (!ext && (mime.includes('jpeg') || mime.includes('jpg'))) ext = '.jpg';
+  if (!ext && mime.includes('webp')) ext = '.webp';
+  return ext ? {buf, ext} : null;
+}
+
+async function fetchAssetBuffer(assetUrl, referer) {
+  if (assetUrl.startsWith('data:')) {
+    return decodeDataUri(assetUrl);
+  }
+  const res = await fetch(assetUrl, {
+    headers: {
+      'user-agent': UA,
+      referer,
+      accept: 'image/svg+xml,image/png,image/webp,image/*,*/*;q=0.8',
+    },
+    redirect: 'follow',
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!res.ok) return null;
+  const buf = Buffer.from(await res.arrayBuffer());
+  const ext = detectImageExt(buf);
+  if (!ext) return null;
+  if (ext !== '.svg' && buf.length < 300) return null;
+  if (ext === '.svg' && buf.length < 60) return null;
+  return {buf, ext};
+}
+
+const DOM_LOGO_EXTRACTOR_JS = `(() => {
+  const candidates = [];
+  const noiseRe = /\\b(menu|hamburger|search|close|chevron|arrow|caret|moon|sun|theme|discord|twitter|x-icon|github|linkedin|youtube|instagram|tiktok|spinner|loader|star|check|copy|play|pause|volume)\\b/i;
+
+  function boxInfo(el) {
+    const r = el.getBoundingClientRect();
+    const st = getComputedStyle(el);
+    const visible =
+      st.display !== 'none' &&
+      st.visibility !== 'hidden' &&
+      Number(st.opacity || '1') > 0.05 &&
+      r.width >= 14 &&
+      r.height >= 12 &&
+      r.width <= 560 &&
+      r.height <= 260;
+    return {r, st, visible};
+  }
+
+  function contextScore(el, rect) {
+    let score = 0;
+    const inHeader = Boolean(el.closest('header, nav, [role="banner"]'));
+    const anchor = el.closest('a');
+    const href = anchor ? (anchor.getAttribute('href') || '') : '';
+    const isHomeLink =
+      href === '/' ||
+      href === './' ||
+      href === location.origin ||
+      href === location.origin + '/';
+    const meta = [
+      el.getAttribute('class') || '',
+      el.id || '',
+      el.getAttribute('alt') || '',
+      el.getAttribute('aria-label') || '',
+      anchor ? (anchor.getAttribute('class') || '') + ' ' + (anchor.getAttribute('aria-label') || '') : '',
+    ].join(' ');
+
+    if (/logo|brand|wordmark/i.test(meta)) score += 60;
+    if (isHomeLink) score += 45;
+    if (inHeader) score += 35;
+    if (rect.top >= 0 && rect.top <= 160 && rect.left >= 0 && rect.left <= 520) score += 25;
+    if (!/logo|brand|wordmark/i.test(meta) && !isHomeLink && noiseRe.test(meta)) score -= 90;
+    if (rect.width > 420 || rect.height > 180) score -= 20;
+    return score;
+  }
+
+  function serializeSvg(svg, rect) {
+    const clone = svg.cloneNode(true);
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    if (!clone.getAttribute('viewBox')) {
+      const w = Math.max(1, Math.round(rect.width));
+      const h = Math.max(1, Math.round(rect.height));
+      clone.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    }
+    const vb = (clone.getAttribute('viewBox') || '').trim().split(/[\\s,]+/).map(Number);
+    if (vb.length === 4 && vb[2] > 0 && vb[3] > 0) {
+      const targetW = Math.max(384, Math.round(vb[2]));
+      const targetH = Math.max(1, Math.round((vb[3] / vb[2]) * targetW));
+      clone.setAttribute('width', String(targetW));
+      clone.setAttribute('height', String(targetH));
+    } else {
+      clone.removeAttribute('width');
+      clone.removeAttribute('height');
+    }
+
+    // Inline <use href="#id"> references from host document
+    const uses = clone.querySelectorAll('use');
+    if (uses.length > 0) {
+      let defs = clone.querySelector('defs');
+      if (!defs) {
+        defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+        clone.insertBefore(defs, clone.firstChild);
+      }
+      for (const u of uses) {
+        const ref = u.getAttribute('href') || u.getAttribute('xlink:href');
+        if (ref && ref.startsWith('#')) {
+          const target = document.getElementById(ref.slice(1));
+          if (target && !clone.querySelector(ref)) {
+            defs.appendChild(target.cloneNode(true));
+          }
+        }
+      }
+    }
+
+    // Inline computed fill/stroke/opacity so CSS classes & currentColor survive outside the page
+    const origEls = [svg, ...svg.querySelectorAll('path,rect,circle,polygon,polyline,ellipse,line,text,g,stop')];
+    const cloneEls = [clone, ...clone.querySelectorAll('path,rect,circle,polygon,polyline,ellipse,line,text,g,stop')];
+    for (let i = 0; i < origEls.length && i < cloneEls.length; i++) {
+      const o = origEls[i];
+      const c = cloneEls[i];
+      const cs = getComputedStyle(o);
+      c.removeAttribute('class');
+      const fillAttr = c.getAttribute('fill');
+      const strokeAttr = c.getAttribute('stroke');
+      if (i > 0) {
+        if ((!fillAttr || fillAttr === 'currentColor') && cs.fill && !cs.fill.startsWith('url(')) {
+          c.setAttribute('fill', cs.fill);
+        }
+        if ((!strokeAttr || strokeAttr === 'currentColor') && cs.stroke && cs.stroke !== 'none') {
+          c.setAttribute('stroke', cs.stroke);
+        }
+        if (cs.opacity && cs.opacity !== '1') {
+          c.setAttribute('opacity', cs.opacity);
+        }
+      } else if (fillAttr === 'currentColor' && cs.color) {
+        c.setAttribute('fill', cs.color);
+      }
+      if (o.tagName.toLowerCase() === 'stop' && cs.stopColor) {
+        c.setAttribute('stop-color', cs.stopColor);
+      }
+    }
+
+    const html = clone.outerHTML;
+    if (!html || html.length < 70) return null;
+    return html;
+  }
+
+  // 1. Inline SVGs in header/nav/brand slots
+  for (const svg of document.querySelectorAll('header svg, nav svg, [role="banner"] svg, a[href="/"] svg, [class*="logo" i] svg, [id*="logo" i] svg')) {
+    const {r, visible} = boxInfo(svg);
+    if (!visible) continue;
+    const shapes = svg.querySelectorAll('path,rect,circle,polygon,polyline,ellipse,text,use').length;
+    if (shapes === 0) continue;
+    let score = contextScore(svg, r) + 15;
+    if (r.width >= 48) score += 10; // favor full wordmarks over tiny standalone marks
+    const svgCode = serializeSvg(svg, r);
+    if (!svgCode) continue;
+    candidates.push({
+      kind: 'inline_svg',
+      score,
+      svg: svgCode,
+      clip: {x: r.left, y: r.top, width: r.width, height: r.height},
+    });
+  }
+
+  // 2. <img> brand logos
+  for (const img of document.querySelectorAll('header img, nav img, [role="banner"] img, a[href="/"] img, img[class*="logo" i], img[id*="logo" i], img[alt*="logo" i], img[src*="logo" i]')) {
+    const {r, visible} = boxInfo(img);
+    if (!visible) continue;
+    const src = img.currentSrc || img.src;
+    if (!src) continue;
+    let score = contextScore(img, r) + 10;
+    if (/\\.svg(\\?|$)/i.test(src) || src.startsWith('data:image/svg+xml')) score += 18;
+    if (/logo|brand/i.test(src)) score += 20;
+    candidates.push({
+      kind: 'img',
+      score,
+      url: new URL(src, location.href).toString(),
+      clip: {x: r.left, y: r.top, width: r.width, height: r.height},
+    });
+  }
+
+  // 3. JSON-LD Organization.logo
+  for (const script of document.querySelectorAll('script[type="application/ld+json"]')) {
+    try {
+      const parsed = JSON.parse(script.textContent || '{}');
+      const items = Array.isArray(parsed) ? parsed : [parsed, ...(parsed['@graph'] || [])];
+      for (const item of items) {
+        const rawLogo = item && (item.logo?.url || item.logo || item.publisher?.logo?.url || item.publisher?.logo);
+        if (typeof rawLogo === 'string' && rawLogo.trim()) {
+          candidates.push({
+            kind: 'jsonld',
+            score: 55,
+            url: new URL(rawLogo.trim(), location.href).toString(),
+          });
+        }
+      }
+    } catch {}
+  }
+
+  // 4. <meta> / <link> SVG icon / apple-touch-icon / favicon fallbacks
+  for (const link of document.querySelectorAll('link[rel*="icon" i], meta[property="og:logo"]')) {
+    const href = link.getAttribute('href') || link.getAttribute('content');
+    if (!href) continue;
+    const rel = (link.getAttribute('rel') || '').toLowerCase();
+    const type = (link.getAttribute('type') || '').toLowerCase();
+    const sizes = link.getAttribute('sizes') || '';
+    let score = 20;
+    if (link.tagName === 'META') score = 50;
+    else if (type.includes('svg') || /\\.svg(\\?|$)/i.test(href)) score = 48;
+    else if (rel.includes('apple-touch-icon')) score = 38;
+    const sizeMatch = sizes.match(/(\\d+)x(\\d+)/);
+    if (sizeMatch && Number(sizeMatch[1]) >= 128) score += 8;
+    candidates.push({
+      kind: 'meta_icon',
+      score,
+      url: new URL(href, location.href).toString(),
+    });
+  }
+
+  candidates.sort((a, b) => b.score - a.score);
+  return candidates.slice(0, 8);
+})()`;
 
 function findChromeBinary(dir) {
   if (!fs.existsSync(dir)) return null;
@@ -75,8 +349,14 @@ if (!chrome) {
   process.exit(1);
 }
 
-const outPath = path.resolve(process.cwd(), outArg);
-fs.mkdirSync(path.dirname(outPath), {recursive: true});
+const outPath = !logoOnly && outArg ? path.resolve(process.cwd(), outArg) : null;
+if (outPath) {
+  fs.mkdirSync(path.dirname(outPath), {recursive: true});
+}
+
+let savedLogoPath = null;
+let savedLogoMethod = null;
+let savedLogoBytes = 0;
 
 const port = await getFreePort();
 const proc = spawn(
@@ -196,12 +476,81 @@ try {
     // non-fatal
   }
 
-  const {data} = await cdp.send('Page.captureScreenshot', {
-    format: 'png',
-    fromSurface: true,
-  });
+  if (logoOutArg) {
+    try {
+      const evalRes = await cdp.send('Runtime.evaluate', {
+        expression: DOM_LOGO_EXTRACTOR_JS,
+        returnByValue: true,
+      });
+      const candidates = evalRes?.result?.value ?? [];
 
-  fs.writeFileSync(outPath, Buffer.from(data, 'base64'));
+      for (const cand of candidates) {
+        if (cand.kind === 'inline_svg' && cand.svg) {
+          const buf = Buffer.from(cand.svg, 'utf-8');
+          const logoPath = resolveLogoOutPath(logoOutArg, '.svg');
+          fs.writeFileSync(logoPath, buf);
+          savedLogoPath = logoPath;
+          savedLogoMethod = 'dom_inline_svg';
+          savedLogoBytes = buf.length;
+          break;
+        }
+        if (cand.url) {
+          try {
+            const downloaded = await fetchAssetBuffer(cand.url, url);
+            if (downloaded) {
+              const logoPath = resolveLogoOutPath(logoOutArg, downloaded.ext);
+              fs.writeFileSync(logoPath, downloaded.buf);
+              savedLogoPath = logoPath;
+              savedLogoMethod = cand.kind;
+              savedLogoBytes = downloaded.buf.length;
+              break;
+            }
+          } catch {
+            // try next candidate or CDP element crop
+          }
+        }
+      }
+
+      // Fallback: crisp 2x CDP element screenshot of top DOM logo element
+      if (!savedLogoPath) {
+        const clipCand = candidates.find(
+          (c) => c.clip && c.clip.width >= 16 && c.clip.height >= 12
+        );
+        if (clipCand) {
+          const pad = 4;
+          const shot = await cdp.send('Page.captureScreenshot', {
+            format: 'png',
+            fromSurface: true,
+            omitBackground: true,
+            clip: {
+              x: Math.max(0, clipCand.clip.x - pad),
+              y: Math.max(0, clipCand.clip.y - pad),
+              width: clipCand.clip.width + pad * 2,
+              height: clipCand.clip.height + pad * 2,
+              scale: 2,
+            },
+          });
+          const buf = Buffer.from(shot.data, 'base64');
+          const logoPath = resolveLogoOutPath(logoOutArg, '.png');
+          fs.writeFileSync(logoPath, buf);
+          savedLogoPath = logoPath;
+          savedLogoMethod = 'dom_element_crop';
+          savedLogoBytes = buf.length;
+        }
+      }
+    } catch (err) {
+      console.warn(`WARN: Logo extraction error for ${url}: ${err.message}`);
+    }
+  }
+
+  if (outPath) {
+    const {data} = await cdp.send('Page.captureScreenshot', {
+      format: 'png',
+      fromSurface: true,
+    });
+    fs.writeFileSync(outPath, Buffer.from(data, 'base64'));
+  }
+
   cdp.close();
 } finally {
   try {
@@ -211,14 +560,26 @@ try {
   }
 }
 
-if (!fs.existsSync(outPath)) {
-  console.error(`Screenshot failed: ${outPath} was not created.`);
-  process.exit(1);
+if (outPath) {
+  if (!fs.existsSync(outPath)) {
+    console.error(`Screenshot failed: ${outPath} was not created.`);
+    process.exit(1);
+  }
+  const sizeBytes = fs.statSync(outPath).size;
+  const kb = Math.round(sizeBytes / 1024);
+  if (sizeBytes < 12000) {
+    console.warn(`WARN: ${outPath} is very small (${kb} KB) — inspect carefully.`);
+  }
+  console.log(`Captured ${outPath} (${width}x${height}, ${kb} KB)`);
 }
 
-const sizeBytes = fs.statSync(outPath).size;
-const kb = Math.round(sizeBytes / 1024);
-if (sizeBytes < 12000) {
-  console.warn(`WARN: ${outPath} is very small (${kb} KB) — inspect carefully.`);
+if (logoOutArg) {
+  if (!savedLogoPath || !fs.existsSync(savedLogoPath)) {
+    console.error(`Logo extraction failed: no valid logo found on ${url}`);
+    if (logoOnly) process.exit(1);
+  } else {
+    console.log(
+      `LOGO_SAVED=${savedLogoPath} (${savedLogoBytes} B, method=${savedLogoMethod})`
+    );
+  }
 }
-console.log(`Captured ${outPath} (${width}x${height}, ${kb} KB)`);

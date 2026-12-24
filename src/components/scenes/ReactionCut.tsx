@@ -73,7 +73,7 @@ export const ReactionCut: React.FC<Props> = ({visual}) => {
         ) : (
           <Img
             src={resolvedSrc}
-            style={{width: '100%', height: '100%', objectFit: 'cover'}}
+            style={{width: '100%', height: '100%', objectFit: 'contain'}}
           />
         )}
       </AbsoluteFill>

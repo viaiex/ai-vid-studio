@@ -21,16 +21,17 @@ Every episode must have a saved `research.md` containing:
 ## 3. Mandatory Real Asset Collection (`assets-manifest.json`)
 Every full episode MUST create `public/episodes/<slug>/assets-manifest.json` and run:
 ```powershell
-node scripts/collect_assets.mjs <slug>
+npm run collect:assets -- <slug>
 ```
 
-Target at least **5–8 real visual assets** per episode in `public/episodes/<slug>/media/real/`:
-- Official homepage / product interface screenshot (`web_evidence`)
-- GitHub repo / Hugging Face card / technical docs screenshot (`web_evidence`)
-- Press coverage / case study / pricing page screenshot (`web_evidence`)
-- Real `og:image` product stills, trailer artwork, or verified founder press photos
+Target at least **6–10 real visual assets** per episode in `public/episodes/<slug>/media/real/`:
+- Official homepage / product interface screenshot (`ui_zoom` / `web_evidence`) + **real DOM-extracted startup logo** (`logoName` on screenshot or `logos[]` entry)
+- GitHub repo / Hugging Face card / technical docs screenshot
+- Press coverage / case study / pricing page screenshot
+- **Real founder face / human authority:** verified founder press portrait (Wikimedia / official press page) OR crisp portrait still + 2–3s muted interview clip extracted via `scripts/clip_video.mjs` (`frame:<founder>_portrait:<sec>[:left|right]` / `videoSources[]` in `assets-manifest.json`)
+- Official `og:image` product stills & demo artwork
 
-**Visual Check Rule:** Open EVERY saved file in `media/real/` with `read_file` before wiring it into `episode.json`. Never ship a blank capture, Cloudflare gate, cookie modal, or wrong person's photo.
+**Visual Check Rule:** Open EVERY saved file in `media/real/` with `read_file` before wiring it into `episode.json`. Never ship a blank capture, Cloudflare gate, cookie modal, invisible dark-on-dark logo, or wrong person's photo.
 
 ## 4. Hard Fact-Integrity Rules
 - **Chart Data:** Every bar in `annotated_chart` MUST come from `research.md` AND carry an explicit `source` line (e.g., `"Industry TV Anime Estimates & Reported AI Studio Pipelines"`). Never ship generic or mismatched source labels.

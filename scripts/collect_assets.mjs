@@ -1,10 +1,13 @@
 /**
- * Credible Real-World Asset Collector for AI Vid Studio episodes.
+ * Credible Real-World Asset Collector for AI Vid Studio v5.
  *
  * Reads `public/episodes/<slug>/assets-manifest.json` and automatically collects:
  *   1. Live webpage/GitHub/HuggingFace/product screenshots via Remotion headless Chrome
- *   2. Real `og:image` / `twitter:image` press photos & product stills scraped from official pages
- *   3. Direct verified public image URLs (founder press photos, official product graphics, anime stills)
+ *      (with optional `--logo-out` DOM logo extraction on the exact same load)
+ *   2. Dedicated real startup DOM logos (`logos[]` with `url`) or Simple Icons (`simpleIcon`)
+ *   3. Real `og:image` / `twitter:image` press photos & product stills scraped from official pages
+ *   4. Direct verified public image URLs (founder press photos, official product graphics, anime stills)
+ *   5. Real YouTube demo/trailer/interview clips & founder portrait frames (`videoSources[]` via `clip_video.mjs`)
  *
  * Every collected asset is saved under `public/episodes/<slug>/media/real/` with a
  * `manifest-report.json` recording source URLs, byte sizes, and pass/fail status.
@@ -52,12 +55,16 @@ function detectImageExt(buf) {
   ) {
     return '.webp';
   }
+  const head = buf.subarray(0, Math.min(buf.length, 512)).toString('utf-8').trim();
+  if (head.includes('<svg') || (head.startsWith('<?xml') && buf.toString('utf-8').includes('<svg'))) {
+    return '.svg';
+  }
   return null;
 }
 
 async function downloadImage(url, destBaseName) {
   const res = await fetch(url, {
-    headers: {'user-agent': UA, accept: 'image/*,*/*;q=0.8'},
+    headers: {'user-agent': UA, accept: 'image/svg+xml,image/*,*/*;q=0.8'},
     redirect: 'follow',
     signal: AbortSignal.timeout(20000),
   });
@@ -67,9 +74,10 @@ async function downloadImage(url, destBaseName) {
   const buf = Buffer.from(await res.arrayBuffer());
   const ext = detectImageExt(buf);
   if (!ext) {
-    throw new Error(`Response from ${url} is not a valid PNG/JPEG/WEBP image`);
+    throw new Error(`Response from ${url} is not a valid PNG/JPEG/WEBP/SVG image`);
   }
-  if (buf.length < 8000) {
+  const minBytes = ext === '.svg' ? 80 : 6000;
+  if (buf.length < minBytes) {
     throw new Error(`Image from ${url} is too small (${buf.length} bytes)`);
   }
   const outFile = path.join(realDir, `${destBaseName}${ext}`);
@@ -109,26 +117,39 @@ async function extractOgImageUrl(pageUrl) {
 
 const report = [];
 
-// 1. Live Web Screenshots
+function findSavedLogo(basePath) {
+  for (const ext of ['.svg', '.png', '.webp', '.jpg', '.jpeg']) {
+    const candidate = `${basePath}${ext}`;
+    if (fs.existsSync(candidate)) {
+      return {abs: candidate, ext, bytes: fs.statSync(candidate).size};
+    }
+  }
+  return null;
+}
+
+// 1. Live Web Screenshots (and optional inline DOM logo extraction)
 for (const shot of manifest.screenshots ?? []) {
   const relOut = `public/episodes/${slug}/media/real/${shot.name}.png`;
   const width = shot.width ?? 1920;
   const height = shot.height ?? 1080;
   const wait = shot.waitMs ?? 6000;
+  const logoName = shot.logoName ?? (shot.extractLogo ? `${shot.name}_logo` : null);
+  const logoBase = logoName ? path.join(realDir, logoName) : null;
+
   try {
     console.log(`[screenshot] ${shot.name} <- ${shot.url}`);
-    execFileSync(
-      process.execPath,
-      [
-        path.join(rootDir, 'scripts', 'capture_screenshot.mjs'),
-        shot.url,
-        relOut,
-        `--width=${width}`,
-        `--height=${height}`,
-        `--wait=${wait}`,
-      ],
-      {stdio: 'inherit'}
-    );
+    const args = [
+      path.join(rootDir, 'scripts', 'capture_screenshot.mjs'),
+      shot.url,
+      relOut,
+      `--width=${width}`,
+      `--height=${height}`,
+      `--wait=${wait}`,
+    ];
+    if (logoName) {
+      args.push(`--logo-out=public/episodes/${slug}/media/real/${logoName}`);
+    }
+    execFileSync(process.execPath, args, {stdio: 'inherit'});
     const bytes = fs.statSync(path.join(rootDir, relOut)).size;
     report.push({
       kind: 'screenshot',
@@ -139,6 +160,20 @@ for (const shot of manifest.screenshots ?? []) {
       note: shot.note ?? '',
       status: 'ok',
     });
+    if (logoBase) {
+      const savedLogo = findSavedLogo(logoBase);
+      if (savedLogo) {
+        report.push({
+          kind: 'logo',
+          name: logoName,
+          url: shot.url,
+          file: `episodes/${slug}/media/real/${logoName}${savedLogo.ext}`,
+          bytes: savedLogo.bytes,
+          note: `Extracted DOM logo from ${shot.url}`,
+          status: 'ok',
+        });
+      }
+    }
   } catch (err) {
     console.error(`[screenshot] FAILED ${shot.name}: ${err.message}`);
     report.push({
@@ -146,6 +181,64 @@ for (const shot of manifest.screenshots ?? []) {
       name: shot.name,
       url: shot.url,
       note: shot.note ?? '',
+      status: 'failed',
+      error: String(err.message),
+    });
+  }
+}
+
+// 1b. Dedicated Real Startup Logos (DOM extraction or Simple Icons)
+for (const logo of manifest.logos ?? []) {
+  try {
+    if (logo.simpleIcon) {
+      const iconUrl = logo.color
+        ? `https://cdn.simpleicons.org/${logo.simpleIcon}/${logo.color}`
+        : `https://cdn.simpleicons.org/${logo.simpleIcon}`;
+      console.log(`[logo]       ${logo.name} <- simpleicons:${logo.simpleIcon}`);
+      const saved = await downloadImage(iconUrl, logo.name);
+      report.push({
+        kind: 'logo',
+        name: logo.name,
+        url: iconUrl,
+        file: saved.file,
+        bytes: saved.bytes,
+        note: logo.note ?? '',
+        status: 'ok',
+      });
+    } else if (logo.url) {
+      const wait = logo.waitMs ?? 3000;
+      const logoBase = path.join(realDir, logo.name);
+      console.log(`[logo]       ${logo.name} <- ${logo.url}`);
+      execFileSync(
+        process.execPath,
+        [
+          path.join(rootDir, 'scripts', 'capture_screenshot.mjs'),
+          logo.url,
+          '--logo-only',
+          `--wait=${wait}`,
+          `--logo-out=public/episodes/${slug}/media/real/${logo.name}`,
+        ],
+        {stdio: 'inherit'}
+      );
+      const savedLogo = findSavedLogo(logoBase);
+      if (!savedLogo) throw new Error('Logo file was not written');
+      report.push({
+        kind: 'logo',
+        name: logo.name,
+        url: logo.url,
+        file: `episodes/${slug}/media/real/${logo.name}${savedLogo.ext}`,
+        bytes: savedLogo.bytes,
+        note: logo.note ?? '',
+        status: 'ok',
+      });
+    }
+  } catch (err) {
+    console.error(`[logo]       FAILED ${logo.name}: ${err.message}`);
+    report.push({
+      kind: 'logo',
+      name: logo.name,
+      url: logo.url ?? logo.simpleIcon ?? '',
+      note: logo.note ?? '',
       status: 'failed',
       error: String(err.message),
     });
@@ -204,6 +297,48 @@ for (const dl of manifest.downloads ?? []) {
       name: dl.name,
       url: dl.url,
       note: dl.note ?? '',
+      status: 'failed',
+      error: String(err.message),
+    });
+  }
+}
+
+// 4. Video Clips & Founder Portrait Stills via clip_video.mjs
+for (const vs of manifest.videoSources ?? []) {
+  const specs = vs.items ?? [];
+  if (!vs.url || specs.length === 0) continue;
+  try {
+    console.log(`[videoSource] ${vs.url} (${specs.length} item(s))`);
+    execFileSync(
+      process.execPath,
+      [path.join(rootDir, 'scripts', 'clip_video.mjs'), slug, vs.url, ...specs],
+      {stdio: 'inherit'}
+    );
+    for (const spec of specs) {
+      const parts = spec.split(':');
+      const isFrame = parts[0] === 'frame' || parts[0] === 'still';
+      const itemName = isFrame || parts[0] === 'clip' ? parts[1] : parts[0];
+      const rel = isFrame
+        ? `episodes/${slug}/media/real/${itemName}.jpg`
+        : `episodes/${slug}/media/real/clips/${itemName}.mp4`;
+      const abs = path.join(rootDir, 'public', rel);
+      const exists = fs.existsSync(abs);
+      report.push({
+        kind: isFrame ? 'founder_frame' : 'video_clip',
+        name: itemName,
+        url: vs.url,
+        file: exists ? rel : undefined,
+        bytes: exists ? fs.statSync(abs).size : 0,
+        note: vs.note ?? '',
+        status: exists ? 'ok' : 'failed',
+      });
+    }
+  } catch (err) {
+    console.error(`[videoSource] FAILED ${vs.url}: ${err.message}`);
+    report.push({
+      kind: 'video_source',
+      url: vs.url,
+      note: vs.note ?? '',
       status: 'failed',
       error: String(err.message),
     });
