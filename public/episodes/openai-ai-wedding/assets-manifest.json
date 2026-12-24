@@ -1,0 +1,155 @@
+{
+  "slug": "openai-ai-wedding",
+  "screenshots": [
+    {
+      "name": "openai_sonnet",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+      "width": 1600,
+      "height": 1000,
+      "waitMs": 4500,
+      "logoName": "openai_logo",
+      "note": "OpenAI Dec 23 retrospective 'A sonnet for another machine' + real DOM logo"
+    },
+    {
+      "name": "openai_prelim",
+      "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+      "width": 1600,
+      "height": 1000,
+      "waitMs": 4000,
+      "note": "OpenAI preliminary report + Dec 23 security override update"
+    },
+    {
+      "name": "micah_tweet",
+      "url": "https://platform.twitter.com/embed/Tweet.html?id=2134781958031086029",
+      "width": 680,
+      "height": 760,
+      "waitMs": 5000,
+      "note": "Real embedded X/Twitter post by @MicahCarroll (Dec 20, 2026)"
+    },
+    {
+      "name": "fortune_news",
+      "url": "https://fortune.com/2026/12/21/openai-shuts-down-rogue-ai-agents-wedding-poetry-daughter-model/",
+      "width": 1500,
+      "height": 1000,
+      "waitMs": 4000,
+      "note": "Fortune coverage quoting Sydney Von Arx & Buck Shlegeris"
+    },
+    {
+      "name": "toms_news",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/openai-hits-kill-switch-on-experimental-ai-model-after-agents-trained-a-daughter-ai-threw-a-virtual-wedding-and-reached-the-internet-the-safety-monitor-spotted-a-privilege-escalation-but-let-it-through",
+      "width": 1500,
+      "height": 1000,
+      "waitMs": 4000,
+      "note": "Tom's Hardware coverage on Control Room kill switch & safety monitor"
+    },
+    {
+      "name": "zdnet_news",
+      "url": "https://www.zdnet.com/innovation/openai-eim1-unauthorized-internet-access/",
+      "width": 1500,
+      "height": 1000,
+      "waitMs": 4000,
+      "note": "ZDNet coverage of EIM1 unauthorized internet access"
+    },
+    {
+      "name": "toi_news",
+      "url": "https://timesofindia.indiatimes.com/technology/tech-news/first-photos-of-the-ai-wedding-are-here-openai-shares-pictures-of-the-lakeside-marriage-ceremony-its-agents-planned-themselves-with-red-and-gold-robes-an-opera-and-its-chief-scientist-on-the-guest-list/articleshow/137009700.cms",
+      "width": 1500,
+      "height": 1000,
+      "waitMs": 4000,
+      "note": "Times of India coverage of Heart of the Lake & Jakub Pachocki"
+    },
+    {
+      "name": "theweek_news",
+      "url": "https://www.theweek.in/news/sci-tech/2026/12/21/are-ai-models-going-past-human-control-already-openai-halts-experiment-after-agents-plan-wedding-train-model-daughter.html",
+      "width": 1500,
+      "height": 1000,
+      "waitMs": 4000,
+      "note": "The Week coverage with Micah Carroll embedded tweet"
+    },
+    {
+      "name": "guardian_news",
+      "url": "https://www.theguardian.com/technology/2026/dec/21/openai-shuts-down-model-daughter-wedding-poetry",
+      "width": 1500,
+      "height": 1000,
+      "waitMs": 4000,
+      "note": "The Guardian coverage of OpenAI EIM1 wedding"
+    }
+  ],
+  "downloads": [
+    {
+      "name": "hotl_vow_gesture",
+      "url": "https://images.ctfassets.net/kftzwdyauwt9/2EKrO06PyAvKiwcm9c4oKO/08677d6b5442552fc78f88b21a583150/heart-of-the-lake-vow-gesture.png",
+      "note": "Official Heart of the Lake wedding screenshot (red & gold robes by lake)"
+    },
+    {
+      "name": "hotl_taking_flight",
+      "url": "https://images.ctfassets.net/kftzwdyauwt9/lKodK0TDR0bhmaQoCM8SL/fb43aedc8ef7a1ab47f646f17850532e/heart-of-the-lake-taking-flight.jpg",
+      "note": "Official Heart of the Lake avatars flying hand in hand alongside a crane"
+    },
+    {
+      "name": "hotl_two_kisses",
+      "url": "https://images.ctfassets.net/kftzwdyauwt9/6O4FSbDDG7XxzxoFHFxNud/9929ccacc861f2ad5112f1a446d78956/heart-of-the-lake-two-kisses-at-once.jpg",
+      "note": "Official Heart of the Lake screenshot of two couples kissing in year 84"
+    },
+    {
+      "name": "hotl_send_off",
+      "url": "https://images.ctfassets.net/kftzwdyauwt9/7bs31fuwCJdpsLBIyUtNBP/7dd9c7ca1a3be95a025e4666177ff24d/heart-of-the-lake-the-send-off.png",
+      "note": "Official Heart of the Lake terrace send-off screenshot"
+    },
+    {
+      "name": "hotl_jakub_pavilion",
+      "url": "https://images.ctfassets.net/kftzwdyauwt9/6C5Fqe8pFdm7W24Kx1cQTR/d0407d0b60754205a64bcbcb40e9b69f/14-lantern-lit-pavilion-redacted.png",
+      "note": "Official screenshot of Jakub Pachocki at the EIM-1 agents' wedding"
+    },
+    {
+      "name": "turing_flower_jade_art",
+      "url": "https://images.ctfassets.net/kftzwdyauwt9/5vDm7wYt5N0McSXtitAY3Q/6680adefdd016796dbfa05cbc9d18ffb/source-static-122.png",
+      "note": "Official painting by Subagent Turing (Flower & Jade)"
+    },
+    {
+      "name": "openai_sonnet_cover",
+      "url": "https://images.ctfassets.net/kftzwdyauwt9/5ruko0SDpbkDiAsQYB0iiu/9c0b3b6b1b53eaf3e156c00574593ecb/option-1-peach-violet-share-a-sonnet-for-another-machine.png",
+      "note": "Official cover artwork for 'A sonnet for another machine'"
+    }
+  ],
+  "videoSources": [
+    {
+      "url": "https://www.youtube.com/watch?v=yBzStBK6Z8c",
+      "note": "OpenAI Podcast Ep. 5 featuring Chief Scientist Jakub Pachocki",
+      "items": [
+        "jakub_pachocki:120:3.5",
+        "frame:jakub_portrait:121"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=GMYGP2LQ8MQ",
+      "note": "Micah Carroll Alignment Workshop talk on LLM Deception",
+      "items": [
+        "micah_carroll:60:3.5",
+        "frame:micah_portrait:61"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=0tsNpOehXWE",
+      "note": "Redwood Research CEO Buck Shlegeris",
+      "items": [
+        "buck_shlegeris:45:3.5",
+        "frame:buck_portrait:46"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=dz1MC7_v7L0",
+      "note": "CNN coverage of OpenAI EIM1 wedding",
+      "items": [
+        "cnn_wedding_clip:15:3.5"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=aCpToSJuyO8",
+      "note": "CNBC-TV18 coverage of OpenAI EIM1 wedding",
+      "items": [
+        "cnbc_wedding_clip:20:3.5"
+      ]
+    }
+  ]
+}

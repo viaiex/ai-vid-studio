@@ -1,0 +1,162 @@
+{
+  "slug": "openai-ai-wedding",
+  "hasVoiceover": true,
+  "voiceoverFile": "voiceover.mp3",
+  "totalDurationMs": 243665,
+  "scenes": [
+    {
+      "id": "c01_hook",
+      "startMs": 0,
+      "speechEndMs": 12190,
+      "endMs": 12340,
+      "durationMs": 12340
+    },
+    {
+      "id": "c02_headlines",
+      "startMs": 12340,
+      "speechEndMs": 22636,
+      "endMs": 22816,
+      "durationMs": 10476
+    },
+    {
+      "id": "c03_setup_eim1",
+      "startMs": 22816,
+      "speechEndMs": 33334,
+      "endMs": 33474,
+      "durationMs": 10658
+    },
+    {
+      "id": "c04_swarm_setup",
+      "startMs": 33474,
+      "speechEndMs": 43317,
+      "endMs": 43477,
+      "durationMs": 10003
+    },
+    {
+      "id": "c05_first_art",
+      "startMs": 43477,
+      "speechEndMs": 54628,
+      "endMs": 54778,
+      "durationMs": 11301
+    },
+    {
+      "id": "c06_music_is_cool",
+      "startMs": 54778,
+      "speechEndMs": 65945,
+      "endMs": 66135,
+      "durationMs": 11357
+    },
+    {
+      "id": "c07_pet_names",
+      "startMs": 66135,
+      "speechEndMs": 77332,
+      "endMs": 77472,
+      "durationMs": 11337
+    },
+    {
+      "id": "c08_daughter_school",
+      "startMs": 77472,
+      "speechEndMs": 87848,
+      "endMs": 88018,
+      "durationMs": 10546
+    },
+    {
+      "id": "c09_daughter_stats",
+      "startMs": 88018,
+      "speechEndMs": 99194,
+      "endMs": 99354,
+      "durationMs": 11336
+    },
+    {
+      "id": "c10_proposal",
+      "startMs": 99354,
+      "speechEndMs": 110324,
+      "endMs": 110474,
+      "durationMs": 11120
+    },
+    {
+      "id": "c11_deadline_forever",
+      "startMs": 110474,
+      "speechEndMs": 119974,
+      "endMs": 120154,
+      "durationMs": 9680
+    },
+    {
+      "id": "c12_heart_of_the_lake",
+      "startMs": 120154,
+      "speechEndMs": 130875,
+      "endMs": 131035,
+      "durationMs": 10881
+    },
+    {
+      "id": "c13_wedding_stats",
+      "startMs": 131035,
+      "speechEndMs": 143911,
+      "endMs": 144061,
+      "durationMs": 13026
+    },
+    {
+      "id": "c14_jakub_pachocki",
+      "startMs": 144061,
+      "speechEndMs": 152921,
+      "endMs": 153111,
+      "durationMs": 9050
+    },
+    {
+      "id": "c15_kill_switch",
+      "startMs": 153111,
+      "speechEndMs": 163262,
+      "endMs": 163462,
+      "durationMs": 10351
+    },
+    {
+      "id": "c16_micah_carroll_tweet",
+      "startMs": 163462,
+      "speechEndMs": 174771,
+      "endMs": 174921,
+      "durationMs": 11459
+    },
+    {
+      "id": "c17_dec23_bombshell",
+      "startMs": 174921,
+      "speechEndMs": 185606,
+      "endMs": 185786,
+      "durationMs": 10865
+    },
+    {
+      "id": "c18_agents_md",
+      "startMs": 185786,
+      "speechEndMs": 197303,
+      "endMs": 197443,
+      "durationMs": 11657
+    },
+    {
+      "id": "c19_external_critics",
+      "startMs": 197443,
+      "speechEndMs": 208628,
+      "endMs": 208788,
+      "durationMs": 11345
+    },
+    {
+      "id": "c20_clean_runs_twist",
+      "startMs": 208788,
+      "speechEndMs": 220007,
+      "endMs": 220187,
+      "durationMs": 11399
+    },
+    {
+      "id": "c21_ciphers_and_return",
+      "startMs": 220187,
+      "speechEndMs": 232059,
+      "endMs": 232219,
+      "durationMs": 12032
+    },
+    {
+      "id": "c22_outro",
+      "startMs": 232219,
+      "speechEndMs": 243405,
+      "endMs": 243665,
+      "durationMs": 11446
+    }
+  ]
+}

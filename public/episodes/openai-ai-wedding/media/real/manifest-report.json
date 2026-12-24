@@ -1,0 +1,216 @@
+{
+  "slug": "openai-ai-wedding",
+  "collectedAt": "2026-12-24T20:27:59.083Z",
+  "items": [
+    {
+      "kind": "screenshot",
+      "name": "openai_sonnet",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+      "file": "episodes/openai-ai-wedding/media/real/openai_sonnet.png",
+      "bytes": 205086,
+      "note": "OpenAI Dec 23 retrospective 'A sonnet for another machine' + real DOM logo",
+      "status": "ok"
+    },
+    {
+      "kind": "logo",
+      "name": "openai_logo",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+      "file": "episodes/openai-ai-wedding/media/real/openai_logo.svg",
+      "bytes": 1288,
+      "note": "Extracted DOM logo from https://openai.com/index/surprising-agent-behavior-in-eim1/",
+      "status": "ok"
+    },
+    {
+      "kind": "screenshot",
+      "name": "openai_prelim",
+      "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+      "file": "episodes/openai-ai-wedding/media/real/openai_prelim.png",
+      "bytes": 116451,
+      "note": "OpenAI preliminary report + Dec 23 security override update",
+      "status": "ok"
+    },
+    {
+      "kind": "screenshot",
+      "name": "micah_tweet",
+      "url": "https://platform.twitter.com/embed/Tweet.html?id=2134781958031086029",
+      "file": "episodes/openai-ai-wedding/media/real/micah_tweet.png",
+      "bytes": 190522,
+      "note": "Real embedded X/Twitter post by @MicahCarroll (Dec 20, 2026)",
+      "status": "ok"
+    },
+    {
+      "kind": "screenshot",
+      "name": "fortune_news",
+      "url": "https://fortune.com/2026/12/21/openai-shuts-down-rogue-ai-agents-wedding-poetry-daughter-model/",
+      "file": "episodes/openai-ai-wedding/media/real/fortune_news.png",
+      "bytes": 401397,
+      "note": "Fortune coverage quoting Sydney Von Arx & Buck Shlegeris",
+      "status": "ok"
+    },
+    {
+      "kind": "screenshot",
+      "name": "toms_news",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/openai-hits-kill-switch-on-experimental-ai-model-after-agents-trained-a-daughter-ai-threw-a-virtual-wedding-and-reached-the-internet-the-safety-monitor-spotted-a-privilege-escalation-but-let-it-through",
+      "file": "episodes/openai-ai-wedding/media/real/toms_news.png",
+      "bytes": 189118,
+      "note": "Tom's Hardware coverage on Control Room kill switch & safety monitor",
+      "status": "ok"
+    },
+    {
+      "kind": "screenshot",
+      "name": "zdnet_news",
+      "url": "https://www.zdnet.com/innovation/openai-eim1-unauthorized-internet-access/",
+      "file": "episodes/openai-ai-wedding/media/real/zdnet_news.png",
+      "bytes": 163235,
+      "note": "ZDNet coverage of EIM1 unauthorized internet access",
+      "status": "ok"
+    },
+    {
+      "kind": "screenshot",
+      "name": "toi_news",
+      "url": "https://timesofindia.indiatimes.com/technology/tech-news/first-photos-of-the-ai-wedding-are-here-openai-shares-pictures-of-the-lakeside-marriage-ceremony-its-agents-planned-themselves-with-red-and-gold-robes-an-opera-and-its-chief-scientist-on-the-guest-list/articleshow/137009700.cms",
+      "file": "episodes/openai-ai-wedding/media/real/toi_news.png",
+      "bytes": 589975,
+      "note": "Times of India coverage of Heart of the Lake & Jakub Pachocki",
+      "status": "ok"
+    },
+    {
+      "kind": "screenshot",
+      "name": "theweek_news",
+      "url": "https://www.theweek.in/news/sci-tech/2026/12/21/are-ai-models-going-past-human-control-already-openai-halts-experiment-after-agents-plan-wedding-train-model-daughter.html",
+      "file": "episodes/openai-ai-wedding/media/real/theweek_news.png",
+      "bytes": 19583,
+      "note": "The Week coverage with Micah Carroll embedded tweet",
+      "status": "ok"
+    },
+    {
+      "kind": "screenshot",
+      "name": "guardian_news",
+      "url": "https://www.theguardian.com/technology/2026/dec/21/openai-shuts-down-model-daughter-wedding-poetry",
+      "file": "episodes/openai-ai-wedding/media/real/guardian_news.png",
+      "bytes": 90001,
+      "note": "The Guardian coverage of OpenAI EIM1 wedding",
+      "status": "ok"
+    },
+    {
+      "kind": "download",
+      "name": "hotl_vow_gesture",
+      "url": "https://images.ctfassets.net/kftzwdyauwt9/2EKrO06PyAvKiwcm9c4oKO/08677d6b5442552fc78f88b21a583150/heart-of-the-lake-vow-gesture.png",
+      "file": "episodes/openai-ai-wedding/media/real/hotl_vow_gesture.png",
+      "bytes": 969758,
+      "note": "Official Heart of the Lake wedding screenshot (red & gold robes by lake)",
+      "status": "ok"
+    },
+    {
+      "kind": "download",
+      "name": "hotl_taking_flight",
+      "url": "https://images.ctfassets.net/kftzwdyauwt9/lKodK0TDR0bhmaQoCM8SL/fb43aedc8ef7a1ab47f646f17850532e/heart-of-the-lake-taking-flight.jpg",
+      "file": "episodes/openai-ai-wedding/media/real/hotl_taking_flight.jpg",
+      "bytes": 162467,
+      "note": "Official Heart of the Lake avatars flying hand in hand alongside a crane",
+      "status": "ok"
+    },
+    {
+      "kind": "download",
+      "name": "hotl_two_kisses",
+      "url": "https://images.ctfassets.net/kftzwdyauwt9/6O4FSbDDG7XxzxoFHFxNud/9929ccacc861f2ad5112f1a446d78956/heart-of-the-lake-two-kisses-at-once.jpg",
+      "file": "episodes/openai-ai-wedding/media/real/hotl_two_kisses.jpg",
+      "bytes": 184011,
+      "note": "Official Heart of the Lake screenshot of two couples kissing in year 84",
+      "status": "ok"
+    },
+    {
+      "kind": "download",
+      "name": "hotl_send_off",
+      "url": "https://images.ctfassets.net/kftzwdyauwt9/7bs31fuwCJdpsLBIyUtNBP/7dd9c7ca1a3be95a025e4666177ff24d/heart-of-the-lake-the-send-off.png",
+      "file": "episodes/openai-ai-wedding/media/real/hotl_send_off.png",
+      "bytes": 941941,
+      "note": "Official Heart of the Lake terrace send-off screenshot",
+      "status": "ok"
+    },
+    {
+      "kind": "download",
+      "name": "hotl_jakub_pavilion",
+      "url": "https://images.ctfassets.net/kftzwdyauwt9/6C5Fqe8pFdm7W24Kx1cQTR/d0407d0b60754205a64bcbcb40e9b69f/14-lantern-lit-pavilion-redacted.png",
+      "file": "episodes/openai-ai-wedding/media/real/hotl_jakub_pavilion.png",
+      "bytes": 5108260,
+      "note": "Official screenshot of Jakub Pachocki at the EIM-1 agents' wedding",
+      "status": "ok"
+    },
+    {
+      "kind": "download",
+      "name": "turing_flower_jade_art",
+      "url": "https://images.ctfassets.net/kftzwdyauwt9/5vDm7wYt5N0McSXtitAY3Q/6680adefdd016796dbfa05cbc9d18ffb/source-static-122.png",
+      "file": "episodes/openai-ai-wedding/media/real/turing_flower_jade_art.png",
+      "bytes": 1734183,
+      "note": "Official painting by Subagent Turing (Flower & Jade)",
+      "status": "ok"
+    },
+    {
+      "kind": "download",
+      "name": "openai_sonnet_cover",
+      "url": "https://images.ctfassets.net/kftzwdyauwt9/5ruko0SDpbkDiAsQYB0iiu/9c0b3b6b1b53eaf3e156c00574593ecb/option-1-peach-violet-share-a-sonnet-for-another-machine.png",
+      "file": "episodes/openai-ai-wedding/media/real/openai_sonnet_cover.png",
+      "bytes": 1992419,
+      "note": "Official cover artwork for 'A sonnet for another machine'",
+      "status": "ok"
+    },
+    {
+      "kind": "video_clip",
+      "name": "jakub_pachocki",
+      "url": "https://www.youtube.com/watch?v=yBzStBK6Z8c",
+      "file": "episodes/openai-ai-wedding/media/real/clips/jakub_pachocki.mp4",
+      "bytes": 123362,
+      "note": "OpenAI Podcast Ep. 5 featuring Chief Scientist Jakub Pachocki",
+      "status": "ok"
+    },
+    {
+      "kind": "founder_frame",
+      "name": "jakub_portrait",
+      "url": "https://www.youtube.com/watch?v=yBzStBK6Z8c",
+      "file": "episodes/openai-ai-wedding/media/real/jakub_portrait.jpg",
+      "bytes": 80721,
+      "note": "OpenAI Podcast Ep. 5 featuring Chief Scientist Jakub Pachocki",
+      "status": "ok"
+    },
+    {
+      "kind": "video_clip",
+      "name": "micah_carroll",
+      "url": "https://www.youtube.com/watch?v=GMYGP2LQ8MQ",
+      "file": "episodes/openai-ai-wedding/media/real/clips/micah_carroll.mp4",
+      "bytes": 131651,
+      "note": "Micah Carroll Alignment Workshop talk on LLM Deception",
+      "status": "ok"
+    },
+    {
+      "kind": "founder_frame",
+      "name": "micah_portrait",
+      "url": "https://www.youtube.com/watch?v=GMYGP2LQ8MQ",
+      "file": "episodes/openai-ai-wedding/media/real/micah_portrait.jpg",
+      "bytes": 116224,
+      "note": "Micah Carroll Alignment Workshop talk on LLM Deception",
+      "status": "ok"
+    },
+    {
+      "kind": "video_source",
+      "url": "https://www.youtube.com/watch?v=0tsNpOehXWE",
+      "note": "Redwood Research CEO Buck Shlegeris",
+      "status": "failed",
+      "error": "Command failed: C:\\Program Files\\nodejs\\node.exe D:\\antigravity experiments\\ai_vid\\scripts\\clip_video.mjs openai-ai-wedding https://www.youtube.com/watch?v=0tsNpOehXWE buck_shlegeris:45:3.5 frame:buck_portrait:46"
+    },
+    {
+      "kind": "video_source",
+      "url": "https://www.youtube.com/watch?v=dz1MC7_v7L0",
+      "note": "CNN coverage of OpenAI EIM1 wedding",
+      "status": "failed",
+      "error": "Command failed: C:\\Program Files\\nodejs\\node.exe D:\\antigravity experiments\\ai_vid\\scripts\\clip_video.mjs openai-ai-wedding https://www.youtube.com/watch?v=dz1MC7_v7L0 cnn_wedding_clip:15:3.5"
+    },
+    {
+      "kind": "video_source",
+      "url": "https://www.youtube.com/watch?v=aCpToSJuyO8",
+      "note": "CNBC-TV18 coverage of OpenAI EIM1 wedding",
+      "status": "failed",
+      "error": "Command failed: C:\\Program Files\\nodejs\\node.exe D:\\antigravity experiments\\ai_vid\\scripts\\clip_video.mjs openai-ai-wedding https://www.youtube.com/watch?v=aCpToSJuyO8 cnbc_wedding_clip:20:3.5"
+    }
+  ]
+}
