@@ -120,10 +120,26 @@ export const KineticTickerOverlaySchema = z.object({
   sfx: SfxNameSchema.default('none'),
 });
 
+export const SketchMarkOverlaySchema = z.object({
+  type: z.literal('sketch_mark'),
+  shape: z.enum(['circle', 'underline', 'box', 'cross']).default('circle'),
+  delayFrac: z.number().min(0).max(0.95).default(0.2),
+  xPct: z.number().min(0).max(95),
+  yPct: z.number().min(0).max(95),
+  wPct: z.number().min(3).max(95).default(22),
+  hPct: z.number().min(2).max(95).default(12),
+  color: z.string().default('#facc15'),
+  strokeWidth: z.number().min(3).max(18).default(8),
+  fill: z.string().optional(),
+  label: z.string().optional(),
+  sfx: SfxNameSchema.default('none'),
+});
+
 export const OverlaySchema = z.discriminatedUnion('type', [
   ImpactTextOverlaySchema,
   TapeBannerOverlaySchema,
   HandArrowOverlaySchema,
+  SketchMarkOverlaySchema,
   StickerOverlaySchema,
   PipCardOverlaySchema,
   LiveCounterOverlaySchema,
@@ -379,6 +395,25 @@ export const ReactionCutVisualSchema = z.object({
   shake: z.boolean().default(true),
 });
 
+export const WhiteboardItemSchema = z.object({
+  step: z.string().optional(),
+  label: z.string().min(1),
+  subtext: z.string().optional(),
+  shape: z.enum(['box', 'circle', 'underline']).default('box'),
+  accentColor: z.string().optional(),
+  crossedOut: z.boolean().default(false),
+});
+
+export const WhiteboardVisualSchema = z.object({
+  type: z.literal('whiteboard'),
+  paperStyle: z.enum(['chalkboard', 'whiteboard']).default('chalkboard'),
+  kicker: z.string().optional(),
+  title: z.string().min(1),
+  items: z.array(WhiteboardItemSchema).min(2).max(4),
+  formula: z.string().optional(),
+  note: z.string().optional(),
+});
+
 // ---------- Legacy v1 Deck Visuals (still supported) ----------
 
 export const KineticHookVisualSchema = z.object({
@@ -513,6 +548,7 @@ export const VisualSchema = z.discriminatedUnion('type', [
   HeadlineStackVisualSchema,
   CollageVisualSchema,
   ReactionCutVisualSchema,
+  WhiteboardVisualSchema,
   // Legacy v1 cards
   KineticHookVisualSchema,
   HeadlineCardVisualSchema,

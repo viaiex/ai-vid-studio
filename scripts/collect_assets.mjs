@@ -127,14 +127,16 @@ function findSavedLogo(basePath) {
   return null;
 }
 
-// 1. Live Web Screenshots (and optional inline DOM logo extraction)
+// 1. Live Web Screenshots (and optional inline DOM logo / founder portrait extraction)
 for (const shot of manifest.screenshots ?? []) {
   const relOut = `public/episodes/${slug}/media/real/${shot.name}.png`;
   const width = shot.width ?? 1920;
   const height = shot.height ?? 1080;
   const wait = shot.waitMs ?? 6000;
-  const logoName = shot.logoName ?? (shot.extractLogo ? `${shot.name}_logo` : null);
+  const logoName = shot.logoName ?? (shot.extractLogo === true ? `${shot.name}_logo` : null);
   const logoBase = logoName ? path.join(realDir, logoName) : null;
+  const founderName = shot.founderName ?? null;
+  const founderBase = founderName ? path.join(realDir, founderName) : null;
 
   try {
     console.log(`[screenshot] ${shot.name} <- ${shot.url}`);
@@ -148,6 +150,11 @@ for (const shot of manifest.screenshots ?? []) {
     ];
     if (logoName) {
       args.push(`--logo-out=public/episodes/${slug}/media/real/${logoName}`);
+    } else {
+      args.push('--no-logo');
+    }
+    if (founderName) {
+      args.push(`--founder-out=public/episodes/${slug}/media/real/${founderName}`);
     }
     execFileSync(process.execPath, args, {stdio: 'inherit'});
     const bytes = fs.statSync(path.join(rootDir, relOut)).size;
@@ -170,6 +177,20 @@ for (const shot of manifest.screenshots ?? []) {
           file: `episodes/${slug}/media/real/${logoName}${savedLogo.ext}`,
           bytes: savedLogo.bytes,
           note: `Extracted DOM logo from ${shot.url}`,
+          status: 'ok',
+        });
+      }
+    }
+    if (founderBase) {
+      const savedFounder = findSavedLogo(founderBase);
+      if (savedFounder) {
+        report.push({
+          kind: 'founder_frame',
+          name: founderName,
+          url: shot.url,
+          file: `episodes/${slug}/media/real/${founderName}${savedFounder.ext}`,
+          bytes: savedFounder.bytes,
+          note: `Extracted founder portrait from ${shot.url}`,
           status: 'ok',
         });
       }

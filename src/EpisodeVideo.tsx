@@ -72,6 +72,7 @@ const RAW_SCENE_TYPES = new Set([
   'headline_stack',
   'collage',
   'reaction_cut',
+  'whiteboard',
 ]);
 
 const STAGE_OVERLAP_FRAMES = 5;

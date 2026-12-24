@@ -13,8 +13,9 @@ Every rule below is derived from our empirical Fireship teardown ([fireship-styl
 | `headline_stack` | 1–3 cascading press/news cards with animated highlighter sweeps | Instant journalistic credibility + fast visual motion. |
 | `collage` | Edge-to-edge `split_2`, `trio_3`, or `grid_4` panels slamming in on beat | Fills 100% of 1920×1080 with sequential motion. |
 | `reaction_cut` | Ultra-short `0.6–1.8s` full-frame meme image OR looping reaction MP4 (`public/library/reactions/*.mp4`) with zoom & shake | Best mid-sentence comedic cutaway (`atWord`)! Also works inside `pip_card` with `mediaType: "video"`. |
-| `annotated_chart` | Verified benchmark bars with mandatory `source` & clean axis gutter | Pair with `hand_arrow` + top-right `live_counter`. Never put center text over bars. |
+| `annotated_chart` | Verified benchmark bars with mandatory `source` & clean axis gutter | Pair with `hand_arrow` / `sketch_mark` (`roughjs`) + top-right `live_counter`. Never put center text over bars. |
 | `flow_diagram` | Animated 2–4 node mechanism diagram with drawing arrows | Only when genuinely explaining *how* an architecture works. |
+| `whiteboard` | Fireship-style hand-drawn chalkboard/whiteboard sketch powered by `roughjs` (2–4 sketchy boxes/circles + arrows + optional red `crossedOut` + bottom `formula`) | Great for explaining startup mechanics, cost math, or architecture without AI-art clutter! |
 | `kinetic_slam` | Stacked high-contrast typography over textured glow grid (2–3s max) | Short emphasis beats (`$14K → $300`, `50 CUTS = CINEMA`). |
 | `web_evidence` | Full neo-brutalist browser frame (use sparingly when whole page context matters; prefer `ui_zoom` for quotes/stats!) | Always verify screenshot with `read_file` first. |
 | `full_bleed` | Real press photos/stills or max ≤3 bespoke comedic AI gags | Never repeat same image back-to-back. Never fake a real founder's face. |
@@ -38,6 +39,7 @@ Instead of cutting once per sentence (`6.4s` shots), write **14–22 natural flo
 ```
 - **Target beat rhythm:** median `1.8–2.5s` (**20–30 visual changes/min**).
 - **Receipt + Punchline two-step:** Cut to a tight `ui_zoom` or `headline_stack` on beat 1 (`1.8s`), then slam a `meme_template` or `reaction_cut` on beat 2 (`1.5s`) right on the punchline word!
+- **Hand-Drawn `roughjs` Overlays:** Use `sketch_mark` (`circle` | `underline` | `box` | `cross`) and `hand_arrow` overlays to circle key pricing numbers, underline quotes, or cross out hype claims right on top of screenshots, charts, or memes.
 
 ## 3. Audio, CC0 Music & Real Meme Stings
 - **CC0 Music tracks (`public/music/catalog.json`):**

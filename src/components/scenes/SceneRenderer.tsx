@@ -25,6 +25,7 @@ import {UiZoom} from './UiZoom';
 import {VersusSplit} from './VersusSplit';
 import {VideoClip} from './VideoClip';
 import {WebEvidence} from './WebEvidence';
+import {Whiteboard} from './Whiteboard';
 
 export const SceneRenderer: React.FC<{
   visual: SceneVisual;
@@ -64,6 +65,8 @@ export const SceneRenderer: React.FC<{
       return <Collage visual={visual} />;
     case 'reaction_cut':
       return <ReactionCut visual={visual} />;
+    case 'whiteboard':
+      return <Whiteboard visual={visual} />;
     // Legacy v1 cards
     case 'kinetic_hook':
       return <KineticHook visual={visual} fallbackAccent={accent} />;

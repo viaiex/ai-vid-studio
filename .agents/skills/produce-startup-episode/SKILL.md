@@ -46,7 +46,7 @@ Generate and lock the voiceover **BEFORE** finalizing beat timing!
 
 ## Stage 4 — Media, Footage, Startup Logos, Founder Faces & Memes
 Collect real visual fuel — NEVER build a slideshow out of AI art!
-1. **Live Screenshots + Real Startup Logos (`assets-manifest.json`):** Add `"logoName": "<company>_logo"` (or `"logos": [...]` in `assets-manifest.json`) to automatically extract the company's real SVG/PNG logo straight from its live homepage DOM alongside full screenshots when running `npm run collect:assets -- <slug>`. You can also fetch any startup logo anytime with:
+1. **Live Screenshots + Real Startup Logos (`assets-manifest.json`):** Running `capture_screenshot.mjs "<url>" "<out.png>"` automatically saves the target startup's real `<svg>`/PNG logo alongside the screenshot (`<out>_logo.<ext>`, opt-out with `--no-logo`), and `--founder-out` extracts JSON-LD/DOM founder portraits from `/about` or `/team` pages. In `assets-manifest.json`, set `"logoName": "<company>_logo"` / `"founderName": "<founder>_portrait"` (or `"logos": [...]`) so `npm run collect:assets -- <slug>` pulls them alongside full screenshots. You can also fetch any startup logo anytime with:
    ```powershell
    node scripts/capture_screenshot.mjs "https://example.com" --logo-only --logo-out="public/episodes/<slug>/media/real/<company>_logo"
    node scripts/fetch_logo.mjs github openai <company>=https://example.com

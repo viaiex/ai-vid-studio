@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useMemo} from 'react';
 import {Audio, Video} from '@remotion/media';
 import {
   AbsoluteFill,
@@ -12,6 +12,13 @@ import {
 } from 'remotion';
 import type {SceneOverlay} from '../schema/episode';
 import {FONTS} from '../theme/fonts';
+import {
+  RoughPaths,
+  makeRoughArrowDrawables,
+  makeRoughBox,
+  makeRoughEllipse,
+  makeRoughLine,
+} from './RoughSvg';
 
 const IMPACT_SIZES = {
   sm: 64,
@@ -159,20 +166,13 @@ const HandArrowItem: React.FC<{
     config: {damping: 18, stiffness: 210, mass: 0.7},
   });
 
-  const {fromX, fromY, curveX, curveY, toX, toY} = overlay;
-  const pathD = `M ${fromX} ${fromY} Q ${curveX} ${curveY} ${toX} ${toY}`;
+  const {fromX, fromY, curveX, curveY, toX, toY, color} = overlay;
+  const arrow = useMemo(
+    () => makeRoughArrowDrawables(fromX, fromY, curveX, curveY, toX, toY, color, 11, 42),
+    [fromX, fromY, curveX, curveY, toX, toY, color]
+  );
 
-  const angle = Math.atan2(toY - curveY, toX - curveX);
-  const headLen = 58;
-  const wing1X = toX - headLen * Math.cos(angle - 0.55);
-  const wing1Y = toY - headLen * Math.sin(angle - 0.55);
-  const wing2X = toX - headLen * Math.cos(angle + 0.55);
-  const wing2Y = toY - headLen * Math.sin(angle + 0.55);
-  const headD = `M ${wing1X} ${wing1Y} L ${toX} ${toY} L ${wing2X} ${wing2Y}`;
-
-  const totalDash = 1800;
-  const dashOffset = interpolate(draw, [0, 1], [totalDash, 0]);
-  const headOpacity = interpolate(draw, [0.65, 1], [0, 1], {
+  const headProgress = interpolate(draw, [0.55, 1], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -189,43 +189,97 @@ const HandArrowItem: React.FC<{
         zIndex: 50,
       }}
     >
-      <path
-        d={pathD}
-        fill="none"
-        stroke="#000000"
-        strokeWidth={34}
-        strokeLinecap="round"
-        strokeDasharray={totalDash}
-        strokeDashoffset={dashOffset}
-      />
-      <path
-        d={headD}
-        fill="none"
-        stroke="#000000"
-        strokeWidth={34}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        opacity={headOpacity}
-      />
-      <path
-        d={pathD}
-        fill="none"
-        stroke={overlay.color}
-        strokeWidth={18}
-        strokeLinecap="round"
-        strokeDasharray={totalDash}
-        strokeDashoffset={dashOffset}
-      />
-      <path
-        d={headD}
-        fill="none"
-        stroke={overlay.color}
-        strokeWidth={18}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        opacity={headOpacity}
-      />
+      <RoughPaths drawable={arrow.shaft} progress={draw} dashLen={2200} blackHalo />
+      {headProgress > 0.01 && (
+        <>
+          <RoughPaths drawable={arrow.wing1} progress={headProgress} dashLen={400} blackHalo />
+          <RoughPaths drawable={arrow.wing2} progress={headProgress} dashLen={400} blackHalo />
+        </>
+      )}
     </svg>
+  );
+};
+
+const SketchMarkItem: React.FC<{
+  overlay: Extract<SceneOverlay, {type: 'sketch_mark'}>;
+}> = ({overlay}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+
+  const draw = spring({
+    frame,
+    fps,
+    config: {damping: 16, stiffness: 220, mass: 0.65},
+  });
+
+  const x = (overlay.xPct / 100) * 1920;
+  const y = (overlay.yPct / 100) * 1080;
+  const w = (overlay.wPct / 100) * 1920;
+  const h = (overlay.hPct / 100) * 1080;
+
+  const drawables = useMemo(() => {
+    const opts = {
+      stroke: overlay.color,
+      strokeWidth: overlay.strokeWidth,
+      fill: overlay.fill,
+      fillStyle: 'hachure' as const,
+      hachureGap: 16,
+      roughness: 2.0,
+      bowing: 1.5,
+      seed: Math.round(overlay.xPct * 10 + overlay.yPct * 7) + 19,
+    };
+    if (overlay.shape === 'circle') {
+      return [makeRoughEllipse(x + w / 2, y + h / 2, w, h, opts)];
+    }
+    if (overlay.shape === 'underline') {
+      return [
+        makeRoughLine(x, y + h, x + w, y + h, opts),
+        makeRoughLine(x + 6, y + h + 10, x + w - 4, y + h + 8, {...opts, seed: opts.seed + 3}),
+      ];
+    }
+    if (overlay.shape === 'cross') {
+      return [
+        makeRoughLine(x, y, x + w, y + h, opts),
+        makeRoughLine(x + w, y, x, y + h, {...opts, seed: opts.seed + 5}),
+      ];
+    }
+    return [makeRoughBox(x, y, w, h, opts)];
+  }, [overlay, x, y, w, h]);
+
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none', zIndex: 51}}>
+      <svg
+        width={1920}
+        height={1080}
+        viewBox="0 0 1920 1080"
+        style={{position: 'absolute', inset: 0}}
+      >
+        {drawables.map((d, i) => (
+          <RoughPaths key={i} drawable={d} progress={draw} dashLen={2800} blackHalo />
+        ))}
+      </svg>
+      {overlay.label && (
+        <div
+          style={{
+            position: 'absolute',
+            left: Math.min(1620, Math.max(40, x)),
+            top: Math.max(28, y - 54),
+            backgroundColor: overlay.color,
+            color: '#000000',
+            border: '4px solid #000000',
+            boxShadow: '7px 7px 0 #000000',
+            padding: '4px 16px',
+            fontFamily: FONTS.display,
+            fontSize: 34,
+            textTransform: 'uppercase',
+            transform: `rotate(-2deg) scale(${interpolate(draw, [0, 1], [1.15, 1])})`,
+            opacity: Math.min(1, draw * 2),
+          }}
+        >
+          {overlay.label}
+        </div>
+      )}
+    </AbsoluteFill>
   );
 };
 
@@ -607,6 +661,7 @@ export const OverlaysLayer: React.FC<{
             {overlay.type === 'impact_text' && <ImpactTextItem overlay={overlay} />}
             {overlay.type === 'tape_banner' && <TapeBannerItem overlay={overlay} />}
             {overlay.type === 'hand_arrow' && <HandArrowItem overlay={overlay} />}
+            {overlay.type === 'sketch_mark' && <SketchMarkItem overlay={overlay} />}
             {overlay.type === 'sticker' && <StickerItem overlay={overlay} />}
             {overlay.type === 'pip_card' && <PipCardItem overlay={overlay} />}
             {overlay.type === 'live_counter' && <LiveCounterItem overlay={overlay} />}
