@@ -42,9 +42,22 @@ export const ReactionCut: React.FC<Props> = ({visual}) => {
 
   return (
     <AbsoluteFill style={{overflow: 'hidden', backgroundColor: '#12131a'}}>
-      {/* Blurred full-bleed color fill */}
+      {/* Blurred full-bleed color fill (supports both images & looping MP4 reactions) */}
       <AbsoluteFill style={{overflow: 'hidden'}}>
-        {visual.mediaType === 'image' && (
+        {visual.mediaType === 'video' ? (
+          <Video
+            src={resolvedSrc}
+            loop
+            muted
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              filter: 'blur(26px) brightness(0.45) saturate(1.3)',
+              transform: 'scale(1.15)',
+            }}
+          />
+        ) : (
           <Img
             src={resolvedSrc}
             style={{
@@ -68,7 +81,7 @@ export const ReactionCut: React.FC<Props> = ({visual}) => {
             src={resolvedSrc}
             loop
             muted
-            style={{width: '100%', height: '100%', objectFit: 'cover'}}
+            style={{width: '100%', height: '100%', objectFit: 'contain'}}
           />
         ) : (
           <Img

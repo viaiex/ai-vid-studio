@@ -1,0 +1,77 @@
+{
+  "updatedAt": "2026-12-24T19:51:44.966Z",
+  "sfx": [
+    {
+      "name": "click",
+      "file": "sfx/click.wav",
+      "license": "CC0-1.0",
+      "source": "Kenney CC0 Interface Sounds (click_002)"
+    },
+    {
+      "name": "pop",
+      "file": "sfx/pop.wav",
+      "license": "CC0-1.0",
+      "source": "Kenney CC0 Interface Sounds (drop_003)"
+    },
+    {
+      "name": "error",
+      "file": "sfx/error.wav",
+      "license": "CC0-1.0",
+      "source": "Kenney CC0 Interface Sounds (error_006)"
+    },
+    {
+      "name": "chime",
+      "file": "sfx/chime.wav",
+      "license": "CC0-1.0",
+      "source": "Kenney CC0 Interface Sounds (confirmation_002)"
+    },
+    {
+      "name": "ding",
+      "file": "sfx/ding.wav",
+      "license": "CC0-1.0",
+      "source": "Kenney CC0 Interface Sounds (confirmation_001)"
+    },
+    {
+      "name": "glitch",
+      "file": "sfx/glitch.wav",
+      "license": "CC0-1.0",
+      "source": "Kenney CC0 Interface Sounds"
+    },
+    {
+      "name": "thud",
+      "file": "sfx/thud.wav",
+      "license": "CC0-1.0",
+      "source": "Kenney CC0 Impact Sounds (impactPunch_heavy_000)"
+    },
+    {
+      "name": "boom",
+      "file": "sfx/boom.wav",
+      "license": "CC0-1.0",
+      "source": "Kenney CC0 Impact Sounds (impactSoft_heavy_001)"
+    },
+    {
+      "name": "cash",
+      "file": "sfx/cash.wav",
+      "license": "Public Domain",
+      "source": "Wikimedia Commons File:Cash_register.ogg"
+    },
+    {
+      "name": "vine_boom",
+      "file": "sfx/vine_boom.wav",
+      "license": "Public / Community Meme SFX",
+      "source": "Internet Archive vine-boom-sound-effect"
+    },
+    {
+      "name": "scratch",
+      "file": "sfx/scratch.wav",
+      "license": "Public / Community Meme SFX",
+      "source": "Internet Archive RecordScratchSoundEffectPlotTwistSound"
+    },
+    {
+      "name": "whoosh",
+      "file": "sfx/whoosh.wav",
+      "license": "Public / Free Transition SFX",
+      "source": "Internet Archive gust-whoosh-transition-sound-effects-free-download"
+    }
+  ]
+}

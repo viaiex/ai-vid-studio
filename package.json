@@ -10,6 +10,8 @@
     "score": "node scripts/score_video.mjs",
     "collect:assets": "node scripts/collect_assets.mjs",
     "build:memes": "node scripts/build_meme_library.mjs",
+    "fetch:reaction": "node scripts/fetch_reaction.mjs",
+    "build:audio": "node scripts/build_audio_pack.mjs",
     "new:episode": "tsx scripts/new-episode.ts",
     "gen:audio": "node scripts/generate-audio-assets.mjs",
     "typecheck": "tsc --noEmit",

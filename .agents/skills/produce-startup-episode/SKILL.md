@@ -58,7 +58,13 @@ Collect real visual fuel — NEVER build a slideshow out of AI art!
    ```
    You can also put YouTube URLs + clip/frame specs in `assets-manifest.json` under `videoSources[]` so `npm run collect:assets -- <slug>` pulls everything in one pass. Visually verify every saved asset in `media/real/` via `read_file`!
 3. **Logos:** Saved automatically in `media/real/` or `public/library/logos/` (reusable library grows with every episode!).
-4. **Memes:** Pick from our expanding `public/library/memes/catalog.json` (`drake`, `two_buttons`, `distracted_boyfriend`, `this_is_fine`, `disaster_girl`, `always_has_been`, `grus_plan`, `panik_kalm`, `clown_makeup`, `trade_offer`, `anakin_padme`, `monkey_puppet`, `surprised_pikachu`, `hide_the_pain_harold`, `laughing_leo`, etc.).
+4. **Memes & Moving Reactions (Static + Animated MP4s):**
+   - Pick static templates from `public/library/memes/catalog.json` (`drake`, `two_buttons`, `distracted_boyfriend`, `this_is_fine`, `disaster_girl`, `always_has_been`, `grus_plan`, `panik_kalm`, `clown_makeup`, `trade_offer`, `anakin_padme`, `monkey_puppet`, `surprised_pikachu`, `hide_the_pain_harold`, `laughing_leo`, etc.).
+   - Pick looping muted MP4 reaction clips from `public/library/reactions/catalog.json` (`no_god_please_no`, `walter_white_falling`, `spiderman_pointing`, `homer_bush`, `leo_laugh`) and expand anytime with:
+     ```powershell
+     node scripts/fetch_reaction.mjs --search "<reaction meme>"
+     node scripts/fetch_reaction.mjs <slug> "<url>" [startSec] [durSec] --tags=shock,panic
+     ```
 5. **Custom AI Visuals (Optional, MAX ≤3):** Generate ONLY when an absurd bespoke gag is itself the punchline. Never AI-fake a real founder's face.
 
 ## Stage 5 — Word-Bound Beat Storyboard (`episode.json`)

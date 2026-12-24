@@ -1,0 +1,72 @@
+{
+  "updatedAt": "2026-12-24T19:51:44.983Z",
+  "tracks": [
+    {
+      "file": "lofi-groove.wav",
+      "title": "Studio Lo-Fi Groove (Built-in)",
+      "mood": [
+        "lofi",
+        "witty",
+        "default"
+      ],
+      "license": "CC0-1.0 (Local)"
+    },
+    {
+      "file": "dark-pulse.wav",
+      "title": "Studio Dark Pulse (Built-in)",
+      "mood": [
+        "dark",
+        "minimal"
+      ],
+      "license": "CC0-1.0 (Local)"
+    },
+    {
+      "file": "circuit-tech.mp3",
+      "title": "Circuit",
+      "mood": [
+        "tech",
+        "startup",
+        "modern",
+        "clean"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/main/freepd.com/Circuit.mp3"
+    },
+    {
+      "file": "funk-bounce.mp3",
+      "title": "Funky Energy Loop",
+      "mood": [
+        "upbeat",
+        "witty",
+        "fireship",
+        "comedy"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/main/freepd.com/Funky%20Energy%20Loop.mp3"
+    },
+    {
+      "file": "chiptune-arcade.mp3",
+      "title": "Bit Bit Loop",
+      "mood": [
+        "dev",
+        "coding",
+        "retro",
+        "playful"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/main/freepd.com/Bit%20Bit%20Loop.mp3"
+    },
+    {
+      "file": "dark-tension.mp3",
+      "title": "Night Attack",
+      "mood": [
+        "tension",
+        "breach",
+        "drama",
+        "expose"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/main/freepd.com/Night%20Attack.mp3"
+    }
+  ]
+}

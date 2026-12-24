@@ -50,6 +50,10 @@ function checkPublicAsset(relPath: string, context: string) {
   const full = path.join(rootDir, 'public', relPath.replace(/^\/+/, ''));
   if (!fs.existsSync(full)) {
     errors.push(`${context} references missing asset: public/${relPath}`);
+    return;
+  }
+  if (fs.statSync(full).size === 0) {
+    errors.push(`${context} references empty (0-byte) asset: public/${relPath}`);
   }
 }
 

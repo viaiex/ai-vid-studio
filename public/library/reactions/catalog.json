@@ -1,0 +1,71 @@
+{
+  "count": 5,
+  "updatedAt": "2026-12-24T19:56:36.164Z",
+  "reactions": [
+    {
+      "slug": "homer_bush",
+      "name": "Homer Disappearing Into Bushes",
+      "file": "library/reactions/homer_bush.mp4",
+      "durationSec": 2.6,
+      "tags": [
+        "retreat",
+        "awkward",
+        "hide",
+        "simpsons"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=_lPJ9J-6vDw"
+    },
+    {
+      "slug": "leo_laugh",
+      "name": "Leonardo DiCaprio Laughing",
+      "file": "library/reactions/leo_laugh.mp4",
+      "durationSec": 2.5,
+      "tags": [
+        "laugh",
+        "sarcasm",
+        "mockery",
+        "rich"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=HlvmBITSgs4"
+    },
+    {
+      "slug": "no_god_please_no",
+      "name": "Michael Scott — No God Please No",
+      "file": "library/reactions/no_god_please_no.mp4",
+      "durationSec": 2.5,
+      "tags": [
+        "panic",
+        "disaster",
+        "no",
+        "the_office"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=31g0YE61PLQ"
+    },
+    {
+      "slug": "spiderman_pointing",
+      "name": "Spider-Man Pointing at Spider-Man",
+      "file": "library/reactions/spiderman_pointing.mp4",
+      "durationSec": 3,
+      "tags": [
+        "copycat",
+        "wrapper",
+        "blame",
+        "spiderman"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=I6CBLOjCQh4"
+    },
+    {
+      "slug": "walter_white_falling",
+      "name": "Walter White Falling Over",
+      "file": "library/reactions/walter_white_falling.mp4",
+      "durationSec": 3,
+      "tags": [
+        "shock",
+        "collapse",
+        "devastated",
+        "breaking_bad"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=IGR2oLrXHrk"
+    }
+  ]
+}

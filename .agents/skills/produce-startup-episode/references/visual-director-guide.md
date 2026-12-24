@@ -12,7 +12,7 @@ Every rule below is derived from our empirical Fireship teardown ([fireship-styl
 | `logo_slam` | Crisp brand SVGs (`public/library/logos/*.svg` or live startup DOM logos extracted by `capture_screenshot.mjs --logo-out`) in `single`, `versus`, or `wall` mode over textured studio grid | Replaces boring text dividers when naming startups/companies/models! |
 | `headline_stack` | 1–3 cascading press/news cards with animated highlighter sweeps | Instant journalistic credibility + fast visual motion. |
 | `collage` | Edge-to-edge `split_2`, `trio_3`, or `grid_4` panels slamming in on beat | Fills 100% of 1920×1080 with sequential motion. |
-| `reaction_cut` | Ultra-short `0.6–1.5s` full-frame meme/reaction punch-in with zoom & shake | Best mid-sentence comedic cutaway (`atWord`)! |
+| `reaction_cut` | Ultra-short `0.6–1.8s` full-frame meme image OR looping reaction MP4 (`public/library/reactions/*.mp4`) with zoom & shake | Best mid-sentence comedic cutaway (`atWord`)! Also works inside `pip_card` with `mediaType: "video"`. |
 | `annotated_chart` | Verified benchmark bars with mandatory `source` & clean axis gutter | Pair with `hand_arrow` + top-right `live_counter`. Never put center text over bars. |
 | `flow_diagram` | Animated 2–4 node mechanism diagram with drawing arrows | Only when genuinely explaining *how* an architecture works. |
 | `kinetic_slam` | Stacked high-contrast typography over textured glow grid (2–3s max) | Short emphasis beats (`$14K → $300`, `50 CUTS = CINEMA`). |
@@ -39,10 +39,13 @@ Instead of cutting once per sentence (`6.4s` shots), write **14–22 natural flo
 - **Target beat rhythm:** median `1.8–2.5s` (**20–30 visual changes/min**).
 - **Receipt + Punchline two-step:** Cut to a tight `ui_zoom` or `headline_stack` on beat 1 (`1.8s`), then slam a `meme_template` or `reaction_cut` on beat 2 (`1.5s`) right on the punchline word!
 
-## 3. Audio, Music & Meme Stings
-- **Music tracks:**
-  - `lofi-groove.wav` (104 BPM jazzy tech hip-hop — default for witty, energetic Fireship episodes!)
-  - `dark-pulse.wav` (120 BPM evolving dark synth — great for security breaches, scandals, intense exposés!)
+## 3. Audio, CC0 Music & Real Meme Stings
+- **CC0 Music tracks (`public/music/catalog.json`):**
+  - `funk-bounce.mp3` *(CC0 FreePD)* — default high-energy witty Fireship groove!
+  - `circuit-tech.mp3` *(CC0 FreePD)* — crisp modern product/architecture beat!
+  - `chiptune-arcade.mp3` *(CC0 FreePD)* — playful developer/meme coding loop!
+  - `dark-tension.mp3` *(CC0 FreePD)* — high-tension security breaches, scandals & exposés!
+  - *(Legacy local tracks `lofi-groove.wav` and `dark-pulse.wav` remain supported.)*
 - **Music drops:** Set `musicDrop: true` on 2–3 major twists/punchlines so the track cuts to silence right as the joke or reversal lands.
 - **SFX restraint + comedy stings:**
   - `vine_boom`: Absurd reveal or comedic meme punchline (3–5x max per video)
