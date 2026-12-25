@@ -9,6 +9,7 @@ import {
 import type {z} from 'zod';
 import type {WhiteboardVisualSchema} from '../../schema/episode';
 import {FONTS} from '../../theme/fonts';
+import {normalizeTypography} from '../../utils/typography';
 import {
   RoughPaths,
   makeRoughArrowDrawables,
@@ -130,12 +131,13 @@ export const Whiteboard: React.FC<Props> = ({visual}) => {
     [count, isLight]
   );
 
-  const formulaW = visual.formula
-    ? Math.min(1120, Math.max(420, visual.formula.length * 32 + 120))
+  const formulaText = visual.formula ? normalizeTypography(visual.formula) : undefined;
+  const formulaW = formulaText
+    ? Math.min(1560, Math.max(520, formulaText.length * 30 + 180))
     : 520;
   const formulaOval = useMemo(
     () =>
-      makeRoughEllipse(formulaW / 2, 54, formulaW - 20, 92, {
+      makeRoughEllipse(formulaW / 2, 60, formulaW - 22, 108, {
         stroke: '#ff4f5e',
         strokeWidth: 7,
         roughness: 2.2,
@@ -194,7 +196,7 @@ export const Whiteboard: React.FC<Props> = ({visual}) => {
             textAlign: 'center',
           }}
         >
-          {visual.title}
+          {normalizeTypography(visual.title)}
         </div>
         <svg width={titleWidth} height={28} style={{overflow: 'visible'}}>
           <RoughPaths drawable={titleUnderline} progress={titlePop} dashLen={titleWidth * 2} />
@@ -288,7 +290,7 @@ export const Whiteboard: React.FC<Props> = ({visual}) => {
                     textTransform: 'uppercase',
                   }}
                 >
-                  {item.label}
+                  {normalizeTypography(item.label)}
                 </div>
 
                 {item.subtext && (
@@ -326,12 +328,12 @@ export const Whiteboard: React.FC<Props> = ({visual}) => {
       </div>
 
       {/* Optional Hand-Circled Bottom Formula / Punchline */}
-      {visual.formula && (
+      {formulaText && (
         <div
           style={{
             position: 'relative',
             width: formulaW,
-            height: 108,
+            height: 120,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -339,7 +341,7 @@ export const Whiteboard: React.FC<Props> = ({visual}) => {
         >
           {(() => {
             const fProg = spring({
-              frame: Math.max(0, frame - Math.round(durationInFrames * 0.45)),
+              frame: Math.max(0, frame - Math.round(durationInFrames * 0.4)),
               fps,
               config: {damping: 16, stiffness: 220, mass: 0.65},
             });
@@ -347,23 +349,25 @@ export const Whiteboard: React.FC<Props> = ({visual}) => {
               <>
                 <svg
                   width={formulaW}
-                  height={108}
-                  viewBox={`0 0 ${formulaW} 108`}
+                  height={120}
+                  viewBox={`0 0 ${formulaW} 120`}
                   style={{position: 'absolute', inset: 0, overflow: 'visible'}}
                 >
-                  <RoughPaths drawable={formulaOval} progress={fProg} dashLen={2600} />
+                  <RoughPaths drawable={formulaOval} progress={fProg} dashLen={3200} />
                 </svg>
                 <div
                   style={{
                     fontFamily: FONTS.display,
-                    fontSize: 46,
+                    fontSize: formulaText.length > 36 ? 40 : 46,
                     color: isLight ? '#0f172a' : '#facc15',
                     letterSpacing: '0.03em',
                     textTransform: 'uppercase',
                     opacity: fProg,
+                    padding: '0 44px',
+                    textAlign: 'center',
                   }}
                 >
-                  {visual.formula}
+                  {formulaText}
                 </div>
               </>
             );

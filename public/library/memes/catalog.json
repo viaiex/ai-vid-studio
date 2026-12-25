@@ -14,21 +14,10 @@
         "choice"
       ],
       "layout": "drake",
+      "requirePanels": true,
       "slots": [
-        {
-          "xPct": 52,
-          "yPct": 8,
-          "wPct": 45,
-          "hPct": 40,
-          "label": "reject"
-        },
-        {
-          "xPct": 52,
-          "yPct": 55,
-          "wPct": 45,
-          "hPct": 40,
-          "label": "approve"
-        }
+        { "xPct": 52, "yPct": 6, "wPct": 45, "hPct": 40, "darkText": true, "label": "reject" },
+        { "xPct": 52, "yPct": 55, "wPct": 45, "hPct": 40, "darkText": true, "label": "approve" }
       ]
     },
     {
@@ -44,21 +33,10 @@
         "trap"
       ],
       "layout": "top_bottom",
+      "requirePanels": true,
       "slots": [
-        {
-          "xPct": 12,
-          "yPct": 12,
-          "wPct": 36,
-          "hPct": 24,
-          "label": "left_btn"
-        },
-        {
-          "xPct": 52,
-          "yPct": 6,
-          "wPct": 38,
-          "hPct": 24,
-          "label": "right_btn"
-        }
+        { "xPct": 7, "yPct": 11, "wPct": 37, "hPct": 15, "darkText": true, "rotateDeg": -10, "label": "left_btn" },
+        { "xPct": 44, "yPct": 7, "wPct": 37, "hPct": 15, "darkText": true, "rotateDeg": -10, "label": "right_btn" }
       ]
     },
     {
@@ -74,28 +52,11 @@
         "shiny_new"
       ],
       "layout": "labels",
+      "requirePanels": true,
       "slots": [
-        {
-          "xPct": 18,
-          "yPct": 66,
-          "wPct": 30,
-          "hPct": 18,
-          "label": "new_thing"
-        },
-        {
-          "xPct": 48,
-          "yPct": 54,
-          "wPct": 26,
-          "hPct": 18,
-          "label": "buyer"
-        },
-        {
-          "xPct": 72,
-          "yPct": 60,
-          "wPct": 26,
-          "hPct": 18,
-          "label": "old_thing"
-        }
+        { "xPct": 6, "yPct": 64, "wPct": 36, "hPct": 18, "label": "new_thing" },
+        { "xPct": 44, "yPct": 48, "wPct": 28, "hPct": 18, "label": "buyer" },
+        { "xPct": 72, "yPct": 62, "wPct": 26, "hPct": 18, "label": "old_thing" }
       ]
     },
     {
@@ -141,35 +102,12 @@
         "irony"
       ],
       "layout": "stack",
+      "requirePanels": true,
       "slots": [
-        {
-          "xPct": 4,
-          "yPct": 4,
-          "wPct": 45,
-          "hPct": 22,
-          "label": "lvl1"
-        },
-        {
-          "xPct": 4,
-          "yPct": 29,
-          "wPct": 45,
-          "hPct": 22,
-          "label": "lvl2"
-        },
-        {
-          "xPct": 4,
-          "yPct": 54,
-          "wPct": 45,
-          "hPct": 22,
-          "label": "lvl3"
-        },
-        {
-          "xPct": 4,
-          "yPct": 77,
-          "wPct": 45,
-          "hPct": 20,
-          "label": "lvl4"
-        }
+        { "xPct": 3, "yPct": 3, "wPct": 44, "hPct": 19, "darkText": true, "label": "lvl1" },
+        { "xPct": 3, "yPct": 28, "wPct": 44, "hPct": 19, "darkText": true, "label": "lvl2" },
+        { "xPct": 3, "yPct": 53, "wPct": 44, "hPct": 19, "darkText": true, "label": "lvl3" },
+        { "xPct": 3, "yPct": 78, "wPct": 44, "hPct": 19, "darkText": true, "label": "lvl4" }
       ]
     },
     {
@@ -237,7 +175,13 @@
         "irony"
       ],
       "layout": "quad",
-      "slots": null
+      "requirePanels": true,
+      "slots": [
+        { "xPct": 29, "yPct": 10, "wPct": 19, "hPct": 35, "darkText": true, "label": "step1" },
+        { "xPct": 79, "yPct": 10, "wPct": 19, "hPct": 35, "darkText": true, "label": "step2" },
+        { "xPct": 29, "yPct": 60, "wPct": 19, "hPct": 35, "darkText": true, "label": "step3" },
+        { "xPct": 79, "yPct": 60, "wPct": 19, "hPct": 35, "darkText": true, "label": "step4" }
+      ]
     },
     {
       "slug": "panik_kalm",
@@ -252,7 +196,12 @@
         "rollercoaster"
       ],
       "layout": "stack",
-      "slots": null
+      "requirePanels": true,
+      "slots": [
+        { "xPct": 3, "yPct": 3, "wPct": 43, "hPct": 27, "darkText": true, "label": "panik1" },
+        { "xPct": 3, "yPct": 36, "wPct": 43, "hPct": 27, "darkText": true, "label": "kalm" },
+        { "xPct": 3, "yPct": 69, "wPct": 43, "hPct": 27, "darkText": true, "label": "panik2" }
+      ]
     },
     {
       "slug": "uno_draw_25",
@@ -386,7 +335,13 @@
         "fail"
       ],
       "layout": "stack",
-      "slots": null
+      "requirePanels": true,
+      "slots": [
+        { "xPct": 3, "yPct": 3, "wPct": 50, "hPct": 20, "darkText": true, "label": "step1" },
+        { "xPct": 3, "yPct": 27, "wPct": 50, "hPct": 20, "darkText": true, "label": "step2" },
+        { "xPct": 3, "yPct": 52, "wPct": 50, "hPct": 20, "darkText": true, "label": "step3" },
+        { "xPct": 3, "yPct": 77, "wPct": 50, "hPct": 20, "darkText": true, "label": "step4" }
+      ]
     },
     {
       "slug": "running_away_balloon",
@@ -444,7 +399,12 @@
         "business"
       ],
       "layout": "split",
-      "slots": null
+      "requirePanels": true,
+      "builtInText": ["i receive", "you receive", "trade offer"],
+      "slots": [
+        { "xPct": 2, "yPct": 23, "wPct": 44, "hPct": 16, "label": "i_receive" },
+        { "xPct": 54, "yPct": 23, "wPct": 44, "hPct": 16, "label": "you_receive" }
+      ]
     },
     {
       "slug": "anakin_padme",
@@ -473,7 +433,11 @@
         "comparison"
       ],
       "layout": "top_bottom",
-      "slots": null
+      "requirePanels": true,
+      "slots": [
+        { "xPct": 4, "yPct": 8, "wPct": 42, "hPct": 22, "darkText": true, "rotateDeg": 8, "label": "left_paper" },
+        { "xPct": 52, "yPct": 12, "wPct": 42, "hPct": 22, "darkText": true, "rotateDeg": 8, "label": "right_paper" }
+      ]
     },
     {
       "slug": "epic_handshake",
@@ -494,7 +458,7 @@
       "name": "Monkey Puppet",
       "file": "library/memes/monkey_puppet.jpg",
       "width": 923,
-      "height": 768,
+      "height": 497,
       "tags": [
         "awkward",
         "guilty",
@@ -509,7 +473,7 @@
       "name": "Surprised Pikachu",
       "file": "library/memes/surprised_pikachu.jpg",
       "width": 1893,
-      "height": 1893,
+      "height": 1132,
       "tags": [
         "obvious",
         "shock",
@@ -640,7 +604,11 @@
         "reaction"
       ],
       "layout": "top_bottom",
-      "slots": null
+      "requirePanels": true,
+      "builtInText": ["days without"],
+      "slots": [
+        { "xPct": 49, "yPct": 24, "wPct": 47, "hPct": 24, "darkText": true, "rotateDeg": -4, "label": "incident" }
+      ]
     },
     {
       "slug": "absolute_cinema",

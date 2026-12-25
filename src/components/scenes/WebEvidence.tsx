@@ -35,8 +35,8 @@ export const WebEvidence: React.FC<Props> = ({visual}) => {
   let imgStyle: React.CSSProperties = {
     width: '100%',
     height: '100%',
-    objectFit: 'cover',
-    objectPosition: 'top center',
+    objectFit: visual.fit ?? 'contain',
+    objectPosition: visual.objectPosition ?? 'top center',
   };
 
   if (visual.motion === 'scroll_down') {
@@ -49,11 +49,11 @@ export const WebEvidence: React.FC<Props> = ({visual}) => {
       transform: `translate3d(0, ${panY}%, 0)`,
     };
   } else if (visual.motion === 'zoom_focus') {
-    const scale = interpolate(progress, [0, 1], [1.0, 1.09]);
+    const scale = interpolate(progress, [0, 1], [1.0, visual.fit === 'contain' ? 1.04 : 1.08]);
     imgStyle = {
       ...imgStyle,
       transform: `scale(${scale})`,
-      transformOrigin: '50% 35%',
+      transformOrigin: '50% 40%',
     };
   } else if (visual.motion === 'pan_right') {
     const tx = interpolate(progress, [0, 1], [-24, 24]);
@@ -156,14 +156,17 @@ export const WebEvidence: React.FC<Props> = ({visual}) => {
         </div>
 
         {/* Captured webpage viewport */}
-        <div
-          style={{
-            position: 'relative',
-            flex: 1,
-            overflow: 'hidden',
-            backgroundColor: '#0b0d12',
-          }}
-        >
+          <div
+            style={{
+              position: 'relative',
+              flex: 1,
+              overflow: 'hidden',
+              backgroundColor: visual.fit === 'contain' ? '#ffffff' : '#0b0d12',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
           <Img src={resolvedSrc} style={imgStyle} />
 
           {/* Optional animated highlight rectangle */}

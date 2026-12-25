@@ -12,8 +12,16 @@ const jetBrainsMono = loadJetBrainsMono('normal', {
   subsets: ['latin'],
 });
 
+/**
+ * Full CJK + Unicode fallback stack (Traditional + Simplified Chinese, Japanese, Korean).
+ * Paired with `fonts-noto-cjk` in Linux CI/Colab renders and pre-installed Microsoft
+ * JhengHei/YaHei on Windows so non-Latin glyphs NEVER render as empty tofu boxes.
+ */
+const CJK_FALLBACK =
+  '"Noto Sans CJK TC", "Noto Sans CJK SC", "Noto Sans TC", "Noto Sans SC", "PingFang TC", "PingFang SC", "Microsoft JhengHei", "Microsoft YaHei", "Hiragino Sans", "Malgun Gothic"';
+
 export const FONTS = {
-  display: `${anton.fontFamily}, Impact, "Arial Black", sans-serif`,
-  sans: `${spaceGrotesk.fontFamily}, Inter, "Segoe UI", system-ui, sans-serif`,
-  mono: `${jetBrainsMono.fontFamily}, Consolas, monospace`,
+  display: `${anton.fontFamily}, Impact, "Arial Black", ${CJK_FALLBACK}, sans-serif`,
+  sans: `${spaceGrotesk.fontFamily}, Inter, "Segoe UI", ${CJK_FALLBACK}, system-ui, sans-serif`,
+  mono: `${jetBrainsMono.fontFamily}, Consolas, ${CJK_FALLBACK}, monospace`,
 } as const;

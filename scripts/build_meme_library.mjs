@@ -7,6 +7,7 @@
  *
  * Usage: node scripts/build_meme_library.mjs
  */
+import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -253,6 +254,41 @@ const CURATED = [
   },
 ];
 
+const WHITE_HEADER_TRIM_SLUGS = new Set(['surprised_pikachu', 'monkey_puppet']);
+
+function trimWhiteHeaderIfNeeded(filePath, slug) {
+  if (!WHITE_HEADER_TRIM_SLUGS.has(slug) || process.platform !== 'win32') return;
+  try {
+    const ps = `
+Add-Type -AssemblyName System.Drawing
+$f = '${filePath.replace(/'/g, "''")}'
+$bmp = [System.Drawing.Bitmap]::FromFile($f)
+$top = 0
+for ($y = 0; $y -lt [Math]::Floor($bmp.Height * 0.55); $y++) {
+  $nonWhite = 0; $samples = 0
+  for ($x = 0; $x -lt $bmp.Width; $x += 8) {
+    $c = $bmp.GetPixel($x, $y); $samples++
+    if ($c.R -lt 245 -or $c.G -lt 245 -or $c.B -lt 245) { $nonWhite++ }
+  }
+  if (($nonWhite / [double]$samples) -gt 0.08) { $top = $y; break }
+}
+if ($top -gt 40) {
+  $rect = New-Object System.Drawing.Rectangle(0, $top, $bmp.Width, ($bmp.Height - $top))
+  $dst = $bmp.Clone($rect, $bmp.PixelFormat)
+  $bmp.Dispose()
+  $tmp = "$f.tmp"
+  $fmt = if ($f.EndsWith('.png')) { [System.Drawing.Imaging.ImageFormat]::Png } else { [System.Drawing.Imaging.ImageFormat]::Jpeg }
+  $dst.Save($tmp, $fmt); $dst.Dispose()
+  Move-Item -Force $tmp $f
+} else {
+  $bmp.Dispose()
+}`;
+    execFileSync('powershell', ['-NoProfile', '-Command', ps], {stdio: 'ignore'});
+  } catch {
+    // non-fatal
+  }
+}
+
 const res = await fetch('https://api.imgflip.com/get_memes', {
   headers: {'user-agent': 'ai-vid-studio/5.0'},
 });
@@ -275,6 +311,7 @@ for (const spec of CURATED) {
     const buf = Buffer.from(await imgRes.arrayBuffer());
     if (buf.length < 4000) continue;
     fs.writeFileSync(outPath, buf);
+    trimWhiteHeaderIfNeeded(outPath, spec.slug);
     usedSlugs.add(spec.slug);
     catalog.push({
       slug: spec.slug,

@@ -297,7 +297,7 @@ export const EpisodeVideo: React.FC<EpisodeVideoProps> = ({
     });
     const fadeOut = interpolate(
       f,
-      [Math.max(0, durationInFrames - fps * 1.2), durationInFrames],
+      [Math.max(0, durationInFrames - Math.round(fps * 1.6)), durationInFrames],
       [base, 0],
       {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}
     );
@@ -386,10 +386,10 @@ export const EpisodeVideo: React.FC<EpisodeVideoProps> = ({
 
         const sfxVol =
           beat.sfx === 'boom' || beat.sfx === 'vine_boom'
-            ? 0.27
+            ? 0.14
             : beat.sfx === 'riser' || beat.sfx === 'whoosh'
-              ? 0.18
-              : 0.2;
+              ? 0.12
+              : 0.14;
 
         return (
           <React.Fragment key={beat.key}>

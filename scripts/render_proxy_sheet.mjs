@@ -1,11 +1,12 @@
 /**
- * Fast Single-Bundle Local Proxy Contact-Sheet Renderer (v5).
- * Bundles Remotion ONCE and renders one 640x360 JPEG per visual beat across
- * the entire episode in a single browser session — ~10x faster than running
- * `npx remotion still` per frame — then saves contact sheets in `out/proxy/<slug>/`.
+ * Fast Single-Bundle Local Proxy Contact-Sheet Renderer (v5.1).
+ * Bundles Remotion ONCE and renders one 640x360 JPEG at the EXACT midpoint
+ * of EVERY word-bound visual beat using real `words.json` + `timing.json`
+ * (matching EpisodeVideo.tsx scheduling 1:1), then saves 3x3 contact sheets
+ * in `out/proxy/<slug>/`.
  *
  * Usage:
- *   node scripts/render_proxy_sheet.mjs <episode-slug> [--max=24]
+ *   node scripts/render_proxy_sheet.mjs <episode-slug> [--max=200]
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,10 +17,10 @@ import {openBrowser, renderStill, selectComposition} from '@remotion/renderer';
 const rawArgs = process.argv.slice(2);
 const slug = rawArgs.find((a) => !a.startsWith('--'));
 const maxFlag = rawArgs.find((a) => a.startsWith('--max='));
-const maxFrames = maxFlag ? Number(maxFlag.split('=')[1]) : 36;
+const maxFrames = maxFlag ? Number(maxFlag.split('=')[1]) : 200;
 
 if (!slug) {
-  console.error('Usage: node scripts/render_proxy_sheet.mjs <episode-slug> [--max=36]');
+  console.error('Usage: node scripts/render_proxy_sheet.mjs <episode-slug> [--max=200]');
   process.exit(1);
 }
 
@@ -28,12 +29,12 @@ const epDir = path.join(root, 'public', 'episodes', slug);
 const ep = JSON.parse(fs.readFileSync(path.join(epDir, 'episode.json'), 'utf8'));
 const fps = ep.fps || 30;
 const timingPath = path.join(epDir, 'timing.json');
+const wordsPath = path.join(epDir, 'words.json');
 
 let timing;
 if (fs.existsSync(timingPath)) {
   timing = JSON.parse(fs.readFileSync(timingPath, 'utf8'));
 } else {
-  // Estimate timing matching schema/episode.ts
   const msPerWord = 60000 / (170 * (ep.voice?.speed ?? 1.13));
   let cur = 0;
   const scenes = ep.scenes.map((s) => {
@@ -48,34 +49,86 @@ if (fs.existsSync(timingPath)) {
   timing = {totalDurationMs: cur, scenes};
 }
 
-// Compute sample frame near 65% into each scene/beat
+const allWords = fs.existsSync(wordsPath)
+  ? JSON.parse(fs.readFileSync(wordsPath, 'utf8')).words ?? []
+  : [];
+
+function cleanToken(s) {
+  return String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+function resolveWordStartMs(targetWord, occurrence, fallbackFrac, st, sceneWords) {
+  if (targetWord && sceneWords.length > 0) {
+    const needle = cleanToken(targetWord);
+    if (needle.length > 0) {
+      let seen = 0;
+      for (const w of sceneWords) {
+        const hay = cleanToken(w.word);
+        if (hay === needle || (needle.length >= 4 && hay.includes(needle))) {
+          seen++;
+          if (seen >= occurrence) {
+            return Math.max(st.startMs, w.startMs - 60);
+          }
+        }
+      }
+    }
+  }
+  const speechDur = Math.max(200, st.speechEndMs - st.startMs);
+  return Math.round(st.startMs + speechDur * fallbackFrac);
+}
+
+// Mirror EpisodeVideo.tsx beat scheduling exactly so every beat is previewed at 65%
 const samplePoints = [];
 const tMap = new Map(timing.scenes.map((s) => [s.id, s]));
+let num = 0;
 for (const scene of ep.scenes) {
   const t = tMap.get(scene.id);
   if (!t) continue;
-  const beats = scene.beats && scene.beats.length > 0 ? scene.beats : null;
-  if (!beats) {
-    const midMs = t.startMs + t.durationMs * 0.65;
+  const fromFrame = Math.round((t.startMs / 1000) * fps);
+  const endFrame = Math.round((t.endMs / 1000) * fps);
+
+  if (!scene.beats || scene.beats.length === 0) {
+    num++;
     samplePoints.push({
-      label: `${scene.id} (${scene.visual.type})`,
-      frame: Math.round((midMs / 1000) * fps),
+      label: `#${String(num).padStart(2, '0')} ${scene.id} (${scene.visual.type})`,
+      frame: Math.round(fromFrame + (endFrame - fromFrame) * 0.65),
     });
-  } else {
-    const count = beats.length + (beats[0].atFrac === 0 && !beats[0].atWord ? 0 : 1);
-    for (let k = 0; k < count; k++) {
-      const frac = (k + 0.6) / count;
-      const midMs = t.startMs + t.durationMs * Math.min(0.92, frac);
-      const bType = k === 0 && count > beats.length ? scene.visual.type : beats[k - (count > beats.length ? 1 : 0)]?.visual?.type ?? 'beat';
-      samplePoints.push({
-        label: `${scene.id}.b${k} (${bType})`,
-        frame: Math.round((midMs / 1000) * fps),
-      });
+    continue;
+  }
+
+  const sceneWords = allWords.filter((w) => w.startMs >= t.startMs - 80 && w.startMs <= t.endMs + 40);
+  const pts = [];
+  const firstAtZero = scene.beats[0].atFrac === 0 && !scene.beats[0].atWord;
+  if (!firstAtZero) {
+    pts.push({id: 'lead', type: scene.visual.type, startF: fromFrame});
+  }
+  scene.beats.forEach((b, bIdx) => {
+    const defaultFrac = (bIdx + (firstAtZero ? 0 : 1)) / (scene.beats.length + (firstAtZero ? 0 : 1));
+    const ms = resolveWordStartMs(b.atWord, b.wordOccurrence ?? 1, b.atFrac ?? defaultFrac, t, sceneWords);
+    const sf = Math.min(endFrame - 10, Math.max(fromFrame, Math.round((ms / 1000) * fps)));
+    pts.push({id: b.id ?? `b${bIdx + 1}`, type: b.visual.type, startF: sf});
+  });
+
+  pts.sort((a, b) => a.startF - b.startF);
+  for (let k = 1; k < pts.length; k++) {
+    if (pts[k].startF < pts[k - 1].startF + 10) {
+      pts[k].startF = Math.min(endFrame - 8, pts[k - 1].startF + 10);
     }
+  }
+  for (let k = 0; k < pts.length; k++) {
+    const nextF = k < pts.length - 1 ? pts[k + 1].startF : endFrame;
+    const durF = Math.max(8, nextF - pts[k].startF);
+    num++;
+    samplePoints.push({
+      label: `#${String(num).padStart(2, '0')} ${pts[k].id} (${pts[k].type}, ${(durF / fps).toFixed(1)}s)`,
+      frame: Math.round(pts[k].startF + durF * 0.68),
+    });
   }
 }
 
-// Evenly subsample if episode has > maxFrames beats
+if (samplePoints.length > maxFrames) {
+  console.warn(`[proxy] WARN: Episode has ${samplePoints.length} beats, subsampling to --max=${maxFrames}`);
+}
 const chosen =
   samplePoints.length <= maxFrames
     ? samplePoints
@@ -85,10 +138,10 @@ const chosen =
 
 const outDir = path.join(root, 'out', 'proxy', slug);
 const stillsDir = path.join(outDir, 'frames');
-fs.rmSync(stillsDir, {recursive: true, force: true});
+fs.rmSync(outDir, {recursive: true, force: true});
 fs.mkdirSync(stillsDir, {recursive: true});
 
-console.log(`[proxy] Bundling once for ${chosen.length} beat previews...`);
+console.log(`[proxy] Bundling once for ALL ${chosen.length} beat previews...`);
 const t0 = Date.now();
 const serveUrl = await bundle({
   entryPoint: path.join(root, 'src', 'index.ts'),
@@ -114,9 +167,9 @@ try {
       serveUrl,
       output: outImg,
       frame: safeFrame,
-      scale: 0.33334, // 640x360 fast proxy
+      scale: 0.33334,
       imageFormat: 'jpeg',
-      jpegQuality: 82,
+      jpegQuality: 84,
       inputProps,
       puppeteerInstance: browser,
     });
@@ -127,15 +180,14 @@ try {
   await browser.close({silent: true});
 }
 
-// Stitch into 3x3 contact sheets on Windows via PowerShell System.Drawing (zero extra npm deps)
 if (process.platform === 'win32') {
   const psScript = `
 Add-Type -AssemblyName System.Drawing
 $files = Get-ChildItem "${stillsDir}\\p_*.jpg" | Sort-Object Name
 $cols = 3; $rows = 3; $tw = 640; $th = 360; $per = 9
 $labels = @(${chosen.map((c) => `'${c.label.replace(/'/g, '')} @ ${(c.frame / fps).toFixed(1)}s'`).join(',')})
-$font = New-Object System.Drawing.Font("Consolas", 15, [System.Drawing.FontStyle]::Bold)
-$bgB = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(205, 0, 0, 0))
+$font = New-Object System.Drawing.Font("Consolas", 13, [System.Drawing.FontStyle]::Bold)
+$bgB = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(210, 0, 0, 0))
 $fgB = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::Yellow)
 for ($s = 0; $s -lt [Math]::Ceiling($files.Count / $per); $s++) {
   $bmp = New-Object System.Drawing.Bitmap(($cols * $tw), ($rows * $th))
@@ -146,8 +198,8 @@ for ($s = 0; $s -lt [Math]::Ceiling($files.Count / $per); $s++) {
     $r = [Math]::Floor($i / $cols); $c = $i % $cols
     $img = [System.Drawing.Image]::FromFile($files[$idx].FullName)
     $g.DrawImage($img, $c * $tw, $r * $th, $tw, $th); $img.Dispose()
-    $g.FillRectangle($bgB, $c * $tw + 6, $r * $th + 6, 628, 28)
-    $g.DrawString($labels[$idx], $font, $fgB, ($c * $tw + 10), ($r * $th + 8))
+    $g.FillRectangle($bgB, $c * $tw + 4, $r * $th + 4, 632, 26)
+    $g.DrawString($labels[$idx], $font, $fgB, ($c * $tw + 8), ($r * $th + 6))
   }
   $out = "${outDir}\\proxy_sheet_{0:00}.jpg" -f ($s + 1)
   $bmp.Save($out, [System.Drawing.Imaging.ImageFormat]::Jpeg)

@@ -148,6 +148,13 @@ for (const shot of manifest.screenshots ?? []) {
       `--height=${height}`,
       `--wait=${wait}`,
     ];
+    if (shot.dpr) args.push(`--dpr=${shot.dpr}`);
+    if (shot.selector) args.push(`--selector=${shot.selector}`);
+    if (shot.clip) args.push(`--clip=${shot.clip}`);
+    if (shot.pad !== undefined) args.push(`--pad=${shot.pad}`);
+    if (shot.hideSelectors && Array.isArray(shot.hideSelectors) && shot.hideSelectors.length > 0) {
+      args.push(`--hide=${shot.hideSelectors.join(',')}`);
+    }
     if (logoName) {
       args.push(`--logo-out=public/episodes/${slug}/media/real/${logoName}`);
     } else {

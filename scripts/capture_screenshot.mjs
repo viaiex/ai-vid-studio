@@ -50,6 +50,11 @@ const isAutoLogo = Boolean(!explicitLogoOut && autoLogoOut);
 const width = Number(flags.width ?? 1600);
 const height = Number(flags.height ?? 1000);
 const waitMs = Number(flags.wait ?? 3000);
+const dpr = Number(flags.dpr ?? 1);
+const clipArg = flags.clip || null; // "x,y,w,h"
+const selectorArg = flags.selector || null;
+const padPx = Number(flags.pad ?? 16);
+const hideArg = flags.hide ? flags.hide.split(',').map((s) => s.trim()).filter(Boolean) : [];
 
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
@@ -507,7 +512,7 @@ try {
   await cdp.send('Emulation.setDeviceMetricsOverride', {
     width,
     height,
-    deviceScaleFactor: 1,
+    deviceScaleFactor: dpr,
     mobile: false,
   });
 
@@ -524,21 +529,81 @@ try {
   }
   await sleep(waitMs);
 
-  // Best-effort cleanup of annoying cookie banners/popups
+  // Aggressive universal cleanup of cookie banners, privacy modals, consent walls & floating ad wrappers
   try {
     await cdp.send('Runtime.evaluate', {
       expression: `(() => {
-        const sels = ['[id*="cookie"]', '[class*="cookie"]', '[id*="consent"]', '[class*="consent"]', '[aria-label*="cookie" i]'];
-        for (const s of sels) {
-          document.querySelectorAll(s).forEach((el) => {
-            const st = getComputedStyle(el);
-            if (st.position === 'fixed' || st.position === 'sticky') el.remove();
-          });
+        const extraHide = ${JSON.stringify(hideArg)};
+        for (const s of extraHide) {
+          try { document.querySelectorAll(s).forEach((el) => el.remove()); } catch {}
         }
+
+        const sels = [
+          '[id*="cookie" i]', '[class*="cookie" i]',
+          '[id*="consent" i]', '[class*="consent" i]',
+          '[aria-label*="cookie" i]', '[aria-label*="privacy" i]',
+          '[aria-label*="advertisement" i]', '[data-testid*="cookie" i]',
+          '[id*="onetrust" i]', '[id*="sp_message" i]', '[class*="sp_message" i]',
+          '[id*="didomi" i]', '[id*="usercentrics" i]', '[class*="privacy-banner" i]',
+          'iframe[id*="google_ads" i]', 'iframe[title*="advertisement" i]',
+          '[class*="ad-slot" i]', '[class*="leaderboard" i]', '[class*="gutter-ad" i]',
+          '[class*="skin-ad" i]', '[id*="div-gpt-ad" i]', 'ins.adsbygoogle'
+        ];
+        for (const s of sels) {
+          try {
+            document.querySelectorAll(s).forEach((el) => {
+              const st = getComputedStyle(el);
+              if (/ad|gpt|adsbygoogle|gutter|skin/i.test(s) || st.position === 'fixed' || st.position === 'sticky' || el.getBoundingClientRect().height < 420) {
+                el.remove();
+              }
+            });
+          } catch {}
+        }
+
+        // Text-matched fixed/sticky/dialog cookie & privacy bars (catches OpenAI, ZDNet, Guardian, etc.)
+        const bannerRe = /we use cookies|your privacy is important|reject non-essential|manage cookies|accept all cookies|i consent|cookie policy|cookie preferences|privacy choices/i;
+        const candidates = Array.from(document.querySelectorAll('div, section, aside, dialog, [role="dialog"], [role="region"]'));
+        for (const el of candidates) {
+          const st = getComputedStyle(el);
+          if (st.position !== 'fixed' && st.position !== 'sticky' && el.getAttribute('role') !== 'dialog') continue;
+          const r = el.getBoundingClientRect();
+          if (r.height <= 0 || r.height > 620) continue;
+          const txt = (el.innerText || '').trim();
+          if (txt.length > 0 && txt.length < 900 && bannerRe.test(txt)) {
+            el.remove();
+          }
+        }
+        // Unlock scroll if a modal locked body overflow
+        document.documentElement.style.overflow = 'auto';
+        document.body.style.overflow = 'auto';
       })()`,
     });
+    await sleep(250);
   } catch {
     // non-fatal
+  }
+
+  // Warn if a privacy/cookie overlay text is still visibly rendered near viewport edges
+  if (outPath) {
+    try {
+      const checkRes = await cdp.send('Runtime.evaluate', {
+        expression: `(() => {
+          const re = /we use cookies|your privacy is important|reject non-essential|manage cookies|i consent/i;
+          for (const el of document.querySelectorAll('div, section, aside, [role="dialog"]')) {
+            const st = getComputedStyle(el);
+            if ((st.position === 'fixed' || st.position === 'sticky') && st.display !== 'none' && st.visibility !== 'hidden') {
+              const txt = (el.innerText || '').trim();
+              if (txt.length < 900 && re.test(txt)) return txt.slice(0, 80);
+            }
+          }
+          return null;
+        })()`,
+        returnByValue: true,
+      });
+      if (checkRes?.result?.value) {
+        console.warn('WARN: Possible leftover cookie/privacy banner:', checkRes.result.value);
+      }
+    } catch {}
   }
 
   if (logoOutArg) {
@@ -640,9 +705,41 @@ try {
   }
 
   if (outPath) {
+    let shotClip = undefined;
+    if (selectorArg) {
+      const rectRes = await cdp.send('Runtime.evaluate', {
+        expression: `(() => {
+          const el = document.querySelector(${JSON.stringify(selectorArg)});
+          if (!el) return null;
+          el.scrollIntoView({block: 'center', behavior: 'instant'});
+          const r = el.getBoundingClientRect();
+          return {x: r.left + window.scrollX, y: r.top + window.scrollY, width: r.width, height: r.height};
+        })()`,
+        returnByValue: true,
+      });
+      const r = rectRes?.result?.value;
+      if (r && r.width > 10 && r.height > 10) {
+        await sleep(200);
+        shotClip = {
+          x: Math.max(0, r.x - padPx),
+          y: Math.max(0, r.y - padPx),
+          width: r.width + padPx * 2,
+          height: r.height + padPx * 2,
+          scale: 1,
+        };
+      } else {
+        console.warn(`WARN: Selector "${selectorArg}" not found; falling back to viewport.`);
+      }
+    } else if (clipArg) {
+      const [cx, cy, cw, ch] = clipArg.split(',').map(Number);
+      if ([cx, cy, cw, ch].every((n) => Number.isFinite(n)) && cw > 10 && ch > 10) {
+        shotClip = {x: cx, y: cy, width: cw, height: ch, scale: 1};
+      }
+    }
     const {data} = await cdp.send('Page.captureScreenshot', {
       format: 'png',
       fromSurface: true,
+      ...(shotClip ? {clip: shotClip, captureBeyondViewport: true} : {}),
     });
     fs.writeFileSync(outPath, Buffer.from(data, 'base64'));
   }

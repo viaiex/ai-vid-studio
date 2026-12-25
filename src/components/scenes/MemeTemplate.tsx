@@ -11,6 +11,15 @@ import {
 import type {z} from 'zod';
 import type {MemeTemplateVisualSchema} from '../../schema/episode';
 import {FONTS} from '../../theme/fonts';
+import {normalizeTypography} from '../../utils/typography';
+
+function autoMemeFontSize(text: string, base: number, min: number): number {
+  const len = text.trim().length;
+  if (len <= 16) return base;
+  if (len <= 24) return Math.max(min, Math.round(base * 0.84));
+  if (len <= 34) return Math.max(min, Math.round(base * 0.7));
+  return Math.max(min, Math.round(base * 0.58));
+}
 
 type Props = {
   visual: z.infer<typeof MemeTemplateVisualSchema>;
@@ -116,51 +125,61 @@ export const MemeTemplate: React.FC<Props> = ({visual}) => {
             />
 
             {/* Classic top/bottom Impact meme text */}
-            {visual.topText && (
-              <div
-                style={{
-                  position: 'absolute',
-                  top: 22,
-                  left: 22,
-                  right: 22,
-                  textAlign: 'center',
-                  fontFamily: FONTS.display,
-                  fontSize: 64,
-                  lineHeight: 1.04,
-                  color: '#ffffff',
-                  textTransform: 'uppercase',
-                  WebkitTextStroke: '9px #000000',
-                  paintOrder: 'stroke fill',
-                  textShadow: '0 6px 0 #000000',
-                }}
-              >
-                {visual.topText}
-              </div>
-            )}
+            {visual.topText && (() => {
+              const t = normalizeTypography(visual.topText);
+              const fs = autoMemeFontSize(t, 60, 38);
+              return (
+                <div
+                  style={{
+                    position: 'absolute',
+                    top: 22,
+                    left: 22,
+                    right: 22,
+                    textAlign: 'center',
+                    fontFamily: FONTS.display,
+                    fontSize: fs,
+                    lineHeight: 1.05,
+                    color: '#ffffff',
+                    textTransform: 'uppercase',
+                    WebkitTextStroke: `${Math.max(5, Math.round(fs * 0.14))}px #000000`,
+                    paintOrder: 'stroke fill',
+                    textShadow: '0 6px 0 #000000',
+                    textWrap: 'balance',
+                  }}
+                >
+                  {t}
+                </div>
+              );
+            })()}
 
-            {visual.bottomText && (
-              <div
-                style={{
-                  position: 'absolute',
-                  bottom: 22,
-                  left: 22,
-                  right: 22,
-                  textAlign: 'center',
-                  fontFamily: FONTS.display,
-                  fontSize: 68,
-                  lineHeight: 1.04,
-                  color: '#facc15',
-                  textTransform: 'uppercase',
-                  WebkitTextStroke: '9px #000000',
-                  paintOrder: 'stroke fill',
-                  textShadow: '0 6px 0 #000000',
-                }}
-              >
-                {visual.bottomText}
-              </div>
-            )}
+            {visual.bottomText && (() => {
+              const t = normalizeTypography(visual.bottomText);
+              const fs = autoMemeFontSize(t, 62, 38);
+              return (
+                <div
+                  style={{
+                    position: 'absolute',
+                    bottom: 22,
+                    left: 22,
+                    right: 22,
+                    textAlign: 'center',
+                    fontFamily: FONTS.display,
+                    fontSize: fs,
+                    lineHeight: 1.05,
+                    color: '#facc15',
+                    textTransform: 'uppercase',
+                    WebkitTextStroke: `${Math.max(5, Math.round(fs * 0.14))}px #000000`,
+                    paintOrder: 'stroke fill',
+                    textShadow: '0 6px 0 #000000',
+                    textWrap: 'balance',
+                  }}
+                >
+                  {t}
+                </div>
+              );
+            })()}
 
-            {/* Custom multi-panel text slots (e.g. Drake / Two Buttons / Distracted BF) */}
+            {/* Custom multi-panel text slots (e.g. Drake / Two Buttons / Panik Kalm / Same Picture / Trade Offer) */}
             {visual.panels &&
               visual.panels.map((p, idx) => {
                 const startF = Math.round(p.delayFrac * durationInFrames);
@@ -169,6 +188,9 @@ export const MemeTemplate: React.FC<Props> = ({visual}) => {
                   fps,
                   config: {damping: 14, stiffness: 320, mass: 0.55},
                 });
+                const t = normalizeTypography(p.text);
+                const fs = p.fontSize ?? autoMemeFontSize(t, p.wPct < 34 ? 42 : 50, 26);
+                const isDark = p.darkText;
                 return (
                   <div
                     key={idx}
@@ -177,21 +199,27 @@ export const MemeTemplate: React.FC<Props> = ({visual}) => {
                       left: `${p.xPct}%`,
                       top: `${p.yPct}%`,
                       width: `${p.wPct}%`,
-                      transform: `scale(${interpolate(pop, [0, 1], [1.22, 1])})`,
+                      ...(p.hPct ? {height: `${p.hPct}%`} : {}),
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      transform: `rotate(${p.rotateDeg}deg) scale(${interpolate(pop, [0, 1], [1.18, 1])})`,
                       opacity: Math.min(1, pop * 2.5),
                       textAlign: 'center',
-                      fontFamily: FONTS.display,
-                      fontSize: 54,
-                      lineHeight: 1.05,
-                      color: p.color,
-                      textTransform: 'uppercase',
-                      WebkitTextStroke: '8px #000000',
-                      paintOrder: 'stroke fill',
-                      textShadow: '0 5px 0 #000000',
-                      padding: '8px 12px',
+                      fontFamily: isDark ? FONTS.sans : FONTS.display,
+                      fontWeight: isDark ? 800 : 400,
+                      fontSize: fs,
+                      lineHeight: isDark ? 1.12 : 1.04,
+                      color: isDark ? '#0f172a' : p.color,
+                      textTransform: isDark ? 'none' : 'uppercase',
+                      WebkitTextStroke: isDark ? undefined : `${Math.max(4, Math.round(fs * 0.14))}px #000000`,
+                      paintOrder: isDark ? undefined : 'stroke fill',
+                      textShadow: isDark ? undefined : '0 5px 0 #000000',
+                      padding: '6px 10px',
+                      textWrap: 'balance',
                     }}
                   >
-                    {p.text}
+                    {t}
                   </div>
                 );
               })}

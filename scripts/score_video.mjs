@@ -1,7 +1,7 @@
 /**
- * Automated Fireship Taste & Pacing Scorecard (v5).
+ * Automated Fireship Taste, Pacing & Voice Quality Scorecard (v5.1).
  * Measures any rendered MP4 against empirical Fireship Code Report benchmarks
- * (jP9yjEDlc4k & JQ9DVTD6fGw) using 5 fps frame-difference analysis + episode.json metrics.
+ * using 5 fps frame-difference analysis + episode.json + timing.json + words.json QA.
  *
  * Usage:
  *   node scripts/score_video.mjs <episode-slug> [path-to-mp4]
@@ -19,7 +19,10 @@ if (!slug) {
 
 const root = process.cwd();
 const mp4Path = path.resolve(root, mp4Arg || `out/${slug}.mp4`);
-const epPath = path.join(root, 'public', 'episodes', slug, 'episode.json');
+const epDir = path.join(root, 'public', 'episodes', slug);
+const epPath = path.join(epDir, 'episode.json');
+const timingPath = path.join(epDir, 'timing.json');
+const wordsPath = path.join(epDir, 'words.json');
 
 if (!fs.existsSync(mp4Path)) {
   console.error(`ERROR: MP4 not found at ${mp4Path}`);
@@ -79,18 +82,37 @@ public static class ScorePx {
   fs.rmSync(tmpDir, {recursive: true, force: true});
 }
 
-// Inspect episode.json creative mix
+// Inspect episode.json creative mix + voice consistency
 let words = 0;
 let memeBeats = 0;
 let videoClipBeats = 0;
 let receiptBeats = 0;
 let totalBeats = 0;
+let maxWpmJump = 0;
+let maxGapSec = 0;
+let outroTailMs = 0;
+let missingPanels = 0;
+
+const memeCatPath = path.join(root, 'public', 'library', 'memes', 'catalog.json');
+const requirePanelsSet = new Set();
+if (fs.existsSync(memeCatPath)) {
+  const cat = JSON.parse(fs.readFileSync(memeCatPath, 'utf8'));
+  for (const m of cat.memes ?? []) {
+    if (m.requirePanels) requirePanelsSet.add(m.slug);
+  }
+}
 
 if (fs.existsSync(epPath)) {
   const ep = JSON.parse(fs.readFileSync(epPath, 'utf8'));
   const inspectVisual = (v) => {
     totalBeats++;
     if (['meme_template', 'reaction_cut', 'raw_versus'].includes(v.type)) memeBeats++;
+    if (v.type === 'meme_template') {
+      const mSlug = path.basename(v.template).replace(/\.(jpg|jpeg|png|webp)$/i, '');
+      if (requirePanelsSet.has(mSlug) && (!Array.isArray(v.panels) || v.panels.length === 0)) {
+        missingPanels++;
+      }
+    }
     if (v.type === 'video_clip' || (v.type === 'full_bleed' && v.mediaType === 'video')) videoClipBeats++;
     if (['ui_zoom', 'web_evidence', 'headline_stack', 'annotated_chart'].includes(v.type)) receiptBeats++;
   };
@@ -103,6 +125,29 @@ if (fs.existsSync(epPath)) {
       inspectVisual(s.visual);
     }
   }
+
+  if (fs.existsSync(timingPath) && fs.existsSync(wordsPath)) {
+    const timing = JSON.parse(fs.readFileSync(timingPath, 'utf8'));
+    const allWords = JSON.parse(fs.readFileSync(wordsPath, 'utf8')).words ?? [];
+    const tMap = new Map(timing.scenes.map((s) => [s.id, s]));
+    const wpms = [];
+    for (const s of ep.scenes) {
+      const st = tMap.get(s.id);
+      if (!st) continue;
+      const wc = s.narration.trim().split(/\s+/).filter(Boolean).length;
+      const durSec = Math.max(0.25, (st.speechEndMs - st.startMs) / 1000);
+      wpms.push((wc / durSec) * 60);
+      const sw = allWords.filter((w) => w.startMs >= st.startMs - 50 && w.startMs <= st.endMs + 20);
+      for (let i = 1; i < sw.length; i++) {
+        maxGapSec = Math.max(maxGapSec, (sw[i].startMs - sw[i - 1].endMs) / 1000);
+      }
+    }
+    for (let i = 1; i < wpms.length; i++) {
+      maxWpmJump = Math.max(maxWpmJump, Math.abs(wpms[i] - wpms[i - 1]));
+    }
+    const last = timing.scenes[timing.scenes.length - 1];
+    outroTailMs = timing.totalDurationMs - last.speechEndMs;
+  }
 }
 
 const wpm = words > 0 ? Math.round((words / metrics.durSec) * 60) : 0;
@@ -110,9 +155,13 @@ const over4Pct = Math.round((metrics.over4s / Math.max(1, metrics.totalShots)) *
 
 const checks = [
   ['Visual changes / min', `${metrics.cutsPerMin}/min`, '>= 18/min (Fireship: 21-25)', metrics.cutsPerMin >= 18],
-  ['Median shot length', `${metrics.medShot}s`, '<= 3.0s (Fireship: 2.0s)', metrics.medShot <= 3.0],
-  ['Shots > 4s', `${over4Pct}% (${metrics.over4s}/${metrics.totalShots})`, '<= 30% (Fireship: 15-17%)', over4Pct <= 30],
-  ['Narration pace (WPM)', `${wpm} wpm`, '170-205 wpm (Fireship: ~190)', wpm >= 170 && wpm <= 210],
+  ['Median shot length', `${metrics.medShot}s`, '<= 3.0s (Fireship: 2.0-2.5s)', metrics.medShot <= 3.0],
+  ['Shots > 4s', `${over4Pct}% (${metrics.over4s}/${metrics.totalShots})`, '<= 25% (Fireship: 15-17%)', over4Pct <= 25],
+  ['Narration pace (WPM)', `${wpm} wpm`, '170-205 wpm (Fireship: ~185)', wpm >= 170 && wpm <= 210],
+  ['Max scene WPM jump', `${Math.round(maxWpmJump)} wpm`, '<= 26 wpm', maxWpmJump <= 26],
+  ['Max internal gap', `${maxGapSec.toFixed(2)}s`, '<= 0.48s', maxGapSec <= 0.48],
+  ['Outro tail ring-out', `${outroTailMs}ms`, '>= 1000ms', outroTailMs >= 1000],
+  ['Multi-panel memes ok', `${missingPanels} missing`, '0 blank templates', missingPanels === 0],
   ['Memes & reaction beats', `${memeBeats}`, '>= 6 per full ep', memeBeats >= 6],
   ['Real footage clips', `${videoClipBeats}`, '>= 3 per full ep', videoClipBeats >= 3],
   ['Tight receipts / charts', `${receiptBeats}`, '>= 4 per full ep', receiptBeats >= 4],
@@ -120,7 +169,7 @@ const checks = [
 ];
 
 const passed = checks.filter((c) => c[3]).length;
-console.log(`\n=== FIRESHIP TASTE SCORECARD: ${slug} (${metrics.durSec}s) ===`);
+console.log(`\n=== FIRESHIP TASTE SCORECARD v5.1: ${slug} (${metrics.durSec}s) ===`);
 for (const [name, actual, target, ok] of checks) {
   console.log(`  [${ok ? 'PASS' : 'MISS'}] ${name.padEnd(24)} ${actual.padEnd(18)} target: ${target}`);
 }

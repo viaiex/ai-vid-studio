@@ -157,6 +157,7 @@ export const FullBleedVisualSchema = z.object({
   motion: z
     .enum(['zoom_in', 'zoom_out', 'shake', 'pan_left', 'pan_right', 'none'])
     .default('zoom_in'),
+  objectPosition: z.string().default('center center'),
   framed: z.boolean().default(false),
   dim: z.number().min(0).max(0.85).default(0),
   reportBadge: z.boolean().default(false),
@@ -247,6 +248,8 @@ export const WebEvidenceVisualSchema = z.object({
   src: z.string().min(1),
   urlDisplay: z.string().min(1),
   badgeText: z.string().default('VERIFIED SOURCE'),
+  fit: z.enum(['contain', 'cover']).default('contain'),
+  objectPosition: z.string().default('top center'),
   motion: z
     .enum(['zoom_focus', 'scroll_down', 'pan_right', 'none'])
     .default('zoom_focus'),
@@ -294,8 +297,12 @@ export const MemePanelSchema = z.object({
   xPct: z.number().min(0).max(95),
   yPct: z.number().min(0).max(95),
   wPct: z.number().min(10).max(96).default(44),
+  hPct: z.number().min(5).max(80).optional(),
   text: z.string().min(1),
   color: z.string().default('#ffffff'),
+  darkText: z.boolean().default(false),
+  fontSize: z.number().min(20).max(96).optional(),
+  rotateDeg: z.number().min(-20).max(20).default(0),
   delayFrac: z.number().min(0).max(0.9).default(0),
 });
 
@@ -317,18 +324,24 @@ export const VideoClipVisualSchema = z.object({
   muted: z.boolean().default(true),
   volume: z.number().min(0).max(1).default(0),
   zoom: z.number().min(1).max(1.8).default(1.03),
+  objectPosition: z.string().default('center 25%'),
   dim: z.number().min(0).max(0.75).default(0.05),
   sourceTag: z.string().optional(),
+  sourceTagPosition: z
+    .enum(['top-left', 'bottom-left', 'bottom-right'])
+    .default('bottom-left'),
 });
 
 export const UiZoomVisualSchema = z.object({
   type: z.literal('ui_zoom'),
   src: z.string().min(1),
   urlDisplay: z.string().optional(),
+  fit: z.enum(['contain', 'cover']).default('contain'),
+  bgColor: z.string().default('#0e1016'),
   focusX: z.number().min(0).max(100).default(50),
   focusY: z.number().min(0).max(100).default(35),
-  startZoom: z.number().min(1).max(4).default(1.35),
-  endZoom: z.number().min(1).max(4.5).default(2.15),
+  startZoom: z.number().min(1).max(4).default(1.02),
+  endZoom: z.number().min(1).max(4.5).default(1.12),
   highlightRect: z
     .object({
       xPct: z.number().min(0).max(95),
@@ -339,6 +352,8 @@ export const UiZoomVisualSchema = z.object({
     })
     .optional(),
   showCursor: z.boolean().default(false),
+  cursorX: z.number().min(0).max(100).optional(),
+  cursorY: z.number().min(0).max(100).optional(),
   callout: z.string().optional(),
 });
 
@@ -375,6 +390,8 @@ export const HeadlineStackVisualSchema = z.object({
 export const CollagePanelSchema = z.object({
   src: z.string().min(1),
   mediaType: z.enum(['image', 'video']).default('image'),
+  fit: z.enum(['cover', 'contain']).default('cover'),
+  objectPosition: z.string().default('center center'),
   label: z.string().optional(),
   accentColor: z.string().default('#facc15'),
   delayFrac: z.number().min(0).max(0.85).default(0),
@@ -504,6 +521,8 @@ export const QuoteCardVisualSchema = z.object({
   highlightPhrase: z.string().optional(),
   timestamp: z.string().optional(),
   metrics: z.string().optional(),
+  verified: z.boolean().optional(),
+  badgeText: z.string().optional(),
   accent: AccentColorSchema.optional(),
 });
 
@@ -602,10 +621,12 @@ export type Beat = z.infer<typeof BeatSchema>;
 export const SceneSchema = z.object({
   id: z.string().regex(/^[a-z0-9_-]+$/i, 'Scene id must be alphanumeric/hyphen/underscore'),
   narration: z.string().min(1),
+  /** Optional phonetic spelling fed only to TTS while keeping clean `narration` for QA/display. */
+  ttsText: z.string().optional(),
   tone: VoiceToneSchema.default('punchy'),
   voiceDirection: z.string().optional(),
   transition: StageTransitionSchema.default('pop_in'),
-  pauseAfterMs: z.number().int().min(0).max(2000).default(200),
+  pauseAfterMs: z.number().int().min(0).max(3000).default(200),
   musicDrop: z.boolean().default(false),
   sfx: SfxNameSchema.default('none'),
   accent: AccentColorSchema.optional(),
@@ -645,11 +666,11 @@ export const EpisodeSchema = z.object({
   music: z
     .object({
       track: z.string().default('dark-pulse.wav'),
-      volume: z.number().min(0).max(0.5).default(0.08),
+      volume: z.number().min(0).max(0.5).default(0.11),
     })
     .default({
       track: 'dark-pulse.wav',
-      volume: 0.08,
+      volume: 0.11,
     }),
   scenes: z.array(SceneSchema).min(1),
 });

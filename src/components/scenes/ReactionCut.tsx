@@ -12,6 +12,7 @@ import {
 import type {z} from 'zod';
 import type {ReactionCutVisualSchema} from '../../schema/episode';
 import {FONTS} from '../../theme/fonts';
+import {normalizeTypography} from '../../utils/typography';
 
 type Props = {
   visual: z.infer<typeof ReactionCutVisualSchema>;
@@ -91,35 +92,41 @@ export const ReactionCut: React.FC<Props> = ({visual}) => {
         )}
       </AbsoluteFill>
 
-      {visual.punchText && (
-        <div
-          style={{
-            position: 'absolute',
-            bottom: 72,
-            left: 64,
-            right: 64,
-            textAlign: 'center',
-            transform: `scale(${interpolate(pop, [0, 1], [1.32, 1])}) rotate(-2deg)`,
-            zIndex: 20,
-          }}
-        >
-          <span
+      {visual.punchText && (() => {
+        const pt = normalizeTypography(visual.punchText);
+        const fs = pt.length > 26 ? 78 : pt.length > 18 ? 96 : 114;
+        return (
+          <div
             style={{
-              fontFamily: FONTS.display,
-              fontSize: 118,
-              lineHeight: 0.98,
-              color: visual.textColor,
-              textTransform: 'uppercase',
-              WebkitTextStroke: '14px #000000',
-              paintOrder: 'stroke fill',
-              textShadow: '0 10px 0 #000000',
-              display: 'inline-block',
+              position: 'absolute',
+              bottom: 64,
+              left: 64,
+              right: 64,
+              textAlign: 'center',
+              transform: `scale(${interpolate(pop, [0, 1], [1.28, 1])}) rotate(-2deg)`,
+              zIndex: 20,
             }}
           >
-            {visual.punchText}
-          </span>
-        </div>
-      )}
+            <span
+              style={{
+                fontFamily: FONTS.display,
+                fontSize: fs,
+                lineHeight: 1.0,
+                color: visual.textColor,
+                textTransform: 'uppercase',
+                WebkitTextStroke: `${Math.max(8, Math.round(fs * 0.12))}px #000000`,
+                paintOrder: 'stroke fill',
+                textShadow: '0 10px 0 #000000',
+                display: 'inline-block',
+                maxWidth: 1680,
+                textWrap: 'balance',
+              }}
+            >
+              {pt}
+            </span>
+          </div>
+        );
+      })()}
     </AbsoluteFill>
   );
 };

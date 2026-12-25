@@ -43,6 +43,7 @@ export const VideoClip: React.FC<Props> = ({visual}) => {
           width: '100%',
           height: '100%',
           objectFit: 'cover',
+          objectPosition: visual.objectPosition,
           transform: `scale(${scale})`,
         }}
       />
@@ -57,8 +58,11 @@ export const VideoClip: React.FC<Props> = ({visual}) => {
         <div
           style={{
             position: 'absolute',
-            top: 48,
-            left: 58,
+            ...(visual.sourceTagPosition === 'top-left'
+              ? {top: 42, left: 52}
+              : visual.sourceTagPosition === 'bottom-right'
+                ? {bottom: 42, right: 52}
+                : {bottom: 42, left: 52}),
             backgroundColor: '#000000',
             color: '#ffffff',
             border: '4px solid #ffffff',

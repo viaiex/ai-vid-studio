@@ -107,6 +107,7 @@ export const FullBleed: React.FC<Props> = ({visual}) => {
           width: '100%',
           height: '100%',
           objectFit: 'cover',
+          objectPosition: visual.objectPosition ?? 'center center',
           transform,
         }}
       />
@@ -117,6 +118,7 @@ export const FullBleed: React.FC<Props> = ({visual}) => {
           width: '100%',
           height: '100%',
           objectFit: 'cover',
+          objectPosition: visual.objectPosition ?? 'center center',
           transform,
         }}
       />

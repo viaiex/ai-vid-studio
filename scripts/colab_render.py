@@ -56,7 +56,7 @@ run(
     "apt-get -qq update && DEBIAN_FRONTEND=noninteractive apt-get -qq install -y "
     "libnss3 libdbus-1-3 libatk1.0-0 libx11-xcb1 libxcomposite1 libxcursor1 "
     "libxdamage1 libxi6 libxtst6 libcups2 libxss1 libxrandr2 libatk-bridge2.0-0 "
-    "libpangocairo-1.0-0 libgtk-3-0 libgbm1 fonts-inter fonts-dejavu-core",
+    "libpangocairo-1.0-0 libgtk-3-0 libgbm1 fonts-inter fonts-dejavu-core fonts-noto-cjk",
     check=False,
 )
 run("DEBIAN_FRONTEND=noninteractive apt-get -qq install -y libasound2t64 || apt-get -qq install -y libasound2", check=False)

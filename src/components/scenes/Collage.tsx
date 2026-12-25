@@ -76,20 +76,39 @@ export const Collage: React.FC<Props> = ({visual}) => {
                 style={{
                   width: '100%',
                   height: '100%',
-                  objectFit: 'cover',
+                  objectFit: panel.fit ?? 'cover',
+                  objectPosition: panel.objectPosition ?? 'center center',
                   transform: `scale(${zoom})`,
                 }}
               />
             ) : (
-              <Img
-                src={src}
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  transform: `scale(${zoom})`,
-                }}
-              />
+              <>
+                {panel.fit === 'contain' && (
+                  <Img
+                    src={src}
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      filter: 'blur(24px) brightness(0.45)',
+                      transform: 'scale(1.16)',
+                    }}
+                  />
+                )}
+                <Img
+                  src={src}
+                  style={{
+                    position: panel.fit === 'contain' ? 'relative' : 'static',
+                    width: '100%',
+                    height: '100%',
+                    objectFit: panel.fit ?? 'cover',
+                    objectPosition: panel.objectPosition ?? 'center center',
+                    transform: `scale(${panel.fit === 'contain' ? Math.min(1.03, zoom) : zoom})`,
+                  }}
+                />
+              </>
             )}
 
             {panel.label && (

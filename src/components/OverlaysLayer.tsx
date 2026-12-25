@@ -12,6 +12,7 @@ import {
 } from 'remotion';
 import type {SceneOverlay} from '../schema/episode';
 import {FONTS} from '../theme/fonts';
+import {normalizeTypography} from '../utils/typography';
 import {
   RoughPaths,
   makeRoughArrowDrawables,
@@ -40,7 +41,11 @@ const ImpactTextItem: React.FC<{
   });
 
   const scale = interpolate(pop, [0, 1], [1.28, 1]);
-  const fontSize = IMPACT_SIZES[overlay.size];
+  const baseSize = IMPACT_SIZES[overlay.size];
+  const text = normalizeTypography(overlay.text);
+  const lenScale =
+    text.length > 36 ? 0.62 : text.length > 26 ? 0.76 : text.length > 18 ? 0.88 : 1;
+  const fontSize = Math.round(baseSize * lenScale);
 
   const posStyle: React.CSSProperties = (() => {
     switch (overlay.position) {
@@ -96,9 +101,11 @@ const ImpactTextItem: React.FC<{
           paintOrder: 'stroke fill',
           textShadow: '0 8px 0 rgba(0, 0, 0, 0.85)',
           display: 'inline-block',
+          maxWidth: 1680,
+          textWrap: 'balance',
         }}
       >
-        {overlay.text}
+        {text}
       </span>
     </div>
   );
@@ -119,6 +126,20 @@ const TapeBannerItem: React.FC<{
   const translateX = interpolate(slam, [0, 1], [-180, 0]);
   const scale = interpolate(slam, [0, 1], [1.15, 1]);
 
+  const text = normalizeTypography(overlay.text);
+  const fontSize =
+    text.length <= 18
+      ? 86
+      : text.length <= 26
+        ? 70
+        : text.length <= 34
+          ? 56
+          : text.length <= 44
+            ? 44
+            : 36;
+  const padH = text.length > 30 ? 34 : 50;
+  const padV = text.length > 30 ? 14 : 18;
+
   return (
     <div
       style={{
@@ -137,18 +158,21 @@ const TapeBannerItem: React.FC<{
           backgroundColor: overlay.bgColor,
           color: overlay.textColor,
           fontFamily: FONTS.display,
-          fontSize: 94,
-          lineHeight: 1,
+          fontSize,
+          lineHeight: 1.05,
           letterSpacing: '0.03em',
           textTransform: 'uppercase',
-          padding: '20px 54px',
+          padding: `${padV}px ${padH}px`,
+          maxWidth: '88%',
+          textAlign: 'center',
           boxShadow: '0 18px 46px rgba(0, 0, 0, 0.62)',
           transform: `translateX(${translateX}px) rotate(${overlay.rotateDeg}deg) scale(${scale})`,
           opacity: Math.min(1, slam * 2),
-          whiteSpace: 'nowrap',
+          overflowWrap: 'break-word',
+          textWrap: 'balance',
         }}
       >
-        {overlay.text}
+        {text}
       </div>
     </div>
   );
@@ -655,7 +679,7 @@ export const OverlaysLayer: React.FC<{
             {overlay.sfx !== 'none' && (
               <Audio
                 src={staticFile(`sfx/${overlay.sfx}.wav`)}
-                volume={overlay.sfx === 'boom' ? 0.24 : 0.14}
+                volume={overlay.sfx === 'boom' || overlay.sfx === 'vine_boom' ? 0.14 : 0.1}
               />
             )}
             {overlay.type === 'impact_text' && <ImpactTextItem overlay={overlay} />}

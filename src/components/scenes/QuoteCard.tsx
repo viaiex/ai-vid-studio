@@ -1,8 +1,8 @@
 import React from 'react';
-import {spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {z} from 'zod';
 import type {AccentColor, QuoteCardVisualSchema} from '../../schema/episode';
-import {SPRING_SMOOTH, THEME, getAccent} from '../../theme/tokens';
+import {THEME, getAccent} from '../../theme/tokens';
 
 type Props = {
   visual: z.infer<typeof QuoteCardVisualSchema>;
@@ -11,14 +11,22 @@ type Props = {
 
 export const QuoteCard: React.FC<Props> = ({visual, fallbackAccent}) => {
   const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
+  const {durationInFrames} = useVideoConfig();
   const palette = getAccent(visual.accent ?? fallbackAccent);
 
-  const sweep = spring({
-    frame: Math.max(0, frame - 10),
-    fps,
-    config: SPRING_SMOOTH,
+  // Duration-aware wipe that ALWAYS finishes cleanly by 55% of the beat
+  const sweepStart = Math.min(5, Math.floor(durationInFrames * 0.08));
+  const sweepEnd = Math.max(sweepStart + 8, Math.min(sweepStart + 18, Math.floor(durationInFrames * 0.55)));
+  const sweepPct = interpolate(frame, [sweepStart, sweepEnd], [0, 100], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
   });
+
+  const quoteFontSize =
+    visual.quote.length > 155 ? 36 : visual.quote.length > 110 ? 40 : 44;
+
+  const badgeLabel =
+    visual.badgeText ?? (visual.verified === true ? '✓ VERIFIED' : null);
 
   const initials = visual.author
     .split(/\s+/)
@@ -40,15 +48,32 @@ export const QuoteCard: React.FC<Props> = ({visual, fallbackAccent}) => {
         {before}
         <span
           style={{
-            padding: '2px 10px',
-            borderRadius: 10,
-            color: sweep > 0.45 ? palette.textOnPrimary : THEME.text,
-            background: `linear-gradient(90deg, ${palette.primary} ${Math.round(
-              sweep * 100
-            )}%, transparent ${Math.round(sweep * 100)}%)`,
+            position: 'relative',
+            display: 'inline',
+            padding: '2px 8px',
+            borderRadius: 8,
+            boxDecorationBreak: 'clone',
+            WebkitBoxDecorationBreak: 'clone',
           }}
         >
-          {match}
+          {/* Base crisp text underneath — zero mid-word dark-on-dark glitch! */}
+          <span style={{color: THEME.text}}>{match}</span>
+          {/* Clipped high-contrast highlight layer sweeping left-to-right */}
+          <span
+            aria-hidden
+            style={{
+              position: 'absolute',
+              inset: 0,
+              padding: '2px 8px',
+              borderRadius: 8,
+              backgroundColor: palette.primary,
+              color: palette.textOnPrimary,
+              clipPath: `inset(0 ${Math.max(0, 100 - sweepPct)}% 0 0)`,
+              pointerEvents: 'none',
+            }}
+          >
+            {match}
+          </span>
         </span>
         {after}
       </>
@@ -102,18 +127,20 @@ export const QuoteCard: React.FC<Props> = ({visual, fallbackAccent}) => {
             }}
           >
             <span>{visual.author}</span>
-            <span
-              style={{
-                fontSize: 16,
-                fontFamily: THEME.fontMono,
-                padding: '4px 10px',
-                borderRadius: 999,
-                backgroundColor: palette.softBg,
-                color: palette.primary,
-              }}
-            >
-              ✓ VERIFIED
-            </span>
+            {badgeLabel && (
+              <span
+                style={{
+                  fontSize: 16,
+                  fontFamily: THEME.fontMono,
+                  padding: '4px 10px',
+                  borderRadius: 999,
+                  backgroundColor: palette.softBg,
+                  color: palette.primary,
+                }}
+              >
+                {badgeLabel}
+              </span>
+            )}
           </div>
           <div
             style={{
@@ -133,7 +160,7 @@ export const QuoteCard: React.FC<Props> = ({visual, fallbackAccent}) => {
       <div
         style={{
           fontFamily: THEME.fontSans,
-          fontSize: 44,
+          fontSize: quoteFontSize,
           fontWeight: 700,
           lineHeight: 1.32,
           color: THEME.text,

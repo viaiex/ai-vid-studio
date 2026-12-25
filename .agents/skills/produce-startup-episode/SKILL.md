@@ -42,7 +42,9 @@ Generate and lock the voiceover **BEFORE** finalizing beat timing!
    colab download -s ai-vid-tts /content/ai-vid-studio/public/episodes/<slug>/tts_qa_report.json public/episodes/<slug>/tts_qa_report.json
    colab stop -s ai-vid-tts
    ```
-3. Listen to `public/episodes/<slug>/voiceover.mp3` via `read_file` and inspect `tts_qa_report.json` to confirm crisp pronunciation & energetic ~185 WPM cadence right away.
+3. Listen to `public/episodes/<slug>/voiceover.mp3` via `read_file` and inspect `tts_qa_report.json` to confirm crisp pronunciation & energetic ~175–190 WPM cadence right away.
+   - Every scene supports an optional `ttsText` phonetic override (e.g. `"YAH-koob pah-HOT-skee"`) while keeping clean `narration` for QA/display. `generate_voice_and_captions.py` v5.1 automatically tightens internal pauses `>0.30s` down to `~0.20s` and normalizes EVERY scene into `~173–190 WPM` (two-sided tempo cap `[0.89, 1.16]`) so adjacent scenes never jump speed.
+   - Set the final scene's `pauseAfterMs: 1400–1600` so the video ends with a clean musical ring-out instead of clipping after the last syllable.
 
 ## Stage 4 — Media, Footage, Startup Logos, Founder Faces & Memes
 Collect real visual fuel — NEVER build a slideshow out of AI art!

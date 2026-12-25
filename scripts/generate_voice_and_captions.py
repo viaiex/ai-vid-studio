@@ -3,9 +3,12 @@ Voice-First Fast GPU TTS & Word Alignment Engine (v5).
 Runs inside Python 3.12 venv on Google Colab GPU (or local GPU).
 
 Key v5 speed & quality upgrades:
-  - Native float16 on T4 (SM < 8.0) instead of slow emulated bfloat16; bfloat16 on L4/A100
+  - native float16 on T4 (SM < 8.0) instead of slow emulated bfloat16; bfloat16 on L4/A100
   - faster-whisper runs on GPU (CUDA float16) when available (~10x faster)
   - Number-aware QA normalization (eliminates false rerolls on "$300,000" vs "three hundred thousand")
+  - Internal dead-silence compressor (shortens >0.30s mid-sentence gaps to ~0.21s cleanly)
+  - Two-sided WPM normalizer (locks every scene inside ~173-190 WPM so adjacent scenes NEVER jump)
+  - Optional `scene.ttsText` phonetic override while keeping clean `scene.narration` for QA/display
   - Hash-keyed per-scene WAV cache (`TTS_CACHE_DIR`) so editing 2 lines re-generates only 2 lines
   - Exports compact 160kbps `voiceover.mp3` (~2.5 MB) for zero-GPU GitHub Actions / CPU renders
 """
@@ -138,6 +141,56 @@ def trim_silence(wav: np.ndarray, threshold: float = 0.0045, pad_samples: int = 
     return clipped
 
 
+def tighten_internal_silences(
+    wav: np.ndarray,
+    sr: int = SAMPLE_RATE,
+    thresh: float = 0.009,
+    max_gap_sec: float = 0.30,
+    keep_gap_sec: float = 0.20,
+) -> np.ndarray:
+    """Shorten awkward mid-sentence dead pauses (>0.30s) down to a crisp natural ~0.20s breath."""
+    win = int(sr * 0.01)  # 10ms RMS windows
+    if len(wav) < win * 35:
+        return wav
+    n_win = len(wav) // win
+    env = np.sqrt(np.mean(wav[: n_win * win].reshape(n_win, win) ** 2, axis=1))
+    quiet = env < thresh
+
+    max_w = int(round(max_gap_sec / 0.01))
+    keep_half = int(round((keep_gap_sec * sr) / 2))
+    fade_len = min(int(sr * 0.015), max(1, keep_half // 2))
+
+    chunks: list[np.ndarray] = []
+    pos_sample = 0
+    i = 0
+    while i < n_win:
+        if quiet[i]:
+            j = i
+            while j < n_win and quiet[j]:
+                j += 1
+            run = j - i
+            # Only compress INTERNAL pauses (not leading/trailing edge)
+            if i > 2 and j < n_win - 2 and run > max_w:
+                s_idx = i * win
+                e_idx = j * win
+                chunks.append(wav[pos_sample : s_idx + keep_half])
+                tail = wav[e_idx - keep_half : e_idx]
+                if fade_len > 0 and len(chunks[-1]) >= fade_len and len(tail) >= fade_len:
+                    alpha = np.linspace(1.0, 0.0, fade_len, dtype=np.float32)
+                    chunks[-1] = chunks[-1].copy()
+                    tail = tail.copy()
+                    chunks[-1][-fade_len:] = chunks[-1][-fade_len:] * alpha + tail[:fade_len] * (1.0 - alpha)
+                    chunks.append(tail[fade_len:])
+                else:
+                    chunks.append(tail)
+                pos_sample = e_idx
+            i = j
+        else:
+            i += 1
+    chunks.append(wav[pos_sample:])
+    return np.concatenate(chunks) if len(chunks) > 1 else wav
+
+
 def max_internal_silence_sec(wav: np.ndarray, sr: int = SAMPLE_RATE, thresh: float = 0.008) -> float:
     win = int(sr * 0.02)
     if len(wav) < win * 5:
@@ -251,7 +304,9 @@ def generate_qwen3_scenes(
 
     for idx, scene in enumerate(episode["scenes"]):
         raw_text = scene["narration"].strip()
-        tts_text = sanitize_for_tts(raw_text)
+        tts_source = (scene.get("ttsText") or raw_text).strip()
+        qa_text = sanitize_for_tts(raw_text)
+        tts_text = sanitize_for_tts(tts_source)
         tone = scene.get("tone", "punchy")
         custom_dir = (scene.get("voiceDirection") or "").strip()
         preset_dir = TONE_PRESETS.get(tone, TONE_PRESETS["punchy"])
@@ -262,7 +317,7 @@ def generate_qwen3_scenes(
         )
 
         cache_key = hashlib.sha256(
-            f"qwen3|{voice_id}|{speed:.3f}|{primary_instruct}|{tts_text}".encode("utf-8")
+            f"qwen3-v51|{voice_id}|{speed:.3f}|{primary_instruct}|{tts_text}".encode("utf-8")
         ).hexdigest()[:16]
         cache_wav = os.path.join(TTS_CACHE_DIR, f"{cache_key}.wav")
         cache_meta = os.path.join(TTS_CACHE_DIR, f"{cache_key}.json")
@@ -294,9 +349,20 @@ def generate_qwen3_scenes(
             wav = np.asarray(wavs[0], dtype=np.float32).squeeze()
             wav = resample_linear(wav, int(sr), SAMPLE_RATE)
             wav = trim_silence(wav)
+            wav = tighten_internal_silences(wav, SAMPLE_RATE, max_gap_sec=0.30, keep_gap_sec=0.20)
             wav = apply_tempo_ffmpeg(wav, SAMPLE_RATE, speed)
 
-            comp, sim, wps, heard = score_take_with_whisper(whisper_model, wav, tts_text)
+            # When ttsText uses phonetic respelling, compare against qa_text (tolerant) OR tts_text
+            comp_raw, sim_raw, wps_raw, heard = score_take_with_whisper(whisper_model, wav, qa_text)
+            comp_tts, sim_tts, _wps_tts, _ = (
+                (comp_raw, sim_raw, wps_raw, heard)
+                if tts_text == qa_text
+                else score_take_with_whisper(whisper_model, wav, tts_text)
+            )
+            sim = max(sim_raw, sim_tts)
+            comp = max(comp_raw, comp_tts)
+            exp_words = max(1, len(re.findall(r"[A-Za-z0-9']+", qa_text)))
+            wps = exp_words / max(0.25, len(wav) / SAMPLE_RATE)
             gap = max_internal_silence_sec(wav, SAMPLE_RATE)
 
             meta = {
@@ -304,7 +370,8 @@ def generate_qwen3_scenes(
                 "tone": tone,
                 "attempt": attempt,
                 "cached": False,
-                "expected": tts_text,
+                "expected": qa_text,
+                "ttsText": tts_text if tts_text != qa_text else None,
                 "heard": heard,
                 "similarity": round(sim, 3),
                 "wps": round(wps, 2),
@@ -316,7 +383,7 @@ def generate_qwen3_scenes(
                 best_wav = wav
                 best_meta = meta
 
-            if sim >= 0.82 and 2.15 <= wps <= 4.9 and gap <= 0.72:
+            if sim >= 0.86 and 2.3 <= wps <= 4.3 and gap <= 0.46:
                 break
             else:
                 log(
@@ -324,11 +391,23 @@ def generate_qwen3_scenes(
                 )
 
         assert best_wav is not None and best_meta is not None
-        # Keep Fireship cadence snappy (~180-195 WPM = ~3.0+ wps)
-        if best_meta["wps"] < 2.75:
-            nudge = min(1.16, 2.95 / max(1.6, best_meta["wps"]))
+        # Two-sided cadence normalizer: keep EVERY scene inside a tight ~173-190 WPM band (2.88-3.16 wps)
+        if best_meta["wps"] < 2.86:
+            nudge = min(1.16, 2.98 / max(1.6, best_meta["wps"]))
             best_wav = apply_tempo_ffmpeg(best_wav, SAMPLE_RATE, nudge)
             best_meta["tempoNudge"] = round(nudge, 3)
+            best_meta["finalWps"] = round(best_meta["wps"] * nudge, 2)
+        elif best_meta["wps"] > 3.18:
+            nudge = max(0.89, 3.04 / best_meta["wps"])
+            best_wav = apply_tempo_ffmpeg(best_wav, SAMPLE_RATE, nudge)
+            best_meta["tempoNudge"] = round(nudge, 3)
+            best_meta["finalWps"] = round(best_meta["wps"] * nudge, 2)
+        else:
+            best_meta["finalWps"] = best_meta["wps"]
+
+        # One final silence-tighten pass in case a slow scene stayed slightly airy
+        best_wav = tighten_internal_silences(best_wav, SAMPLE_RATE, max_gap_sec=0.32, keep_gap_sec=0.20)
+        best_meta["maxInternalSilenceSec"] = round(max_internal_silence_sec(best_wav, SAMPLE_RATE), 2)
 
         sf.write(cache_wav, best_wav, SAMPLE_RATE, subtype="PCM_16")
         with open(cache_meta, "w", encoding="utf-8") as mf:
@@ -337,7 +416,7 @@ def generate_qwen3_scenes(
         scene_wavs.append(best_wav)
         qa_report.append(best_meta)
         log(
-            f"  [{idx+1:02d}/{total:02d}] {scene['id']:22s} | tone={tone:9s} | sim={best_meta['similarity']:.2f} | wps={best_meta['wps']:.2f} | tries={best_meta['attempt']}"
+            f"  [{idx+1:02d}/{total:02d}] {scene['id']:22s} | tone={tone:9s} | sim={best_meta['similarity']:.2f} | wps={best_meta['wps']:.2f}->{best_meta['finalWps']:.2f} | gap={best_meta['maxInternalSilenceSec']:.2f}s | tries={best_meta['attempt']}"
         )
 
     log(f"TTS complete ({cache_hits}/{total} cache hits).")
