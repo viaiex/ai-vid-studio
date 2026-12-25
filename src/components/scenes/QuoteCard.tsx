@@ -43,38 +43,41 @@ export const QuoteCard: React.FC<Props> = ({visual, fallbackAccent}) => {
     const before = visual.quote.slice(0, idx);
     const match = visual.quote.slice(idx, idx + visual.highlightPhrase.length);
     const after = visual.quote.slice(idx + visual.highlightPhrase.length);
+
+    // Word-by-word highlighter sweep (100% immune to multi-line wrapping bugs)
+    const words = match.split(/\s+/).filter(Boolean);
+    const total = Math.max(1, words.length);
     return (
       <>
         {before}
-        <span
-          style={{
-            position: 'relative',
-            display: 'inline',
-            padding: '2px 8px',
-            borderRadius: 8,
-            boxDecorationBreak: 'clone',
-            WebkitBoxDecorationBreak: 'clone',
-          }}
-        >
-          {/* Base crisp text underneath — zero mid-word dark-on-dark glitch! */}
-          <span style={{color: THEME.text}}>{match}</span>
-          {/* Clipped high-contrast highlight layer sweeping left-to-right */}
-          <span
-            aria-hidden
-            style={{
-              position: 'absolute',
-              inset: 0,
-              padding: '2px 8px',
-              borderRadius: 8,
-              backgroundColor: palette.primary,
-              color: palette.textOnPrimary,
-              clipPath: `inset(0 ${Math.max(0, 100 - sweepPct)}% 0 0)`,
-              pointerEvents: 'none',
-            }}
-          >
-            {match}
-          </span>
-        </span>
+        {words.map((word, wIdx) => {
+          const segStart = (wIdx / total) * 100;
+          const segEnd = ((wIdx + 1) / total) * 100;
+          const localPct = Math.max(
+            0,
+            Math.min(100, ((sweepPct - segStart) / Math.max(1, segEnd - segStart)) * 100)
+          );
+          const isLit = localPct >= 50;
+          return (
+            <React.Fragment key={wIdx}>
+              <span
+                style={{
+                  display: 'inline-block',
+                  padding: '0 6px',
+                  marginLeft: wIdx === 0 ? 2 : 0,
+                  marginRight: wIdx === words.length - 1 ? 2 : 0,
+                  borderRadius: 6,
+                  backgroundImage: `linear-gradient(90deg, ${palette.primary} ${localPct}%, transparent ${localPct}%)`,
+                  color: isLit ? palette.textOnPrimary : THEME.text,
+                  lineHeight: 1.24,
+                }}
+              >
+                {word}
+              </span>
+              {wIdx < words.length - 1 ? ' ' : null}
+            </React.Fragment>
+          );
+        })}
         {after}
       </>
     );

@@ -1,7 +1,9 @@
-import React from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {
   AbsoluteFill,
   Img,
+  continueRender,
+  delayRender,
   interpolate,
   spring,
   staticFile,
@@ -17,13 +19,14 @@ type Props = {
 };
 
 /**
- * Fireship-style tight UI screenshot crop & zoom:
- * - In default `contain` mode, wraps the screenshot in an exact aspect-matched
- *   inline container over a blurred matching backdrop so edges NEVER clip off
- *   left/right and percentage `highlightRect` coordinates stay 100% locked to
- *   the image's actual pixels!
- * - Cursor arrow is offset slightly below-right of the focal point so it points
- *   AT the target text instead of covering letters.
+ * Fireship-style crisp UI screenshot showcase & zoom:
+ * - In default `contain` mode, reads exact image natural aspect ratio via
+ *   `delayRender` so small screenshots (e.g. 780x380) scale UP sharply to fill
+ *   1680x890 while tall screenshots never overflow.
+ * - Zoom scale is applied to the OUTER bordered card container (never clipped
+ *   inside `overflow: hidden`), so ZERO left/right/top/bottom letters are ever
+ *   cut off while `highlightRect` % coords stay 100% locked to image pixels!
+ * - Cursor arrow is offset cleanly below-right of the focal point.
  */
 export const UiZoom: React.FC<Props> = ({visual}) => {
   const frame = useCurrentFrame();
@@ -33,24 +36,75 @@ export const UiZoom: React.FC<Props> = ({visual}) => {
     ? visual.src
     : staticFile(visual.src.replace(/^\/+/, ''));
 
+  const isContain = visual.fit !== 'cover';
+
+  const [natDims, setNatDims] = useState<{w: number; h: number} | null>(null);
+  const doneRef = useRef(false);
+  const [handle] = useState(() => (isContain ? delayRender(`UiZoom:${visual.src}`) : null));
+
+  useEffect(() => {
+    if (!isContain || handle === null) return;
+    doneRef.current = false;
+    const img = new window.Image();
+    const finish = (w: number, h: number) => {
+      if (doneRef.current) return;
+      doneRef.current = true;
+      setNatDims({w, h});
+      continueRender(handle);
+    };
+    img.onload = () => finish(img.naturalWidth || 1600, img.naturalHeight || 900);
+    img.onerror = () => finish(1600, 900);
+    img.src = resolvedSrc;
+    return () => {
+      if (!doneRef.current) {
+        doneRef.current = true;
+        continueRender(handle);
+      }
+    };
+  }, [isContain, resolvedSrc, handle]);
+
   const zoomPop = spring({
     frame,
     fps,
     config: {damping: 18, stiffness: 160, mass: 0.8},
   });
-  const drift = (frame / Math.max(1, durationInFrames)) * 0.06;
-  const scale =
-    interpolate(zoomPop, [0, 1], [visual.startZoom, visual.endZoom]) + drift;
+  const drift = (frame / Math.max(1, durationInFrames)) * 0.03;
+
+  // In contain mode, keep card zoom subtle (1.00 -> 1.05 max) so whole frame fits with zero edge clipping
+  const rawScale = interpolate(zoomPop, [0, 1], [visual.startZoom, visual.endZoom]) + drift;
+  const scale = isContain
+    ? interpolate(frame, [0, Math.max(1, durationInFrames)], [1.0, 1.045], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      }) * interpolate(zoomPop, [0, 1], [0.97, 1.0])
+    : rawScale;
 
   // Duration-aware highlighter sweep completes cleanly by 50% of beat
   const hlStart = Math.min(4, Math.floor(durationInFrames * 0.08));
-  const hlEnd = Math.max(hlStart + 8, Math.min(hlStart + 16, Math.floor(durationInFrames * 0.5)));
+  const hlEnd = Math.max(
+    hlStart + 8,
+    Math.min(hlStart + 16, Math.floor(durationInFrames * 0.5))
+  );
   const sweep = interpolate(frame, [hlStart, hlEnd], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
 
-  const isContain = visual.fit !== 'cover';
+  // Compute exact upscaled container box fitting inside 1680x880 stage
+  let cardW = 1600;
+  let cardH = 880;
+  if (isContain && natDims) {
+    const aspect = natDims.w / Math.max(1, natDims.h);
+    const maxW = 1680;
+    const maxH = 880;
+    if (maxW / maxH > aspect) {
+      cardH = maxH;
+      cardW = Math.round(maxH * aspect);
+    } else {
+      cardW = maxW;
+      cardH = Math.round(maxW / aspect);
+    }
+  }
 
   const cursorLeft =
     visual.cursorX ??
@@ -65,7 +119,7 @@ export const UiZoom: React.FC<Props> = ({visual}) => {
 
   return (
     <AbsoluteFill style={{overflow: 'hidden', backgroundColor: visual.bgColor}}>
-      {/* Soft blurred backdrop when screenshot aspect differs from 16:9 */}
+      {/* Soft blurred backdrop matching screenshot colors */}
       {isContain && (
         <AbsoluteFill style={{overflow: 'hidden'}}>
           <Img
@@ -74,7 +128,7 @@ export const UiZoom: React.FC<Props> = ({visual}) => {
               width: '100%',
               height: '100%',
               objectFit: 'cover',
-              filter: 'blur(34px) brightness(0.45) saturate(1.1)',
+              filter: 'blur(34px) brightness(0.42) saturate(1.1)',
               transform: 'scale(1.16)',
             }}
           />
@@ -86,58 +140,44 @@ export const UiZoom: React.FC<Props> = ({visual}) => {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          padding: isContain ? '26px 40px' : 0,
+          padding: isContain ? '52px 60px 30px' : 0,
         }}
       >
-        {/* Shrink-wrap container matches exact screenshot bounds so highlightRect never drifts */}
+        {/* Outer card scales as a unit — ZERO cropped letters ever! */}
         <div
           style={{
             position: 'relative',
-            display: isContain ? 'inline-flex' : 'block',
-            alignItems: 'center',
-            justifyContent: 'center',
-            width: isContain ? 'auto' : '100%',
-            height: isContain ? 'auto' : '100%',
-            maxWidth: '100%',
-            maxHeight: '100%',
+            width: isContain ? cardW : '100%',
+            height: isContain ? cardH : '100%',
             border: isContain ? '5px solid #000000' : undefined,
-            boxShadow: isContain ? '16px 16px 0 rgba(0,0,0,0.85)' : undefined,
+            boxShadow: isContain ? '18px 18px 0 rgba(0,0,0,0.88)' : undefined,
             overflow: 'hidden',
             backgroundColor: '#ffffff',
+            transform: isContain ? `scale(${scale})` : undefined,
+            transformOrigin: 'center center',
           }}
         >
           <div
             style={{
               position: 'relative',
-              display: isContain ? 'inline-block' : 'block',
-              width: isContain ? 'auto' : '100%',
-              height: isContain ? 'auto' : '100%',
-              lineHeight: 0,
+              width: '100%',
+              height: '100%',
+              transform: !isContain ? `scale(${scale})` : undefined,
               transformOrigin: `${visual.focusX}% ${visual.focusY}%`,
-              transform: `scale(${scale})`,
             }}
           >
             <Img
               src={resolvedSrc}
-              style={
-                isContain
-                  ? {
-                      display: 'block',
-                      maxWidth: 1820,
-                      maxHeight: 1010,
-                      width: 'auto',
-                      height: 'auto',
-                    }
-                  : {
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover',
-                      objectPosition: 'top center',
-                    }
-              }
+              style={{
+                width: '100%',
+                height: '100%',
+                display: 'block',
+                objectFit: isContain ? 'fill' : 'cover',
+                objectPosition: isContain ? 'center center' : 'top center',
+              }}
             />
 
-            {/* Animated neon highlighter sweep locked to screenshot pixel coordinates */}
+            {/* Animated neon highlighter sweep locked 1:1 to screenshot pixel coordinates */}
             {visual.highlightRect && (
               <div
                 style={{
@@ -157,8 +197,8 @@ export const UiZoom: React.FC<Props> = ({visual}) => {
             {/* Animated cursor pointing cleanly from outside the letters */}
             {visual.showCursor && (
               <svg
-                width="38"
-                height="38"
+                width="44"
+                height="44"
                 viewBox="0 0 24 24"
                 style={{
                   position: 'absolute',
@@ -186,7 +226,7 @@ export const UiZoom: React.FC<Props> = ({visual}) => {
         <div
           style={{
             position: 'absolute',
-            top: 22,
+            top: 20,
             left: 28,
             backgroundColor: '#000000',
             color: '#f8fafc',

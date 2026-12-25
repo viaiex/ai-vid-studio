@@ -18,9 +18,11 @@ const rawArgs = process.argv.slice(2);
 const slug = rawArgs.find((a) => !a.startsWith('--'));
 const maxFlag = rawArgs.find((a) => a.startsWith('--max='));
 const maxFrames = maxFlag ? Number(maxFlag.split('=')[1]) : 200;
+const onlyFlag = rawArgs.find((a) => a.startsWith('--only='));
+const onlySet = onlyFlag ? new Set(onlyFlag.slice(7).split(',').map((s) => s.trim()).filter(Boolean)) : null;
 
 if (!slug) {
-  console.error('Usage: node scripts/render_proxy_sheet.mjs <episode-slug> [--max=200]');
+  console.error('Usage: node scripts/render_proxy_sheet.mjs <episode-slug> [--max=200] [--only=id1,type:ui_zoom]');
   process.exit(1);
 }
 
@@ -120,20 +122,26 @@ for (const scene of ep.scenes) {
     const durF = Math.max(8, nextF - pts[k].startF);
     num++;
     samplePoints.push({
+      id: pts[k].id,
+      type: pts[k].type,
       label: `#${String(num).padStart(2, '0')} ${pts[k].id} (${pts[k].type}, ${(durF / fps).toFixed(1)}s)`,
       frame: Math.round(pts[k].startF + durF * 0.68),
     });
   }
 }
 
-if (samplePoints.length > maxFrames) {
-  console.warn(`[proxy] WARN: Episode has ${samplePoints.length} beats, subsampling to --max=${maxFrames}`);
+const filtered = onlySet
+  ? samplePoints.filter((p) => onlySet.has(p.id) || onlySet.has(`type:${p.type}`))
+  : samplePoints;
+
+if (filtered.length > maxFrames) {
+  console.warn(`[proxy] WARN: Episode has ${filtered.length} beats, subsampling to --max=${maxFrames}`);
 }
 const chosen =
-  samplePoints.length <= maxFrames
-    ? samplePoints
+  filtered.length <= maxFrames
+    ? filtered
     : Array.from({length: maxFrames}, (_, i) =>
-        samplePoints[Math.floor((i * samplePoints.length) / maxFrames)]
+        filtered[Math.floor((i * filtered.length) / maxFrames)]
       );
 
 const outDir = path.join(root, 'out', 'proxy', slug);
@@ -184,22 +192,23 @@ if (process.platform === 'win32') {
   const psScript = `
 Add-Type -AssemblyName System.Drawing
 $files = Get-ChildItem "${stillsDir}\\p_*.jpg" | Sort-Object Name
-$cols = 3; $rows = 3; $tw = 640; $th = 360; $per = 9
+$cols = 3; $rows = 3; $tw = 640; $th = 360; $hdr = 28; $per = 9
 $labels = @(${chosen.map((c) => `'${c.label.replace(/'/g, '')} @ ${(c.frame / fps).toFixed(1)}s'`).join(',')})
 $font = New-Object System.Drawing.Font("Consolas", 13, [System.Drawing.FontStyle]::Bold)
-$bgB = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(210, 0, 0, 0))
+$bgB = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 18, 20, 28))
 $fgB = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::Yellow)
 for ($s = 0; $s -lt [Math]::Ceiling($files.Count / $per); $s++) {
-  $bmp = New-Object System.Drawing.Bitmap(($cols * $tw), ($rows * $th))
+  $bmp = New-Object System.Drawing.Bitmap(($cols * $tw), ($rows * ($th + $hdr)))
   $g = [System.Drawing.Graphics]::FromImage($bmp)
   $g.Clear([System.Drawing.Color]::Black)
   for ($i = 0; $i -lt $per; $i++) {
     $idx = $s * $per + $i; if ($idx -ge $files.Count) { break }
     $r = [Math]::Floor($i / $cols); $c = $i % $cols
+    $y0 = $r * ($th + $hdr)
+    $g.FillRectangle($bgB, $c * $tw, $y0, $tw, $hdr)
+    $g.DrawString($labels[$idx], $font, $fgB, ($c * $tw + 8), ($y0 + 5))
     $img = [System.Drawing.Image]::FromFile($files[$idx].FullName)
-    $g.DrawImage($img, $c * $tw, $r * $th, $tw, $th); $img.Dispose()
-    $g.FillRectangle($bgB, $c * $tw + 4, $r * $th + 4, 632, 26)
-    $g.DrawString($labels[$idx], $font, $fgB, ($c * $tw + 8), ($r * $th + 6))
+    $g.DrawImage($img, $c * $tw, ($y0 + $hdr), $tw, $th); $img.Dispose()
   }
   $out = "${outDir}\\proxy_sheet_{0:00}.jpg" -f ($s + 1)
   $bmp.Save($out, [System.Drawing.Imaging.ImageFormat]::Jpeg)

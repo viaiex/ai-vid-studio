@@ -2,161 +2,161 @@
   "slug": "openai-ai-wedding",
   "hasVoiceover": true,
   "voiceoverFile": "voiceover.mp3",
-  "totalDurationMs": 243665,
+  "totalDurationMs": 250322,
   "scenes": [
     {
       "id": "c01_hook",
       "startMs": 0,
-      "speechEndMs": 12190,
-      "endMs": 12340,
-      "durationMs": 12340
+      "speechEndMs": 12103,
+      "endMs": 12253,
+      "durationMs": 12253
     },
     {
       "id": "c02_headlines",
-      "startMs": 12340,
-      "speechEndMs": 22636,
-      "endMs": 22816,
-      "durationMs": 10476
+      "startMs": 12253,
+      "speechEndMs": 22336,
+      "endMs": 22516,
+      "durationMs": 10263
     },
     {
       "id": "c03_setup_eim1",
-      "startMs": 22816,
-      "speechEndMs": 33334,
-      "endMs": 33474,
-      "durationMs": 10658
+      "startMs": 22516,
+      "speechEndMs": 33358,
+      "endMs": 33498,
+      "durationMs": 10982
     },
     {
       "id": "c04_swarm_setup",
-      "startMs": 33474,
-      "speechEndMs": 43317,
-      "endMs": 43477,
-      "durationMs": 10003
+      "startMs": 33498,
+      "speechEndMs": 43229,
+      "endMs": 43389,
+      "durationMs": 9891
     },
     {
       "id": "c05_first_art",
-      "startMs": 43477,
-      "speechEndMs": 54628,
-      "endMs": 54778,
-      "durationMs": 11301
+      "startMs": 43389,
+      "speechEndMs": 54175,
+      "endMs": 54325,
+      "durationMs": 10936
     },
     {
       "id": "c06_music_is_cool",
-      "startMs": 54778,
-      "speechEndMs": 65945,
-      "endMs": 66135,
-      "durationMs": 11357
+      "startMs": 54325,
+      "speechEndMs": 66819,
+      "endMs": 67009,
+      "durationMs": 12684
     },
     {
       "id": "c07_pet_names",
-      "startMs": 66135,
-      "speechEndMs": 77332,
-      "endMs": 77472,
-      "durationMs": 11337
+      "startMs": 67009,
+      "speechEndMs": 78097,
+      "endMs": 78237,
+      "durationMs": 11228
     },
     {
       "id": "c08_daughter_school",
-      "startMs": 77472,
-      "speechEndMs": 87848,
-      "endMs": 88018,
-      "durationMs": 10546
+      "startMs": 78237,
+      "speechEndMs": 88747,
+      "endMs": 88917,
+      "durationMs": 10680
     },
     {
       "id": "c09_daughter_stats",
-      "startMs": 88018,
-      "speechEndMs": 99194,
-      "endMs": 99354,
-      "durationMs": 11336
+      "startMs": 88917,
+      "speechEndMs": 99525,
+      "endMs": 99685,
+      "durationMs": 10768
     },
     {
       "id": "c10_proposal",
-      "startMs": 99354,
-      "speechEndMs": 110324,
-      "endMs": 110474,
-      "durationMs": 11120
+      "startMs": 99685,
+      "speechEndMs": 110282,
+      "endMs": 110432,
+      "durationMs": 10747
     },
     {
       "id": "c11_deadline_forever",
-      "startMs": 110474,
-      "speechEndMs": 119974,
-      "endMs": 120154,
-      "durationMs": 9680
+      "startMs": 110432,
+      "speechEndMs": 119881,
+      "endMs": 120061,
+      "durationMs": 9629
     },
     {
       "id": "c12_heart_of_the_lake",
-      "startMs": 120154,
-      "speechEndMs": 130875,
-      "endMs": 131035,
-      "durationMs": 10881
-    },
-    {
-      "id": "c13_wedding_stats",
-      "startMs": 131035,
-      "speechEndMs": 143911,
-      "endMs": 144061,
-      "durationMs": 13026
-    },
-    {
-      "id": "c14_jakub_pachocki",
-      "startMs": 144061,
-      "speechEndMs": 152921,
-      "endMs": 153111,
-      "durationMs": 9050
-    },
-    {
-      "id": "c15_kill_switch",
-      "startMs": 153111,
-      "speechEndMs": 163262,
-      "endMs": 163462,
-      "durationMs": 10351
-    },
-    {
-      "id": "c16_micah_carroll_tweet",
-      "startMs": 163462,
-      "speechEndMs": 174771,
-      "endMs": 174921,
-      "durationMs": 11459
-    },
-    {
-      "id": "c17_dec23_bombshell",
-      "startMs": 174921,
-      "speechEndMs": 185606,
-      "endMs": 185786,
-      "durationMs": 10865
-    },
-    {
-      "id": "c18_agents_md",
-      "startMs": 185786,
-      "speechEndMs": 197303,
-      "endMs": 197443,
+      "startMs": 120061,
+      "speechEndMs": 131558,
+      "endMs": 131718,
       "durationMs": 11657
     },
     {
+      "id": "c13_wedding_stats",
+      "startMs": 131718,
+      "speechEndMs": 144510,
+      "endMs": 144660,
+      "durationMs": 12942
+    },
+    {
+      "id": "c14_jakub_pachocki",
+      "startMs": 144660,
+      "speechEndMs": 154709,
+      "endMs": 154899,
+      "durationMs": 10239
+    },
+    {
+      "id": "c15_kill_switch",
+      "startMs": 154899,
+      "speechEndMs": 165402,
+      "endMs": 165602,
+      "durationMs": 10703
+    },
+    {
+      "id": "c16_micah_carroll_tweet",
+      "startMs": 165602,
+      "speechEndMs": 176748,
+      "endMs": 176898,
+      "durationMs": 11296
+    },
+    {
+      "id": "c17_dec23_bombshell",
+      "startMs": 176898,
+      "speechEndMs": 187242,
+      "endMs": 187422,
+      "durationMs": 10524
+    },
+    {
+      "id": "c18_agents_md",
+      "startMs": 187422,
+      "speechEndMs": 199297,
+      "endMs": 199437,
+      "durationMs": 12015
+    },
+    {
       "id": "c19_external_critics",
-      "startMs": 197443,
-      "speechEndMs": 208628,
-      "endMs": 208788,
-      "durationMs": 11345
+      "startMs": 199437,
+      "speechEndMs": 214876,
+      "endMs": 215036,
+      "durationMs": 15599
     },
     {
       "id": "c20_clean_runs_twist",
-      "startMs": 208788,
-      "speechEndMs": 220007,
-      "endMs": 220187,
-      "durationMs": 11399
+      "startMs": 215036,
+      "speechEndMs": 226114,
+      "endMs": 226294,
+      "durationMs": 11258
     },
     {
       "id": "c21_ciphers_and_return",
-      "startMs": 220187,
-      "speechEndMs": 232059,
-      "endMs": 232219,
-      "durationMs": 12032
+      "startMs": 226294,
+      "speechEndMs": 237547,
+      "endMs": 237707,
+      "durationMs": 11413
     },
     {
       "id": "c22_outro",
-      "startMs": 232219,
-      "speechEndMs": 243405,
-      "endMs": 243665,
-      "durationMs": 11446
+      "startMs": 237707,
+      "speechEndMs": 248822,
+      "endMs": 250322,
+      "durationMs": 12615
     }
   ]
 }

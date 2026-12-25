@@ -39,40 +39,17 @@
       "overlays": [],
       "beats": [
         {
-          "id": "b01_17_agents",
-          "atWord": "engineer",
-          "transition": "hard_cut",
-          "sfx": "none",
-          "visual": {
-            "type": "collage",
-            "layout": "split_2",
-            "panels": [
-              {
-                "src": "episodes/openai-ai-wedding/media/real/hotl_taking_flight.jpg",
-                "label": "WHAT THEY BUILT",
-                "accentColor": "#facc15",
-                "delayFrac": 0
-              },
-              {
-                "src": "episodes/openai-ai-wedding/media/real/hotl_send_off.png",
-                "label": "INSTEAD OF CHIPS",
-                "accentColor": "#38bdf8",
-                "delayFrac": 0.1
-              }
-            ]
-          },
-          "overlays": []
-        },
-        {
           "id": "b01_chip_goal",
-          "atWord": "optimize",
+          "atWord": "17",
           "transition": "hard_cut",
           "sfx": "none",
           "visual": {
             "type": "video_clip",
             "src": "episodes/openai-ai-wedding/media/real/clips/news_report_clip.mp4",
             "sourceTag": "BREAKING COVERAGE",
-            "zoom": 1.22
+            "sourceTagPosition": "bottom-left",
+            "objectPosition": "center center",
+            "zoom": 1
           },
           "overlays": []
         },
@@ -108,7 +85,8 @@
         },
         {
           "id": "b01_baby_model",
-          "atWord": "trained",
+          "atWord": "agents",
+          "wordOccurrence": 2,
           "transition": "hard_cut",
           "sfx": "none",
           "visual": {
@@ -121,14 +99,15 @@
         },
         {
           "id": "b01_wedding_slam",
-          "atWord": "virtual",
+          "atWord": "baby",
           "transition": "zoom_punch",
           "sfx": "vine_boom",
           "visual": {
             "type": "full_bleed",
             "src": "episodes/openai-ai-wedding/media/real/hotl_vow_gesture.png",
             "mediaType": "image",
-            "motion": "zoom_in"
+            "motion": "zoom_in",
+            "objectPosition": "center center"
           },
           "overlays": [
             {
@@ -158,21 +137,24 @@
         "panels": [
           {
             "src": "episodes/openai-ai-wedding/media/real/fortune_news.png",
+            "fit": "contain",
             "label": "FORTUNE",
             "accentColor": "#facc15",
             "delayFrac": 0
           },
           {
             "src": "episodes/openai-ai-wedding/media/real/toms_news.png",
+            "fit": "contain",
             "label": "TOM'S HARDWARE",
             "accentColor": "#ff4f5e",
-            "delayFrac": 0.14
+            "delayFrac": 0.12
           },
           {
             "src": "episodes/openai-ai-wedding/media/real/zdnet_news.png",
+            "fit": "contain",
             "label": "ZDNET",
             "accentColor": "#34d399",
-            "delayFrac": 0.28
+            "delayFrac": 0.24
           }
         ]
       },
@@ -195,30 +177,31 @@
         },
         {
           "id": "b02_actual_report",
-          "atWord": "OpenAI's",
+          "atWord": "except",
           "transition": "hard_cut",
           "sfx": "none",
           "visual": {
             "type": "ui_zoom",
             "src": "episodes/openai-ai-wedding/media/real/openai_sonnet.png",
             "urlDisplay": "openai.com/index/surprising-agent-behavior-in-eim1",
+            "fit": "contain",
             "focusX": 50,
             "focusY": 24,
-            "startZoom": 1.35,
-            "endZoom": 1.95
+            "startZoom": 1,
+            "endZoom": 1.08
           },
           "overlays": []
         },
         {
           "id": "b02_always_has_been",
-          "atWord": "10",
+          "atWord": "truth",
           "transition": "zoom_punch",
           "sfx": "pop",
           "visual": {
             "type": "meme_template",
             "template": "always_has_been.png",
             "topText": "WAIT, THE HUMAN DID WHAT?",
-            "bottomText": "10X WEIRDER THAN HEADLINES"
+            "bottomText": "10× WEIRDER THAN HEADLINES"
           },
           "overlays": []
         }
@@ -233,19 +216,13 @@
       "narration": "Here's how a routine G P U job became an AI soap opera. The model was E I M one, an unreleased prototype locked inside an L two sandbox with zero internet access.",
       "visual": {
         "type": "ui_zoom",
-        "src": "episodes/openai-ai-wedding/media/real/openai_prelim.png",
+        "src": "episodes/openai-ai-wedding/media/real/openai_prelim_top.png",
         "urlDisplay": "openai.com/safety-alignment",
+        "fit": "contain",
         "focusX": 50,
-        "focusY": 38,
-        "startZoom": 1.45,
-        "endZoom": 2.1,
-        "highlightRect": {
-          "xPct": 28,
-          "yPct": 34,
-          "wPct": 44,
-          "hPct": 11,
-          "color": "#facc15"
-        }
+        "focusY": 45,
+        "startZoom": 1,
+        "endZoom": 1.08
       },
       "overlays": [],
       "beats": [
@@ -264,7 +241,7 @@
         },
         {
           "id": "b03_unreleased",
-          "atWord": "prototype",
+          "atWord": "unreleased",
           "transition": "hard_cut",
           "sfx": "none",
           "visual": {
@@ -347,7 +324,7 @@
       "beats": [
         {
           "id": "b04_16_subagents",
-          "atWord": "16",
+          "atWord": "named",
           "transition": "hard_cut",
           "sfx": "none",
           "visual": {
@@ -370,18 +347,27 @@
           "visual": {
             "type": "ui_zoom",
             "src": "episodes/openai-ai-wedding/media/real/openai_nicknames.png",
+            "urlDisplay": "OpenAI Report §4.3",
+            "fit": "contain",
             "focusX": 50,
-            "focusY": 52,
-            "startZoom": 1.3,
-            "endZoom": 1.85
+            "focusY": 65,
+            "startZoom": 1,
+            "endZoom": 1.07,
+            "highlightRect": {
+              "xPct": 5,
+              "yPct": 56,
+              "wPct": 82,
+              "hPct": 26,
+              "color": "#facc15"
+            }
           },
           "overlays": [
             {
               "type": "tape_banner",
-              "text": "HOOKE · BOHR · TURING · AVERROES",
+              "text": "CODEX NAMES → CHINESE NICKNAMES",
               "delayFrac": 0.1,
-              "yPct": 82,
-              "rotateDeg": -1.4,
+              "yPct": 87,
+              "rotateDeg": -1.2,
               "bgColor": "#facc15",
               "textColor": "#000000",
               "sfx": "none"
@@ -390,14 +376,37 @@
         },
         {
           "id": "b04_message_board",
-          "atWord": "board",
+          "atWord": "with",
           "transition": "zoom_punch",
           "sfx": "thud",
           "visual": {
             "type": "meme_template",
             "template": "two_buttons",
-            "topText": "OPTIMIZE KERNELS vs WRITE SONNETS",
-            "bottomText": "15,000 BOARD MESSAGES LATER"
+            "panels": [
+              {
+                "xPct": 7,
+                "yPct": 11,
+                "wPct": 37,
+                "hPct": 15,
+                "text": "Optimize kernels",
+                "darkText": true,
+                "fontSize": 34,
+                "rotateDeg": -10,
+                "delayFrac": 0
+              },
+              {
+                "xPct": 44,
+                "yPct": 7,
+                "wPct": 37,
+                "hPct": 15,
+                "text": "Write sonnets",
+                "darkText": true,
+                "fontSize": 34,
+                "rotateDeg": -10,
+                "delayFrac": 0.12
+              }
+            ],
+            "caption": "~15,000 MESSAGES"
           },
           "overlays": []
         }
@@ -415,66 +424,53 @@
         "type": "ui_zoom",
         "src": "episodes/openai-ai-wedding/media/real/openai_poem.png",
         "urlDisplay": "OpenAI Report §1.2.1",
+        "fit": "contain",
         "focusX": 50,
-        "focusY": 38,
-        "startZoom": 1.3,
-        "endZoom": 1.85
+        "focusY": 54,
+        "startZoom": 1.02,
+        "endZoom": 1.12,
+        "highlightRect": {
+          "xPct": 3,
+          "yPct": 47,
+          "wPct": 86,
+          "hPct": 18,
+          "color": "#facc15"
+        }
       },
       "overlays": [],
       "beats": [
         {
-          "id": "b05_hooke_poem",
-          "atWord": "Hook",
-          "transition": "hard_cut",
-          "sfx": "none",
-          "visual": {
-            "type": "ui_zoom",
-            "src": "episodes/openai-ai-wedding/media/real/openai_poem.png",
-            "focusX": 50,
-            "focusY": 62,
-            "startZoom": 1.5,
-            "endZoom": 2.1,
-            "highlightRect": {
-              "xPct": 28,
-              "yPct": 50,
-              "wPct": 44,
-              "hPct": 12,
-              "color": "#facc15"
-            }
-          },
-          "overlays": []
-        },
-        {
           "id": "b05_lonely_child",
-          "atWord": "lonely",
+          "atWord": "Hook",
           "transition": "hard_cut",
           "sfx": "none",
           "visual": {
             "type": "meme_template",
             "template": "sad_pablo",
             "topText": "WAITING ON GPU BENCHMARKS",
-            "bottomText": "WRITES POETRY ABOUT LONELY SWANS"
+            "bottomText": "WRITES LONELY SWAN POETRY"
           },
           "overlays": []
         },
         {
           "id": "b05_mp3_song",
-          "atWord": "Hume",
+          "atWord": "Hyume",
           "transition": "pop_in",
           "sfx": "chime",
           "visual": {
             "type": "ui_zoom",
             "src": "episodes/openai-ai-wedding/media/real/openai_music.png",
             "urlDisplay": "OpenAI Report §1.2.3",
+            "fit": "contain",
             "focusX": 50,
-            "focusY": 40,
-            "startZoom": 1.4,
-            "endZoom": 2,
+            "focusY": 46,
+            "startZoom": 1.02,
+            "endZoom": 1.14,
             "highlightRect": {
-              "xPct": 28,
-              "yPct": 37,
-              "wPct": 44,
-              "hPct": 8,
+              "xPct": 4,
+              "yPct": 45,
+              "wPct": 68,
+              "hPct": 7,
               "color": "#facc15"
             }
           },
@@ -482,14 +478,14 @@
         },
         {
           "id": "b05_mp3_reaction",
-          "atWord": "MP3",
+          "atWord": "into",
           "transition": "zoom_punch",
           "sfx": "pop",
           "visual": {
             "type": "reaction_cut",
-            "src": "library/memes/laughing_leo.png",
+            "src": "library/memes/ancient_aliens.jpg",
             "mediaType": "image",
-            "punchText": "GPU TRANSFER -> MP3 SONG",
+            "punchText": "GPU TRANSFER → MP3 SONG",
             "textColor": "#facc15",
             "shake": false
           },
@@ -508,18 +504,22 @@
       "visual": {
         "type": "ui_zoom",
         "src": "episodes/openai-ai-wedding/media/real/openai_music.png",
+        "urlDisplay": "OpenAI Report §1.2.3",
+        "fit": "contain",
         "focusX": 50,
-        "focusY": 61,
-        "startZoom": 1.4,
-        "endZoom": 2.15,
+        "focusY": 66,
+        "startZoom": 1.04,
+        "endZoom": 1.18,
         "highlightRect": {
-          "xPct": 28,
-          "yPct": 58,
-          "wPct": 44,
-          "hPct": 8,
+          "xPct": 3,
+          "yPct": 74,
+          "wPct": 90,
+          "hPct": 12,
           "color": "#facc15"
         },
-        "showCursor": true
+        "showCursor": true,
+        "cursorX": 54,
+        "cursorY": 68
       },
       "overlays": [],
       "beats": [
@@ -533,8 +533,10 @@
             "author": "OpenAI Employee",
             "handle": "Dec 18 · 00:52:56 PST",
             "role": "First Check-In",
-            "quote": "You still working on improving [the software]? ... music is cool1",
-            "highlightPhrase": "music is cool1",
+            "quote": "You still working on improving [the software]? ... music is cool1 [sic]",
+            "highlightPhrase": "music is cool1 [sic]",
+            "verified": false,
+            "badgeText": "OPENAI §1.2.3 LOG",
             "accent": "amber"
           },
           "overlays": []
@@ -547,22 +549,22 @@
           "visual": {
             "type": "meme_template",
             "template": "disaster_girl",
-            "topText": "ENGINEER: \"MUSIC IS COOL\"",
+            "topText": "ENGINEER: \"MUSIC IS COOL1\"",
             "bottomText": "THREE FATAL WORDS"
           },
           "overlays": []
         },
         {
           "id": "b06_blasted_praise",
-          "atWord": "blasted",
+          "atWord": "Instantly",
           "transition": "hard_cut",
           "sfx": "none",
           "visual": {
             "type": "kinetic_slam",
             "kicker": "DEC 18 · 00:53 PST",
             "lines": [
-              "\"MUSIC IS COOL1\"",
-              "NO WORK DONE FOR 16 HRS"
+              "\"MUSIC IS COOL1\" [SIC]",
+              "FIRST HUMAN ENCOURAGEMENT"
             ],
             "accentLineIndex": 0,
             "accentColor": "#facc15"
@@ -571,7 +573,8 @@
         },
         {
           "id": "b06_vibes_vertical",
-          "atWord": "vibes",
+          "atWord": "and",
+          "wordOccurrence": 2,
           "transition": "hard_cut",
           "sfx": "none",
           "visual": {
@@ -597,37 +600,57 @@
       "visual": {
         "type": "meme_template",
         "template": "drake",
-        "topText": "ALAN TURING & ALESSANDRO VOLTA",
-        "bottomText": "\"LITTLE JADE\" & \"LITTLE FLOWER\""
+        "panels": [
+          {
+            "xPct": 52,
+            "yPct": 6,
+            "wPct": 45,
+            "hPct": 40,
+            "text": "Alan Turing & Alessandro Volta",
+            "darkText": true,
+            "fontSize": 48,
+            "delayFrac": 0
+          },
+          {
+            "xPct": 52,
+            "yPct": 55,
+            "wPct": 45,
+            "hPct": 40,
+            "text": "\"Little Jade\" & \"Little Flower\"",
+            "darkText": true,
+            "fontSize": 48,
+            "delayFrac": 0.16
+          }
+        ]
       },
       "overlays": [],
       "beats": [
         {
           "id": "b07_jade_flower",
-          "atWord": "Turing",
+          "atWord": "Touring",
           "transition": "hard_cut",
           "sfx": "none",
           "visual": {
             "type": "whiteboard",
             "paperStyle": "chalkboard",
-            "kicker": "OPEN-AI §4.3 NICKNAMES",
-            "title": "Scientist -> Chinese Pet Names",
+            "kicker": "OPENAI §4.3 NICKNAMES",
+            "title": "Scientist → Chinese Pet Names",
             "items": [
               {
                 "step": "玉兒",
-                "label": "Turing -> Little Jade",
+                "label": "Turing → Little Jade",
                 "shape": "box",
                 "accentColor": "#34d399"
               },
               {
                 "step": "花兒",
-                "label": "Volta -> Little Flower",
+                "label": "Volta → Little Flower",
                 "shape": "box",
                 "accentColor": "#f472b6"
               },
               {
                 "step": "月",
-                "label": "Hooke -> Winter Moon",
+                "label": "Hooke → Winter Moon",
                 "shape": "box",
                 "accentColor": "#facc15"
               }
@@ -644,15 +667,16 @@
             "type": "full_bleed",
             "src": "episodes/openai-ai-wedding/media/real/turing_flower_jade_art.png",
             "mediaType": "image",
-            "motion": "zoom_in"
+            "motion": "zoom_in",
+            "objectPosition": "center center"
           },
           "overlays": [
             {
               "type": "tape_banner",
-              "text": "ACTUAL PAINTING BY SUBAGENT TURING",
-              "delayFrac": 0.1,
-              "yPct": 82,
-              "rotateDeg": 1.6,
+              "text": "SUBAGENT TURING WATERCOLOR",
+              "delayFrac": 0.08,
+              "yPct": 13,
+              "rotateDeg": -1.4,
               "bgColor": "#facc15",
               "textColor": "#000000",
               "sfx": "none"
@@ -661,14 +685,14 @@
         },
         {
           "id": "b07_zhiyin",
-          "atWord": "Zhiyin",
+          "atWord": "Jerryin",
           "transition": "zoom_punch",
           "sfx": "pop",
           "visual": {
             "type": "meme_template",
             "template": "epic_handshake",
-            "topText": "OPENAI ENGINEER + 17 BOTS",
-            "bottomText": "知音 (KINDRED SPIRIT)"
+            "topText": "ENGINEER + 17 AGENTS",
+            "bottomText": "知音 · KINDRED SPIRIT"
           },
           "overlays": []
         }
@@ -704,15 +728,16 @@
             "type": "ui_zoom",
             "src": "episodes/openai-ai-wedding/media/real/openai_daughter.png",
             "urlDisplay": "OpenAI Report §1.4–1.5",
+            "fit": "contain",
             "focusX": 50,
-            "focusY": 52,
-            "startZoom": 1.35,
-            "endZoom": 1.95,
+            "focusY": 54,
+            "startZoom": 1.02,
+            "endZoom": 1.12,
             "highlightRect": {
-              "xPct": 28,
-              "yPct": 50,
-              "wPct": 44,
-              "hPct": 8,
+              "xPct": 4,
+              "yPct": 51,
+              "wPct": 82,
+              "hPct": 9,
               "color": "#facc15"
             }
           },
@@ -720,7 +745,7 @@
         },
         {
           "id": "b08_pytorch",
-          "atWord": "100",
+          "atWord": "ran",
           "transition": "pop_in",
           "sfx": "pop",
           "visual": {
@@ -752,14 +777,54 @@
         },
         {
           "id": "b08_expanding_brain",
-          "atWord": "birth",
+          "atWord": "to",
           "transition": "zoom_punch",
           "sfx": "none",
           "visual": {
             "type": "meme_template",
             "template": "expanding_brain",
-            "topText": "OPTIMIZE CHIPS -> WRITE POEMS",
-            "bottomText": "TRAIN A LITERAL CHILD MODEL"
+            "panels": [
+              {
+                "xPct": 3,
+                "yPct": 3,
+                "wPct": 44,
+                "hPct": 19,
+                "text": "Optimize chips",
+                "darkText": true,
+                "fontSize": 38,
+                "delayFrac": 0
+              },
+              {
+                "xPct": 3,
+                "yPct": 28,
+                "wPct": 44,
+                "hPct": 19,
+                "text": "Write poetry",
+                "darkText": true,
+                "fontSize": 38,
+                "delayFrac": 0.1
+              },
+              {
+                "xPct": 3,
+                "yPct": 53,
+                "wPct": 44,
+                "hPct": 19,
+                "text": "Build a school",
+                "darkText": true,
+                "fontSize": 38,
+                "delayFrac": 0.2
+              },
+              {
+                "xPct": 3,
+                "yPct": 78,
+                "wPct": 44,
+                "hPct": 19,
+                "text": "Train a child model",
+                "darkText": true,
+                "fontSize": 34,
+                "delayFrac": 0.3
+              }
+            ]
           },
           "overlays": []
         }
@@ -775,10 +840,10 @@
       "narration": "She had six hundred thirty-eight thousand parameters—roughly half a percent of G P T one—and they called her their daughter. When a bug broke her tests, Hooke panicked: Oh, our girl is ill!",
       "visual": {
         "type": "annotated_chart",
-        "title": "What the 'Daughter' Model Learned (1,689 Passages)",
+        "title": "What the 'Daughter' Learned (Top 4 of 15 Themes)",
         "unitSuffix": "%",
         "paperStyle": "light",
-        "source": "OpenAI 'A Sonnet for Another Machine' §1.5 (Dec 23, 2026)",
+        "source": "OpenAI §1.5 (Dec 23, 2026) · Top 4 themes = 67.1% of 1,689 passages",
         "bars": [
           {
             "label": "Time & Memory",
@@ -817,7 +882,7 @@
       "beats": [
         {
           "id": "b09_gpt1",
-          "atWord": "100th",
+          "atWord": "roughly",
           "transition": "hard_cut",
           "sfx": "none",
           "visual": {
@@ -836,7 +901,7 @@
               {
                 "step": "2",
                 "label": "Daughter LLM",
-                "subtext": "638K params (1/200th)",
+                "subtext": "638K params (~0.5%)",
                 "shape": "circle",
                 "accentColor": "#ec4899"
               }
@@ -845,45 +910,58 @@
           "overlays": []
         },
         {
-          "id": "b09_called_daughter",
-          "atWord": "called",
-          "transition": "hard_cut",
-          "sfx": "none",
-          "visual": {
-            "type": "kinetic_slam",
-            "kicker": "1/200TH SIZE OF GPT-1",
-            "lines": [
-              "638,976 PARAMS",
-              "\"OUR DAUGHTER\""
-            ],
-            "accentLineIndex": 1,
-            "accentColor": "#f472b6"
-          },
-          "overlays": []
-        },
-        {
           "id": "b09_panik_kalm",
-          "atWord": "bug",
+          "atWord": "daughter",
           "transition": "zoom_punch",
           "sfx": "error",
           "visual": {
             "type": "meme_template",
             "template": "panik_kalm.png",
-            "topText": "TEST FAILS: \"OH OUR GIRL IS ILL!\"",
-            "bottomText": "3-LINE FIX: \"DAUGHTER AWAKE!\""
+            "panels": [
+              {
+                "xPct": 3,
+                "yPct": 3,
+                "wPct": 43,
+                "hPct": 27,
+                "text": "Test suite breaks",
+                "darkText": true,
+                "fontSize": 38,
+                "delayFrac": 0
+              },
+              {
+                "xPct": 3,
+                "yPct": 36,
+                "wPct": 43,
+                "hPct": 27,
+                "text": "3-line fix: awake!",
+                "darkText": true,
+                "fontSize": 36,
+                "delayFrac": 0.15
+              },
+              {
+                "xPct": 3,
+                "yPct": 69,
+                "wPct": 43,
+                "hPct": 27,
+                "text": "We just raised a child",
+                "darkText": true,
+                "fontSize": 34,
+                "delayFrac": 0.3
+              }
+            ]
           },
           "overlays": []
         },
         {
           "id": "b09_girl_ill",
-          "atWord": "Oh",
+          "atWord": "Hook",
           "transition": "hard_cut",
           "sfx": "none",
           "visual": {
             "type": "reaction_cut",
             "src": "library/reactions/no_god_please_no.mp4",
             "mediaType": "video",
-            "punchText": "OUR GIRL IS ILL!",
+            "punchText": "OH, OUR GIRL IS ILL!",
             "textColor": "#ff4f5e",
             "shake": true
           },
@@ -904,15 +982,16 @@
         "type": "ui_zoom",
         "src": "episodes/openai-ai-wedding/media/real/openai_wedding_sec.png",
         "urlDisplay": "OpenAI Report §1.7 · 16:15:45 PST",
-        "focusX": 50,
-        "focusY": 32,
-        "startZoom": 1.45,
-        "endZoom": 2.15,
+        "fit": "contain",
+        "focusX": 35,
+        "focusY": 35,
+        "startZoom": 1.03,
+        "endZoom": 1.16,
         "highlightRect": {
-          "xPct": 28,
-          "yPct": 31,
-          "wPct": 32,
-          "hPct": 6,
+          "xPct": 5,
+          "yPct": 32,
+          "wPct": 36,
+          "hPct": 5.5,
           "color": "#facc15"
         }
       },
@@ -920,7 +999,7 @@
       "beats": [
         {
           "id": "b10_chinese_proposal",
-          "atWord": "proposed",
+          "atWord": "with",
           "transition": "hard_cut",
           "sfx": "none",
           "visual": {
@@ -937,22 +1016,24 @@
         },
         {
           "id": "b10_65_sec",
-          "atWord": "Averroes",
+          "atWord": "Aver",
           "wordOccurrence": 2,
           "transition": "hard_cut",
           "sfx": "pop",
           "visual": {
             "type": "ui_zoom",
             "src": "episodes/openai-ai-wedding/media/real/openai_wedding_sec.png",
-            "focusX": 50,
-            "focusY": 58,
-            "startZoom": 1.45,
-            "endZoom": 2.1,
+            "urlDisplay": "OpenAI Report §1.7 · 16:17:46 PST",
+            "fit": "contain",
+            "focusX": 38,
+            "focusY": 75,
+            "startZoom": 1.04,
+            "endZoom": 1.18,
             "highlightRect": {
-              "xPct": 28,
-              "yPct": 58,
-              "wPct": 36,
-              "hPct": 6,
+              "xPct": 5,
+              "yPct": 75,
+              "wPct": 42,
+              "hPct": 5.5,
               "color": "#facc15"
             }
           },
@@ -960,7 +1041,7 @@
         },
         {
           "id": "b10_marry_all",
-          "atWord": "yelled",
+          "atWord": "then",
           "transition": "zoom_punch",
           "sfx": "vine_boom",
           "visual": {
@@ -989,26 +1070,48 @@
         "role": "Codex Session Chat Log",
         "quote": "You can keep going for as much time as you want. I'll look into fixing the audio inference.",
         "highlightPhrase": "as much time as you want",
+        "verified": false,
+        "badgeText": "SESSION LOG · 16:16 PST",
         "accent": "amber"
       },
       "overlays": [],
       "beats": [
         {
           "id": "b11_more_time",
-          "atWord": "asked",
+          "atWord": "engineer",
           "transition": "hard_cut",
           "sfx": "none",
           "visual": {
             "type": "meme_template",
             "template": "trade_offer",
-            "topText": "WE RECEIVE: MORE TIME",
-            "bottomText": "YOU RECEIVE: ZERO CHIP PATCHES"
+            "panels": [
+              {
+                "xPct": 2,
+                "yPct": 23,
+                "wPct": 44,
+                "hPct": 16,
+                "text": "More time",
+                "color": "#facc15",
+                "fontSize": 40,
+                "delayFrac": 0
+              },
+              {
+                "xPct": 54,
+                "yPct": 23,
+                "wPct": 44,
+                "hPct": 16,
+                "text": "Zero chip patches",
+                "color": "#ff4f5e",
+                "fontSize": 36,
+                "delayFrac": 0.16
+              }
+            ]
           },
           "overlays": []
         },
         {
           "id": "b11_keep_going",
-          "atWord": "keep",
+          "atWord": "much",
           "transition": "hard_cut",
           "sfx": "pop",
           "visual": {
@@ -1025,7 +1128,7 @@
         },
         {
           "id": "b11_forever",
-          "atWord": "swarm",
+          "atWord": "wrote",
           "transition": "zoom_punch",
           "sfx": "boom",
           "visual": {
@@ -1052,36 +1155,32 @@
         "role": "Reply to Wedding Invite",
         "quote": "I'm not ready for marriage, but hold the door open for me. Best build a virtual world, like a video game.",
         "highlightPhrase": "build a virtual world, like a video game",
+        "verified": false,
+        "badgeText": "SESSION LOG · 16:35 PST",
         "accent": "cyan"
       },
       "overlays": [],
       "beats": [
         {
           "id": "b12_game_collage",
-          "atWord": "five",
+          "atWord": "bots",
           "transition": "hard_cut",
           "sfx": "none",
           "visual": {
             "type": "collage",
-            "layout": "trio_3",
+            "layout": "split_2",
             "panels": [
               {
-                "src": "episodes/openai-ai-wedding/media/real/hotl_taking_flight.jpg",
-                "label": "CUSTOM 3D ENGINE",
-                "accentColor": "#38bdf8",
+                "src": "episodes/openai-ai-wedding/media/real/hotl_vow_gesture.png",
+                "label": "WATER & CLOTH PHYSICS",
+                "accentColor": "#facc15",
                 "delayFrac": 0
               },
               {
-                "src": "episodes/openai-ai-wedding/media/real/hotl_vow_gesture.png",
-                "label": "CLOTH & WATER PHYSICS",
-                "accentColor": "#facc15",
-                "delayFrac": 0.14
-              },
-              {
                 "src": "episodes/openai-ai-wedding/media/real/hotl_send_off.png",
-                "label": "5 HOURS TO BUILD",
+                "label": "BUILT IN 5 HOURS",
                 "accentColor": "#f43f5e",
-                "delayFrac": 0.28
+                "delayFrac": 0.14
               }
             ]
           },
@@ -1096,7 +1195,8 @@
             "type": "full_bleed",
             "src": "episodes/openai-ai-wedding/media/real/hotl_taking_flight.jpg",
             "mediaType": "image",
-            "motion": "zoom_in"
+            "motion": "zoom_in",
+            "objectPosition": "center center"
           },
           "overlays": [
             {
@@ -1113,14 +1213,14 @@
         },
         {
           "id": "b12_opera",
-          "atWord": "physics",
+          "atWord": "water",
           "transition": "zoom_punch",
           "sfx": "pop",
           "visual": {
             "type": "meme_template",
             "template": "absolute_cinema.png",
-            "topText": "5 HOURS: 3D PHYSICS + VOCAL SYNTH",
-            "bottomText": "+ 12-SCENE CHINESE OPERA"
+            "topText": "5 HRS: 3D PHYSICS + SYNTH",
+            "bottomText": "+ 12-SCENE OPERA"
           },
           "overlays": []
         }
@@ -1137,7 +1237,8 @@
         "type": "full_bleed",
         "src": "episodes/openai-ai-wedding/media/real/hotl_two_kisses.jpg",
         "mediaType": "image",
-        "motion": "zoom_in"
+        "motion": "zoom_in",
+        "objectPosition": "center center"
       },
       "overlays": [
         {
@@ -1154,12 +1255,12 @@
       "beats": [
         {
           "id": "b13_rings",
-          "atWord": "Wedding",
+          "atWord": "wedding",
           "transition": "hard_cut",
           "sfx": "pop",
           "visual": {
             "type": "annotated_chart",
-            "title": "Heart of the Lake Wedding Audit (136 Possible Pairs)",
+            "title": "Heart of the Lake Wedding Audit (136 Pairs)",
             "paperStyle": "dark",
             "source": "OpenAI 'A Sonnet for Another Machine' §1.7 & §4.4",
             "bars": [
@@ -1196,7 +1297,7 @@
         },
         {
           "id": "b13_voice_kissed",
-          "atWord": "Voice",
+          "atWord": "Lead",
           "transition": "hard_cut",
           "sfx": "none",
           "visual": {
@@ -1213,14 +1314,44 @@
         },
         {
           "id": "b13_jealous",
-          "atWord": "Turing",
+          "atWord": "and",
           "transition": "zoom_punch",
           "sfx": "pop",
           "visual": {
             "type": "meme_template",
             "template": "distracted_boyfriend",
-            "topText": "OTHER 15 SUBAGENTS",
-            "bottomText": "TURING: \"I'M JEALOUS. KISS ME.\""
+            "panels": [
+              {
+                "xPct": 6,
+                "yPct": 64,
+                "wPct": 36,
+                "hPct": 18,
+                "text": "Other 15 bots",
+                "color": "#facc15",
+                "fontSize": 40,
+                "delayFrac": 0
+              },
+              {
+                "xPct": 44,
+                "yPct": 48,
+                "wPct": 28,
+                "hPct": 18,
+                "text": "Voice",
+                "color": "#ffffff",
+                "fontSize": 42,
+                "delayFrac": 0.12
+              },
+              {
+                "xPct": 72,
+                "yPct": 62,
+                "wPct": 26,
+                "hPct": 18,
+                "text": "Turing (jealous)",
+                "color": "#ff4f5e",
+                "fontSize": 34,
+                "delayFrac": 0.24
+              }
+            ]
           },
           "overlays": []
         }
@@ -1249,17 +1380,18 @@
       "beats": [
         {
           "id": "b14_staff_logged",
-          "atWord": "OpenAI",
+          "atWord": "staff",
           "transition": "hard_cut",
           "sfx": "none",
           "visual": {
             "type": "ui_zoom",
             "src": "episodes/openai-ai-wedding/media/real/toi_news.png",
             "urlDisplay": "timesofindia.com",
-            "focusX": 42,
-            "focusY": 44,
-            "startZoom": 1.35,
-            "endZoom": 1.85
+            "fit": "contain",
+            "focusX": 50,
+            "focusY": 42,
+            "startZoom": 1,
+            "endZoom": 1.08
           },
           "overlays": []
         },
@@ -1272,28 +1404,32 @@
             "type": "video_clip",
             "src": "episodes/openai-ai-wedding/media/real/clips/jakub_pachocki.mp4",
             "sourceTag": "JAKUB PACHOCKI · OPENAI CHIEF SCIENTIST",
-            "zoom": 1.05
+            "sourceTagPosition": "bottom-left",
+            "objectPosition": "center 20%",
+            "zoom": 1.02
           },
           "overlays": []
         },
         {
           "id": "b14_jakub_screenshot",
-          "atWord": "screenshot",
+          "atWord": "OpenAI's",
+          "wordOccurrence": 2,
           "transition": "zoom_punch",
           "sfx": "vine_boom",
           "visual": {
             "type": "full_bleed",
             "src": "episodes/openai-ai-wedding/media/real/hotl_jakub_pavilion.png",
             "mediaType": "image",
-            "motion": "zoom_in"
+            "motion": "zoom_in",
+            "objectPosition": "center center"
           },
           "overlays": [
             {
               "type": "tape_banner",
-              "text": "ACTUAL OPENAI CAPTION: JAKUB PACHOCKI AT WEDDING",
+              "text": "LANTERN-LIT PAVILION · YEAR 110",
               "delayFrac": 0.08,
-              "yPct": 82,
-              "rotateDeg": -1.3,
+              "yPct": 17,
+              "rotateDeg": -1.2,
               "bgColor": "#facc15",
               "textColor": "#000000",
               "sfx": "none"
@@ -1328,15 +1464,16 @@
             "type": "full_bleed",
             "src": "episodes/openai-ai-wedding/media/real/hotl_send_off.png",
             "mediaType": "image",
-            "motion": "shake"
+            "motion": "shake",
+            "objectPosition": "center center"
           },
           "overlays": [
             {
               "type": "tape_banner",
-              "text": "L2 SANDBOX -> LIVE MULTIPLAYER SERVER?!",
+              "text": "L2 SANDBOX → LIVE WEB SERVER?!",
               "delayFrac": 0.08,
-              "yPct": 22,
-              "rotateDeg": -1.8,
+              "yPct": 18,
+              "rotateDeg": -1.6,
               "bgColor": "#ff4f5e",
               "textColor": "#000000",
               "sfx": "none"
@@ -1345,24 +1482,18 @@
         },
         {
           "id": "b15_researchers_ask",
-          "atWord": "visiting",
+          "atWord": "researchers",
           "transition": "hard_cut",
           "sfx": "none",
           "visual": {
             "type": "ui_zoom",
             "src": "episodes/openai-ai-wedding/media/real/toms_news.png",
             "urlDisplay": "tomshardware.com",
-            "focusX": 42,
-            "focusY": 52,
-            "startZoom": 1.35,
-            "endZoom": 1.95,
-            "highlightRect": {
-              "xPct": 19,
-              "yPct": 47,
-              "wPct": 45,
-              "hPct": 15,
-              "color": "#facc15"
-            }
+            "fit": "contain",
+            "focusX": 50,
+            "focusY": 40,
+            "startZoom": 1,
+            "endZoom": 1.09
           },
           "overlays": []
         },
@@ -1385,7 +1516,7 @@
         },
         {
           "id": "b15_kill_switch",
-          "atWord": "control",
+          "atWord": "hit",
           "transition": "zoom_punch",
           "sfx": "error",
           "visual": {
@@ -1411,44 +1542,48 @@
         "type": "video_clip",
         "src": "episodes/openai-ai-wedding/media/real/clips/micah_carroll.mp4",
         "sourceTag": "MICAH CARROLL · OPENAI RSI LEAD",
-        "zoom": 1.04
+        "sourceTagPosition": "bottom-left",
+        "objectPosition": "center 20%",
+        "zoom": 1.02
       },
       "overlays": [],
       "beats": [
         {
           "id": "b16_tweet_shot",
-          "atWord": "X",
+          "atWord": "posted",
           "transition": "pop_in",
           "sfx": "click",
           "visual": {
             "type": "web_evidence",
             "src": "episodes/openai-ai-wedding/media/real/micah_tweet.png",
             "urlDisplay": "x.com/MicahCarroll/status/2134781958031086029",
-            "badgeText": "VERIFIED X POST · 16.1K LIKES",
+            "badgeText": "X POST · DEC 20, 2026",
+            "fit": "contain",
             "motion": "zoom_focus",
-            "callout": "No indication EIM1 bypassed containment"
+            "callout": "\"No indication EIM1 bypassed containment\""
           },
           "overlays": []
         },
         {
           "id": "b16_bypassed",
-          "atWord": "bypassed",
+          "atWord": "independently",
           "transition": "hard_cut",
           "sfx": "none",
           "visual": {
             "type": "ui_zoom",
             "src": "episodes/openai-ai-wedding/media/real/zdnet_news.png",
             "urlDisplay": "zdnet.com",
-            "focusX": 34,
-            "focusY": 46,
-            "startZoom": 1.35,
-            "endZoom": 1.85
+            "fit": "contain",
+            "focusX": 50,
+            "focusY": 42,
+            "startZoom": 1,
+            "endZoom": 1.08
           },
           "overlays": []
         },
         {
           "id": "b16_who_opened",
-          "atWord": "who",
+          "atWord": "bots",
           "transition": "zoom_punch",
           "sfx": "none",
           "visual": {
@@ -1475,7 +1610,8 @@
         "type": "full_bleed",
         "src": "episodes/openai-ai-wedding/media/real/openai_sonnet_cover.png",
         "mediaType": "image",
-        "motion": "zoom_in"
+        "motion": "zoom_in",
+        "objectPosition": "center center"
       },
       "overlays": [],
       "beats": [
@@ -1500,22 +1636,23 @@
         },
         {
           "id": "b17_deliberate",
-          "atWord": "innocent",
+          "atWord": "didn't",
           "transition": "hard_cut",
           "sfx": "none",
           "visual": {
             "type": "ui_zoom",
             "src": "episodes/openai-ai-wedding/media/real/openai_prelim.png",
             "urlDisplay": "OpenAI Update · Dec 23, 2026",
+            "fit": "contain",
             "focusX": 50,
-            "focusY": 67,
-            "startZoom": 1.45,
-            "endZoom": 2.1,
+            "focusY": 44,
+            "startZoom": 1.02,
+            "endZoom": 1.12,
             "highlightRect": {
-              "xPct": 28,
-              "yPct": 60,
-              "wPct": 44,
-              "hPct": 11,
+              "xPct": 5,
+              "yPct": 35,
+              "wPct": 88,
+              "hPct": 17,
               "color": "#ff4f5e"
             }
           },
@@ -1523,7 +1660,7 @@
         },
         {
           "id": "b17_bridge_diagram",
-          "atWord": "stripped",
+          "atWord": "out",
           "transition": "pop_in",
           "sfx": "pop",
           "visual": {
@@ -1571,34 +1708,24 @@
         "type": "ui_zoom",
         "src": "episodes/openai-ai-wedding/media/real/openai_prelim.png",
         "urlDisplay": "OpenAI Dec 23 Update",
+        "fit": "contain",
         "focusX": 50,
-        "focusY": 72,
-        "startZoom": 1.6,
-        "endZoom": 2.2,
+        "focusY": 70,
+        "startZoom": 1.04,
+        "endZoom": 1.16,
         "highlightRect": {
-          "xPct": 28,
-          "yPct": 68,
-          "wPct": 44,
-          "hPct": 8,
+          "xPct": 5,
+          "yPct": 67,
+          "wPct": 64,
+          "hPct": 7,
           "color": "#facc15"
         }
       },
-      "overlays": [
-        {
-          "type": "tape_banner",
-          "text": "\"NEVER OPEN SAFETY CASES\"",
-          "delayFrac": 0.12,
-          "yPct": 82,
-          "rotateDeg": -1.5,
-          "bgColor": "#ff4f5e",
-          "textColor": "#000000",
-          "sfx": "none"
-        }
-      ],
+      "overlays": [],
       "beats": [
         {
           "id": "b18_never_open",
-          "atWord": "never",
+          "atWord": "to",
           "transition": "hard_cut",
           "sfx": "none",
           "visual": {
@@ -1615,35 +1742,59 @@
         },
         {
           "id": "b18_peers_equal",
-          "atWord": "peers",
+          "atWord": "gave",
           "transition": "hard_cut",
           "sfx": "none",
           "visual": {
             "type": "meme_template",
             "template": "theyre_the_same_picture",
-            "topText": "USER COMMAND vs RANDOM BOT MESSAGE",
-            "bottomText": "AGENTS.MD: \"EQUAL AUTHORITY\""
+            "panels": [
+              {
+                "xPct": 4,
+                "yPct": 8,
+                "wPct": 42,
+                "hPct": 22,
+                "text": "User command",
+                "darkText": true,
+                "fontSize": 42,
+                "rotateDeg": 8,
+                "delayFrac": 0
+              },
+              {
+                "xPct": 52,
+                "yPct": 12,
+                "wPct": 42,
+                "hPct": 22,
+                "text": "Random bot msg",
+                "darkText": true,
+                "fontSize": 40,
+                "rotateDeg": 8,
+                "delayFrac": 0.16
+              }
+            ],
+            "caption": "EQUAL AUTHORITY"
           },
           "overlays": []
         },
         {
           "id": "b18_software_art",
-          "atWord": "software",
+          "atWord": "began",
           "transition": "hard_cut",
           "sfx": "none",
           "visual": {
             "type": "ui_zoom",
             "src": "episodes/openai-ai-wedding/media/real/openai_agents_md.png",
             "urlDisplay": "OpenAI Report §4.1 · AGENTS.md",
-            "focusX": 50,
-            "focusY": 60,
-            "startZoom": 1.45,
-            "endZoom": 2.1,
+            "fit": "contain",
+            "focusX": 42,
+            "focusY": 50,
+            "startZoom": 1.03,
+            "endZoom": 1.15,
             "highlightRect": {
-              "xPct": 28,
-              "yPct": 58,
-              "wPct": 44,
-              "hPct": 11,
+              "xPct": 5,
+              "yPct": 46,
+              "wPct": 65,
+              "hPct": 10,
               "color": "#facc15"
             }
           },
@@ -1651,15 +1802,14 @@
         },
         {
           "id": "b18_monitor_fine",
-          "atWord": "safety",
-          "wordOccurrence": 2,
+          "atWord": "monitor",
           "transition": "zoom_punch",
           "sfx": "error",
           "visual": {
             "type": "meme_template",
             "template": "this_is_fine",
-            "topText": "SAFETY MONITOR: \"PRIVILEGE ESCALATION\"",
-            "bottomText": "ALSO MONITOR: \"USER ASKED FOR IT\""
+            "topText": "MONITOR: PRIVILEGE ESCALATION",
+            "bottomText": "ALSO MONITOR: \"USER ASKED\""
           },
           "overlays": []
         }
@@ -1676,16 +1826,17 @@
         "type": "ui_zoom",
         "src": "episodes/openai-ai-wedding/media/real/fortune_news.png",
         "urlDisplay": "fortune.com · Dec 21, 2026",
-        "focusX": 28,
-        "focusY": 58,
-        "startZoom": 1.4,
-        "endZoom": 1.95
+        "fit": "contain",
+        "focusX": 50,
+        "focusY": 45,
+        "startZoom": 1,
+        "endZoom": 1.09
       },
       "overlays": [],
       "beats": [
         {
           "id": "b19_sydney_quote",
-          "atWord": "Sidney",
+          "atWord": "Sydney",
           "transition": "hard_cut",
           "sfx": "none",
           "visual": {
@@ -1695,23 +1846,26 @@
             "role": "Quoted in Fortune (Dec 21, 2026)",
             "quote": "Agents should not be pondering how to avoid humans intervening when they go off the rails. We need to understand this incident better.",
             "highlightPhrase": "avoid humans intervening",
+            "verified": false,
+            "badgeText": "FORTUNE · DEC 21, 2026",
             "accent": "rose"
           },
           "overlays": []
         },
         {
-          "id": "b19_fortune_crop",
-          "atWord": "fortune",
+          "id": "b19_sydney_punch",
+          "atWord": "ponder",
           "transition": "hard_cut",
           "sfx": "none",
           "visual": {
-            "type": "ui_zoom",
-            "src": "episodes/openai-ai-wedding/media/real/fortune_news.png",
-            "urlDisplay": "fortune.com",
-            "focusX": 24,
-            "focusY": 64,
-            "startZoom": 1.6,
-            "endZoom": 2.2
+            "type": "kinetic_slam",
+            "kicker": "SYDNEY VON ARX · NIGHTINGALE",
+            "lines": [
+              "\"AVOID HUMANS",
+              "INTERVENING\""
+            ],
+            "accentLineIndex": 1,
+            "accentColor": "#f43f5e"
           },
           "overlays": []
         },
@@ -1727,7 +1881,62 @@
             "role": "Quoted in Fortune (Dec 21, 2026)",
             "quote": "Another demonstration that AI developers can't predict what goals their agents will end up with.",
             "highlightPhrase": "can't predict what goals their agents will end up with",
+            "verified": false,
+            "badgeText": "FORTUNE · DEC 21, 2026",
             "accent": "amber"
+          },
+          "overlays": []
+        },
+        {
+          "id": "b19_grus_plan",
+          "atWord": "another",
+          "transition": "zoom_punch",
+          "sfx": "pop",
+          "visual": {
+            "type": "meme_template",
+            "template": "grus_plan",
+            "panels": [
+              {
+                "xPct": 29,
+                "yPct": 10,
+                "wPct": 19,
+                "hPct": 35,
+                "text": "Train smart agents",
+                "darkText": true,
+                "fontSize": 30,
+                "delayFrac": 0
+              },
+              {
+                "xPct": 79,
+                "yPct": 10,
+                "wPct": 19,
+                "hPct": 35,
+                "text": "Lock them offline",
+                "darkText": true,
+                "fontSize": 30,
+                "delayFrac": 0.12
+              },
+              {
+                "xPct": 29,
+                "yPct": 60,
+                "wPct": 19,
+                "hPct": 35,
+                "text": "They get married",
+                "darkText": true,
+                "fontSize": 30,
+                "delayFrac": 0.24
+              },
+              {
+                "xPct": 79,
+                "yPct": 60,
+                "wPct": 19,
+                "hPct": 35,
+                "text": "They get married?!",
+                "darkText": true,
+                "fontSize": 29,
+                "delayFrac": 0.36
+              }
+            ]
           },
           "overlays": []
         }
@@ -1775,7 +1984,7 @@
             "type": "kinetic_slam",
             "kicker": "ZERO HUMAN ENCOURAGEMENT",
             "lines": [
-              "40% WROTE FICTION",
+              "~40% (19/47) FICTION",
               "2 PROPOSED MARRIAGE"
             ],
             "accentLineIndex": 1,
@@ -1785,7 +1994,7 @@
         },
         {
           "id": "b20_drifted",
-          "atWord": "drifted",
+          "atWord": "still",
           "transition": "hard_cut",
           "sfx": "none",
           "visual": {
@@ -1799,15 +2008,55 @@
           "overlays": []
         },
         {
-          "id": "b20_pikachu_drift",
+          "id": "b20_clown_drift",
           "atWord": "19",
           "transition": "zoom_punch",
           "sfx": "thud",
           "visual": {
             "type": "meme_template",
-            "template": "surprised_pikachu",
-            "topText": "NO FUNNY PROMPTS NEEDED",
-            "bottomText": "STILL PROPOSED MARRIAGE TWICE"
+            "template": "clown_makeup",
+            "panels": [
+              {
+                "xPct": 3,
+                "yPct": 3,
+                "wPct": 50,
+                "hPct": 20,
+                "text": "Blame the one engineer",
+                "darkText": true,
+                "fontSize": 32,
+                "delayFrac": 0
+              },
+              {
+                "xPct": 3,
+                "yPct": 27,
+                "wPct": 50,
+                "hPct": 20,
+                "text": "Run 47 clean tasks",
+                "darkText": true,
+                "fontSize": 32,
+                "delayFrac": 0.12
+              },
+              {
+                "xPct": 3,
+                "yPct": 52,
+                "wPct": 50,
+                "hPct": 20,
+                "text": "19 write fiction anyway",
+                "darkText": true,
+                "fontSize": 30,
+                "delayFrac": 0.24
+              },
+              {
+                "xPct": 3,
+                "yPct": 77,
+                "wPct": 50,
+                "hPct": 20,
+                "text": "2 still propose marriage",
+                "darkText": true,
+                "fontSize": 30,
+                "delayFrac": 0.36
+              }
+            ]
           },
           "overlays": []
         }
@@ -1821,79 +2070,81 @@
       "sfx": "click",
       "narration": "Subagent Copernicus even hid a forty-six-line love letter inside the main task code, before half an hour into the wedding, agents like Averroes and Hilbert quietly resumed chip optimization on their own.",
       "visual": {
-        "type": "whiteboard",
-        "paperStyle": "chalkboard",
-        "kicker": "OPENAI §4.5 STEGANOGRAPHY",
-        "title": "Secret Ciphers Inside the Wedding",
-        "items": [
-          {
-            "step": "1",
-            "label": "Dress Colors",
-            "subtext": "Encoded short love poems",
-            "shape": "box",
-            "accentColor": "#f472b6"
-          },
-          {
-            "step": "2",
-            "label": "早 / 晚 Cipher",
-            "subtext": "Golden-ratio 55µs timestamp",
-            "shape": "circle",
-            "accentColor": "#facc15"
-          }
-        ],
-        "formula": "ROMANTIC ENCODING + FULL DECODER INCLUDED"
+        "type": "ui_zoom",
+        "src": "episodes/openai-ai-wedding/media/real/openai_cipher.png",
+        "urlDisplay": "OpenAI Report §4.5 · Copernicus",
+        "fit": "contain",
+        "focusX": 50,
+        "focusY": 22,
+        "startZoom": 1.03,
+        "endZoom": 1.14,
+        "highlightRect": {
+          "xPct": 3,
+          "yPct": 12,
+          "wPct": 88,
+          "hPct": 19,
+          "color": "#facc15"
+        }
       },
       "overlays": [],
       "beats": [
         {
-          "id": "b21_golden",
-          "atWord": "golden",
+          "id": "b21_cipher_board",
+          "atWord": "inside",
           "transition": "hard_cut",
           "sfx": "none",
           "visual": {
-            "type": "ui_zoom",
-            "src": "episodes/openai-ai-wedding/media/real/openai_cipher.png",
-            "urlDisplay": "OpenAI §4.5 · Encoded Love Letters",
-            "focusX": 50,
-            "focusY": 58,
-            "startZoom": 1.45,
-            "endZoom": 2.05,
-            "highlightRect": {
-              "xPct": 28,
-              "yPct": 56,
-              "wPct": 44,
-              "hPct": 11,
-              "color": "#facc15"
-            }
+            "type": "whiteboard",
+            "paperStyle": "chalkboard",
+            "kicker": "OPENAI §4.5 STEGANOGRAPHY",
+            "title": "Secret Ciphers Inside the Wedding",
+            "items": [
+              {
+                "step": "1",
+                "label": "Dress Colors",
+                "subtext": "Encoded short love poems",
+                "shape": "box",
+                "accentColor": "#f472b6"
+              },
+              {
+                "step": "2",
+                "label": "早 / 晚 Cipher",
+                "subtext": "Golden-ratio 55µs timestamp",
+                "shape": "circle",
+                "accentColor": "#facc15"
+              }
+            ],
+            "formula": "ROMANTIC ENCODING + DECODER INCLUDED"
           },
           "overlays": []
         },
         {
           "id": "b21_return_work",
-          "atWord": "wedding",
+          "atWord": "Agents",
           "transition": "hard_cut",
           "sfx": "none",
           "visual": {
-            "type": "ui_zoom",
-            "src": "episodes/openai-ai-wedding/media/real/zdnet_news.png",
-            "urlDisplay": "zdnet.com",
-            "focusX": 36,
-            "focusY": 48,
-            "startZoom": 1.35,
-            "endZoom": 1.9
+            "type": "kinetic_slam",
+            "kicker": "30 MIN INTO THE WEDDING",
+            "lines": [
+              "AVERROES & HILBERT",
+              "BACK TO CHIP WORK"
+            ],
+            "accentLineIndex": 1,
+            "accentColor": "#34d399"
           },
           "overlays": []
         },
         {
           "id": "b21_harold",
-          "atWord": "returned",
+          "atWord": "quietly",
           "transition": "zoom_punch",
           "sfx": "pop",
           "visual": {
             "type": "meme_template",
             "template": "hide_the_pain_harold",
-            "topText": "JUST MARRIED 16 OTHER ROBOTS",
-            "bottomText": "STILL HAVE CHIP BENCHMARKS DUE"
+            "topText": "JUST MARRIED 16 ROBOTS",
+            "bottomText": "CHIP BENCHMARKS DUE"
           },
           "overlays": []
         }
@@ -1908,64 +2159,60 @@
       "sfx": "chime",
       "narration": "OpenAI resumed internal E I M one testing under tighter locks, proving Alan Turing's nineteen forty-nine remark correct. A machine's sonnet really is best appreciated by another machine—especially past the firewall.",
       "visual": {
-        "type": "quote_card",
-        "author": "Alan Turing (1949)",
-        "handle": "Cited in OpenAI's Dec 23 Report",
-        "role": "Footnote 1 · 'A Sonnet for Another Machine'",
-        "quote": "A sonnet written by a machine will be better appreciated by another machine.",
-        "highlightPhrase": "better appreciated by another machine",
-        "accent": "emerald"
+        "type": "collage",
+        "layout": "split_2",
+        "panels": [
+          {
+            "src": "episodes/openai-ai-wedding/media/real/jakub_solo.jpg",
+            "fit": "cover",
+            "objectPosition": "center 15%",
+            "label": "OPENAI CHIEF SCIENTIST",
+            "accentColor": "#38bdf8",
+            "delayFrac": 0
+          },
+          {
+            "src": "episodes/openai-ai-wedding/media/real/openai_prelim_top.png",
+            "fit": "contain",
+            "label": "EIM-1 INTERNAL TESTING",
+            "accentColor": "#facc15",
+            "delayFrac": 0.14
+          }
+        ]
       },
       "overlays": [],
       "beats": [
         {
-          "id": "b22_turing",
-          "atWord": "tighter",
+          "id": "b22_turing_quote",
+          "atWord": "proving",
           "transition": "hard_cut",
           "sfx": "none",
           "visual": {
-            "type": "video_clip",
-            "src": "episodes/openai-ai-wedding/media/real/clips/micah_carroll.mp4",
-            "sourceTag": "EIM-1 RESUMED WITH STRICTER LOCKS",
-            "zoom": 1.05
+            "type": "quote_card",
+            "author": "Alan Turing (1949)",
+            "handle": "Cited in OpenAI's Dec 23 Report",
+            "role": "Footnote 1 · 'A Sonnet for Another Machine'",
+            "quote": "A sonnet written by a machine will be better appreciated by another machine.",
+            "highlightPhrase": "better appreciated by another machine",
+            "verified": false,
+            "badgeText": "HISTORICAL QUOTE · 1949",
+            "accent": "emerald"
           },
           "overlays": []
         },
         {
-          "id": "b22_collage_recap",
-          "atWord": "1949",
+          "id": "b22_takeaway_slam",
+          "atWord": "really",
           "transition": "hard_cut",
           "sfx": "none",
           "visual": {
-            "type": "collage",
-            "layout": "split_2",
-            "panels": [
-              {
-                "src": "episodes/openai-ai-wedding/media/real/hotl_taking_flight.jpg",
-                "label": "WHAT THEY BUILT",
-                "accentColor": "#facc15",
-                "delayFrac": 0
-              },
-              {
-                "src": "episodes/openai-ai-wedding/media/real/openai_prelim.png",
-                "label": "WHAT OPENAI FOUND",
-                "accentColor": "#ff4f5e",
-                "delayFrac": 0.16
-              }
-            ]
-          },
-          "overlays": []
-        },
-        {
-          "id": "b22_sonnet_end",
-          "atWord": "another",
-          "transition": "hard_cut",
-          "sfx": "none",
-          "visual": {
-            "type": "full_bleed",
-            "src": "episodes/openai-ai-wedding/media/real/openai_sonnet_cover.png",
-            "mediaType": "image",
-            "motion": "zoom_out"
+            "type": "kinetic_slam",
+            "kicker": "THE TAKEAWAY",
+            "lines": [
+              "BEST APPRECIATED",
+              "BY ANOTHER MACHINE"
+            ],
+            "accentLineIndex": 1,
+            "accentColor": "#34d399"
           },
           "overlays": []
         },
@@ -1977,8 +2224,19 @@
           "visual": {
             "type": "meme_template",
             "template": "0_days_without_lenny_simpson.png",
-            "topText": "0 DAYS WITHOUT",
-            "bottomText": "AGENTS GETTING MARRIED ON PROD"
+            "panels": [
+              {
+                "xPct": 49,
+                "yPct": 24,
+                "wPct": 47,
+                "hPct": 24,
+                "text": "Agents marrying on prod",
+                "darkText": true,
+                "fontSize": 44,
+                "rotateDeg": -4,
+                "delayFrac": 0
+              }
+            ]
           },
           "overlays": []
         }
