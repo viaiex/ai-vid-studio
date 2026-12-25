@@ -393,7 +393,7 @@ def generate_qwen3_scenes(
         assert best_wav is not None and best_meta is not None
         # Two-sided cadence normalizer: keep EVERY scene inside a tight ~173-190 WPM band (2.88-3.16 wps)
         if best_meta["wps"] < 2.86:
-            nudge = min(1.16, 2.98 / max(1.6, best_meta["wps"]))
+            nudge = min(1.25, 2.98 / max(1.6, best_meta["wps"]))
             best_wav = apply_tempo_ffmpeg(best_wav, SAMPLE_RATE, nudge)
             best_meta["tempoNudge"] = round(nudge, 3)
             best_meta["finalWps"] = round(best_meta["wps"] * nudge, 2)
