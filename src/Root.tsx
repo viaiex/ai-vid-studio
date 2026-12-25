@@ -5,6 +5,12 @@ import {
   staticFile,
 } from 'remotion';
 import {EpisodeVideo, type EpisodeVideoProps} from './EpisodeVideo';
+import {STYLE_DURATION_FRAMES, STYLE_FPS} from './styles/styleLabData';
+import {Style1PaperNoir} from './styles/Style1PaperNoir';
+import {Style2MascotPixel} from './styles/Style2MascotPixel';
+import {Style3CyberDossier} from './styles/Style3CyberDossier';
+import {Style4BrutalistPop} from './styles/Style4BrutalistPop';
+import {Style5SakuraCyber} from './styles/Style5SakuraCyber';
 import {
   EpisodeSchema,
   TimingFileSchema,
@@ -87,6 +93,46 @@ export const RemotionRoot: React.FC = () => {
           words: null,
         }}
         calculateMetadata={calculateMetadata}
+      />
+      <Composition
+        id="Style1PaperNoir"
+        component={Style1PaperNoir}
+        width={1920}
+        height={1080}
+        fps={STYLE_FPS}
+        durationInFrames={STYLE_DURATION_FRAMES}
+      />
+      <Composition
+        id="Style2MascotPixel"
+        component={Style2MascotPixel}
+        width={1920}
+        height={1080}
+        fps={STYLE_FPS}
+        durationInFrames={STYLE_DURATION_FRAMES}
+      />
+      <Composition
+        id="Style3CyberDossier"
+        component={Style3CyberDossier}
+        width={1920}
+        height={1080}
+        fps={STYLE_FPS}
+        durationInFrames={STYLE_DURATION_FRAMES}
+      />
+      <Composition
+        id="Style4BrutalistPop"
+        component={Style4BrutalistPop}
+        width={1920}
+        height={1080}
+        fps={STYLE_FPS}
+        durationInFrames={STYLE_DURATION_FRAMES}
+      />
+      <Composition
+        id="Style5SakuraCyber"
+        component={Style5SakuraCyber}
+        width={1920}
+        height={1080}
+        fps={STYLE_FPS}
+        durationInFrames={STYLE_DURATION_FRAMES}
       />
     </>
   );

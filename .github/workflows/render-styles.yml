@@ -1,0 +1,47 @@
+name: Render 5 Style Lab Samples (Parallel CPU)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render_style:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        comp:
+          - Style1PaperNoir
+          - Style2MascotPixel
+          - Style3CyberDossier
+          - Style4BrutalistPop
+          - Style5SakuraCyber
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Install CJK fonts for zero tofu boxes
+        run: sudo apt-get -qq update && sudo apt-get -qq install -y fonts-noto-cjk
+      - name: Cache Remotion Chromium
+        uses: actions/cache@v4
+        with:
+          path: node_modules/.remotion
+          key: remotion-chrome-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: Ensure Remotion browser
+        run: npx remotion browser ensure
+      - name: Render ${{ matrix.comp }} (33.8s @ 1080p30)
+        run: |
+          mkdir -p out/styles
+          npx remotion render "${{ matrix.comp }}" "out/styles/${{ matrix.comp }}.mp4" \
+            --concurrency=4 \
+            --codec=h264 \
+            --x264-preset=veryfast
+          ls -lh "out/styles/${{ matrix.comp }}.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: style-${{ matrix.comp }}
+          path: out/styles/${{ matrix.comp }}.mp4
+          retention-days: 7
