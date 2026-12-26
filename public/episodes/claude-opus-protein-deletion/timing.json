@@ -1,0 +1,127 @@
+{
+  "slug": "claude-opus-protein-deletion",
+  "hasVoiceover": true,
+  "voiceoverFile": "voiceover.mp3",
+  "totalDurationMs": 287266,
+  "scenes": [
+    {
+      "id": "c01_hook",
+      "startMs": 0,
+      "speechEndMs": 17408,
+      "endMs": 17728,
+      "durationMs": 17728
+    },
+    {
+      "id": "c02_timing",
+      "startMs": 17728,
+      "speechEndMs": 32508,
+      "endMs": 32788,
+      "durationMs": 15060
+    },
+    {
+      "id": "c03_fang_wu",
+      "startMs": 32788,
+      "speechEndMs": 48643,
+      "endMs": 48903,
+      "durationMs": 16115
+    },
+    {
+      "id": "c04_catch",
+      "startMs": 48903,
+      "speechEndMs": 65039,
+      "endMs": 65359,
+      "durationMs": 16456
+    },
+    {
+      "id": "c05_wu_quote",
+      "startMs": 65359,
+      "speechEndMs": 79784,
+      "endMs": 80164,
+      "durationMs": 14805
+    },
+    {
+      "id": "c06_douglas_reply",
+      "startMs": 80164,
+      "speechEndMs": 95622,
+      "endMs": 95982,
+      "durationMs": 15818
+    },
+    {
+      "id": "c07_workaround",
+      "startMs": 95982,
+      "speechEndMs": 110068,
+      "endMs": 110348,
+      "durationMs": 14366
+    },
+    {
+      "id": "c08_metr_bridge",
+      "startMs": 110348,
+      "speechEndMs": 125423,
+      "endMs": 125743,
+      "durationMs": 15395
+    },
+    {
+      "id": "c09_ninety_one",
+      "startMs": 125743,
+      "speechEndMs": 144242,
+      "endMs": 144602,
+      "durationMs": 18859
+    },
+    {
+      "id": "c10_metr_stats",
+      "startMs": 144602,
+      "speechEndMs": 162752,
+      "endMs": 163132,
+      "durationMs": 18530
+    },
+    {
+      "id": "c11_cb2",
+      "startMs": 163132,
+      "speechEndMs": 179255,
+      "endMs": 179575,
+      "durationMs": 16443
+    },
+    {
+      "id": "c12_overcaution",
+      "startMs": 179575,
+      "speechEndMs": 199306,
+      "endMs": 199726,
+      "durationMs": 20151
+    },
+    {
+      "id": "c13_terminal_bench",
+      "startMs": 199726,
+      "speechEndMs": 216202,
+      "endMs": 216522,
+      "durationMs": 16796
+    },
+    {
+      "id": "c14_take1",
+      "startMs": 216522,
+      "speechEndMs": 234028,
+      "endMs": 234328,
+      "durationMs": 17806
+    },
+    {
+      "id": "c15_take2",
+      "startMs": 234328,
+      "speechEndMs": 250116,
+      "endMs": 250396,
+      "durationMs": 16068
+    },
+    {
+      "id": "c16_take3",
+      "startMs": 250396,
+      "speechEndMs": 267169,
+      "endMs": 267469,
+      "durationMs": 17073
+    },
+    {
+      "id": "c17_outro",
+      "startMs": 267469,
+      "speechEndMs": 285766,
+      "endMs": 287266,
+      "durationMs": 19797
+    }
+  ]
+}

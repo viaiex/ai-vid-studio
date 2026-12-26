@@ -1,0 +1,35 @@
+{
+  "episode": "claude-opus-protein-deletion",
+  "collectedAt": "2026-12-26",
+  "notes": "All assets visually verified via read_file. Rejected captures (404 Gizmodo, Cloudflare MLQ.ai, cookie-modal The Decoder, unrelated Techmeme) were deleted and replaced with clean primary sources + native headline_stack graphics.",
+  "assets": [
+    { "file": "media/real/x_fang_wu_clean.png", "source": "https://platform.twitter.com/embed/Tweet.html?id=2136311263143874671&theme=dark", "kind": "x_embed", "verified": true },
+    { "file": "media/real/x_sholto_douglas_clean.png", "source": "https://platform.twitter.com/embed/Tweet.html?id=2136543791209455758&theme=dark", "kind": "x_embed", "verified": true },
+    { "file": "media/real/anthropic_news.png", "source": "https://www.anthropic.com/news", "kind": "screenshot", "verified": true },
+    { "file": "media/real/claude_conjectures.png", "source": "https://conjectures.claude.com/", "kind": "screenshot", "verified": true },
+    { "file": "media/real/fang_wu_site.png", "source": "https://smiles724.github.io/", "kind": "screenshot", "verified": true },
+    { "file": "media/real/proteo_r1_arxiv.png", "source": "https://arxiv.org/abs/2605.02937", "kind": "screenshot", "verified": true },
+    { "file": "media/real/simon_sholto.png", "source": "https://simonwillison.net/2026/Dec/26/sholto-douglas/", "kind": "screenshot", "verified": true },
+    { "file": "media/real/metr_report_top.png", "source": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/", "kind": "screenshot", "verified": true },
+    { "file": "media/real/metr_91_section.png", "source": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/#standard-data-approval-pipelines", "kind": "screenshot", "verified": true },
+    { "file": "media/real/metr_paranoid_chart.png", "source": "https://metr.org/assets/images/anthropic-alignment-assessment/staff-calling-ensembles-paranoid.png", "kind": "cc_by_chart", "verified": true },
+    { "file": "media/real/metr_redteam_overview.png", "source": "https://metr.org/assets/images/anthropic-control-assessment/red-teaming-results-overview.png", "kind": "cc_by_chart", "verified": true },
+    { "file": "media/real/metr_blocking_diagram.png", "source": "https://metr.org/assets/images/anthropic-control-assessment/blocking-classifiers-main-defense.png", "kind": "cc_by_diagram", "verified": true },
+    { "file": "media/real/syscard_cover.png", "source": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=1", "kind": "pdf_render", "verified": true },
+    { "file": "media/real/syscard_cb2.png", "source": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=2", "kind": "pdf_crop_220dpi", "verified": true },
+    { "file": "media/real/syscard_delayed.png", "source": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=2", "kind": "pdf_crop_220dpi", "verified": true },
+    { "file": "media/real/syscard_overcaution.png", "source": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=4", "kind": "pdf_crop_220dpi", "verified": true },
+    { "file": "media/real/syscard_tbench.png", "source": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=224", "kind": "pdf_crop_220dpi", "verified": true },
+    { "file": "media/real/sholto_portrait.jpg", "source": "https://www.youtube.com/watch?v=-MsZBQPYoDc@75s", "kind": "video_frame", "verified": true },
+    { "file": "media/real/anthropic_logo_white.svg", "source": "library/logos/anthropic.svg (recolored white for dark stage)", "kind": "logo_svg", "verified": true },
+    { "file": "media/real/metr_logo.svg", "source": "https://metr.org", "kind": "logo_svg", "verified": true },
+    { "file": "media/real/stanford_logo.png", "source": "https://www.stanford.edu", "kind": "logo_png", "verified": true }
+  ],
+  "clips": [
+    { "file": "media/real/clips/conjectures_clip.mp4", "source": "https://www.youtube.com/watch?v=1tyywaRhWck", "range": "4-8s" },
+    { "file": "media/real/clips/sholto_interview.mp4", "source": "https://www.youtube.com/watch?v=-MsZBQPYoDc", "range": "73.5-77.5s" },
+    { "file": "media/real/clips/protein_folding.mp4", "source": "https://www.youtube.com/watch?v=KpedmJdrTpY", "range": "18-22s" },
+    { "file": "media/real/clips/protein_3d.mp4", "source": "https://www.youtube.com/watch?v=KpedmJdrTpY", "range": "55-59s" },
+    { "file": "media/real/clips/metr_news_clip.mp4", "source": "https://www.youtube.com/watch?v=LlpGxTwE6N8", "range": "12-16s" }
+  ]
+}
