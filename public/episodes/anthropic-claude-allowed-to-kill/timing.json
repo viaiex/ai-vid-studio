@@ -2,7 +2,7 @@
   "slug": "anthropic-claude-allowed-to-kill",
   "hasVoiceover": true,
   "voiceoverFile": "voiceover.mp3",
-  "totalDurationMs": 265769,
+  "totalDurationMs": 265321,
   "scenes": [
     {
       "id": "c01_hook",
@@ -91,29 +91,29 @@
     {
       "id": "c13_amodei_link",
       "startMs": 207840,
-      "speechEndMs": 223262,
-      "endMs": 223742,
-      "durationMs": 15902
+      "speechEndMs": 222814,
+      "endMs": 223294,
+      "durationMs": 15454
     },
     {
       "id": "c14_tension",
-      "startMs": 223742,
-      "speechEndMs": 239046,
-      "endMs": 239526,
+      "startMs": 223294,
+      "speechEndMs": 238598,
+      "endMs": 239078,
       "durationMs": 15784
     },
     {
       "id": "c15_wording_matters",
-      "startMs": 239526,
-      "speechEndMs": 252935,
-      "endMs": 253435,
+      "startMs": 239078,
+      "speechEndMs": 252487,
+      "endMs": 252987,
       "durationMs": 13909
     },
     {
       "id": "c16_closing",
-      "startMs": 253435,
-      "speechEndMs": 264269,
-      "endMs": 265769,
+      "startMs": 252987,
+      "speechEndMs": 263821,
+      "endMs": 265321,
       "durationMs": 12334
     }
   ]

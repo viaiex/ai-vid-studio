@@ -61,13 +61,13 @@
           },
           "overlays": [
             {
-              "type": "tape_banner",
-              "text": "POST DELETED · ARCHIVED CAPTURE",
+              "type": "impact_text",
+              "text": "POST DELETED",
               "delayFrac": 0.45,
-              "yPct": 88,
-              "rotateDeg": 0,
-              "bgColor": "#e11d48",
-              "textColor": "#f8fafc",
+              "position": "upper-right",
+              "color": "#fb7185",
+              "size": "md",
+              "rotateDeg": -2,
               "sfx": "none"
             }
           ]
@@ -138,8 +138,8 @@
         "endZoom": 1.03,
         "highlightRect": {
           "xPct": 2,
-          "yPct": 34,
-          "wPct": 94,
+          "yPct": 47,
+          "wPct": 95,
           "hPct": 11,
           "color": "#facc15"
         }
@@ -162,25 +162,14 @@
             "startZoom": 1.0,
             "endZoom": 1.03,
             "highlightRect": {
-              "xPct": 10,
-              "yPct": 50,
-              "wPct": 42,
-              "hPct": 4.2,
+              "xPct": 9,
+              "yPct": 50.5,
+              "wPct": 29,
+              "hPct": 3.4,
               "color": "#facc15"
             }
           },
-          "overlays": [
-            {
-              "type": "tape_banner",
-              "text": "ULTIMATUM: FEB 27, 2026 · 5:01 PM",
-              "delayFrac": 0.12,
-              "yPct": 90,
-              "rotateDeg": 0,
-              "bgColor": "#fbbf24",
-              "textColor": "#0a0d12",
-              "sfx": "none"
-            }
-          ]
+          "overlays": []
         },
         {
           "id": "b02_clash_split",
@@ -697,13 +686,13 @@
       },
       "overlays": [
         {
-          "type": "tape_banner",
+          "type": "impact_text",
           "text": "POST DELETED",
-          "delayFrac": 0.62,
-          "yPct": 89,
-          "rotateDeg": 0,
-          "bgColor": "#e11d48",
-          "textColor": "#f8fafc",
+          "delayFrac": 0.58,
+          "position": "upper-right",
+          "color": "#fb7185",
+          "size": "md",
+          "rotateDeg": -2,
           "sfx": "thud"
         }
       ],
@@ -749,9 +738,9 @@
         "endZoom": 1.03,
         "highlightRect": {
           "xPct": 2,
-          "yPct": 5,
-          "wPct": 93,
-          "hPct": 27,
+          "yPct": 3.5,
+          "wPct": 96,
+          "hPct": 29.5,
           "color": "#facc15"
         }
       },
@@ -792,9 +781,9 @@
             "endZoom": 1.04,
             "highlightRect": {
               "xPct": 2,
-              "yPct": 34,
+              "yPct": 38.5,
               "wPct": 78,
-              "hPct": 19,
+              "hPct": 21.5,
               "color": "#facc15"
             }
           },
@@ -961,10 +950,10 @@
             "startZoom": 1.0,
             "endZoom": 1.03,
             "highlightRect": {
-              "xPct": 10,
-              "yPct": 50,
-              "wPct": 42,
-              "hPct": 4.2,
+              "xPct": 9,
+              "yPct": 50.5,
+              "wPct": 29,
+              "hPct": 3.4,
               "color": "#facc15"
             }
           },

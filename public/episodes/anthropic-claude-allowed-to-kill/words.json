@@ -17,7 +17,7 @@
     },
     {
       "word": "2026,",
-      "startMs": 780,
+      "startMs": 800,
       "endMs": 1620
     },
     {
@@ -28,11 +28,11 @@
     {
       "word": "anthropic",
       "startMs": 1940,
-      "endMs": 2420
+      "endMs": 2440
     },
     {
       "word": "engineer",
-      "startMs": 2420,
+      "startMs": 2440,
       "endMs": 2820
     },
     {
@@ -43,11 +43,11 @@
     {
       "word": "something",
       "startMs": 3140,
-      "endMs": 3680
+      "endMs": 3660
     },
     {
       "word": "you",
-      "startMs": 3680,
+      "startMs": 3660,
       "endMs": 3920
     },
     {
@@ -98,11 +98,11 @@
     {
       "word": "that",
       "startMs": 6580,
-      "endMs": 6860
+      "endMs": 6880
     },
     {
       "word": "Claude",
-      "startMs": 6860,
+      "startMs": 6880,
       "endMs": 7200
     },
     {
@@ -133,11 +133,11 @@
     {
       "word": "in",
       "startMs": 8420,
-      "endMs": 8680
+      "endMs": 8700
     },
     {
       "word": "some",
-      "startMs": 8680,
+      "startMs": 8700,
       "endMs": 9000
     },
     {
@@ -147,7 +147,7 @@
     },
     {
       "word": "comparing",
-      "startMs": 10000,
+      "startMs": 9980,
       "endMs": 10300
     },
     {
@@ -208,11 +208,11 @@
     {
       "word": "it.",
       "startMs": 13480,
-      "endMs": 13820
+      "endMs": 13760
     },
     {
       "word": "Yet,",
-      "startMs": 13860,
+      "startMs": 13840,
       "endMs": 14000
     },
     {
@@ -268,11 +268,11 @@
     {
       "word": "fighting",
       "startMs": 18680,
-      "endMs": 19000
+      "endMs": 19020
     },
     {
       "word": "the",
-      "startMs": 19000,
+      "startMs": 19020,
       "endMs": 19340
     },
     {
@@ -333,7 +333,7 @@
     {
       "word": "February,",
       "startMs": 22960,
-      "endMs": 23280
+      "endMs": 23300
     },
     {
       "word": "anthropic",
@@ -363,11 +363,11 @@
     {
       "word": "Pentagon",
       "startMs": 25220,
-      "endMs": 25720
+      "endMs": 25700
     },
     {
       "word": "contract",
-      "startMs": 25720,
+      "startMs": 25700,
       "endMs": 26320
     },
     {
@@ -388,11 +388,11 @@
     {
       "word": "classified",
       "startMs": 27300,
-      "endMs": 27660
+      "endMs": 27640
     },
     {
       "word": "networks.",
-      "startMs": 27660,
+      "startMs": 27640,
       "endMs": 28240
     },
     {
@@ -458,11 +458,11 @@
     {
       "word": "lawful",
       "startMs": 32400,
-      "endMs": 32760
+      "endMs": 32740
     },
     {
       "word": "use,",
-      "startMs": 32760,
+      "startMs": 32740,
       "endMs": 33140
     },
     {
@@ -503,21 +503,21 @@
     {
       "word": "fully",
       "startMs": 35800,
-      "endMs": 36100
+      "endMs": 36120
     },
     {
       "word": "autonomous",
-      "startMs": 36100,
+      "startMs": 36120,
       "endMs": 36500
     },
     {
       "word": "weapons.",
       "startMs": 36500,
-      "endMs": 37140
+      "endMs": 37120
     },
     {
       "word": "Anthropic",
-      "startMs": 37660,
+      "startMs": 37800,
       "endMs": 38060
     },
     {
@@ -568,11 +568,11 @@
     {
       "word": "agencies",
       "startMs": 41340,
-      "endMs": 41840
+      "endMs": 41860
     },
     {
       "word": "to",
-      "startMs": 41840,
+      "startMs": 41860,
       "endMs": 42160
     },
     {
@@ -653,11 +653,11 @@
     {
       "word": "security",
       "startMs": 46040,
-      "endMs": 46520
+      "endMs": 46540
     },
     {
       "word": "supply",
-      "startMs": 46520,
+      "startMs": 46540,
       "endMs": 46940
     },
     {
@@ -683,11 +683,11 @@
     {
       "word": "usually",
       "startMs": 47980,
-      "endMs": 48300
+      "endMs": 48320
     },
     {
       "word": "saved",
-      "startMs": 48300,
+      "startMs": 48320,
       "endMs": 48740
     },
     {
@@ -721,13 +721,18 @@
       "endMs": 50800
     },
     {
-      "word": "OpenAI",
+      "word": "open",
       "startMs": 51000,
-      "endMs": 51680
+      "endMs": 51200
+    },
+    {
+      "word": "AI",
+      "startMs": 51200,
+      "endMs": 51700
     },
     {
       "word": "announced",
-      "startMs": 51680,
+      "startMs": 51700,
       "endMs": 52160
     },
     {
@@ -738,11 +743,11 @@
     {
       "word": "own",
       "startMs": 52420,
-      "endMs": 52680
+      "endMs": 52700
     },
     {
       "word": "$200",
-      "startMs": 52680,
+      "startMs": 52700,
       "endMs": 53300
     },
     {
@@ -767,7 +772,7 @@
     },
     {
       "word": "Anthropic",
-      "startMs": 55760,
+      "startMs": 55780,
       "endMs": 56320
     },
     {
@@ -798,11 +803,11 @@
     {
       "word": "in",
       "startMs": 57440,
-      "endMs": 57600
+      "endMs": 57580
     },
     {
-      "word": "half",
-      "startMs": 57600,
+      "word": "half.",
+      "startMs": 57580,
       "endMs": 57820
     },
     {
@@ -817,7 +822,7 @@
     },
     {
       "word": "a",
-      "startMs": 58780,
+      "startMs": 58760,
       "endMs": 58820
     },
     {
@@ -872,17 +877,17 @@
     },
     {
       "word": "Then",
-      "startMs": 63400,
+      "startMs": 63420,
       "endMs": 63580
     },
     {
       "word": "in",
       "startMs": 63580,
-      "endMs": 63780
+      "endMs": 63760
     },
     {
       "word": "September,",
-      "startMs": 63780,
+      "startMs": 63760,
       "endMs": 64120
     },
     {
@@ -968,11 +973,11 @@
     {
       "word": "chain",
       "startMs": 68520,
-      "endMs": 68800
+      "endMs": 68820
     },
     {
       "word": "law.",
-      "startMs": 68800,
+      "startMs": 68820,
       "endMs": 69100
     },
     {
@@ -1023,17 +1028,17 @@
     {
       "word": "on",
       "startMs": 73580,
-      "endMs": 73780
+      "endMs": 73760
     },
     {
       "word": "December",
-      "startMs": 73780,
+      "startMs": 73760,
       "endMs": 73980
     },
     {
       "word": "21,",
       "startMs": 73980,
-      "endMs": 74440
+      "endMs": 74460
     },
     {
       "word": "Anthropic",
@@ -1072,7 +1077,7 @@
     },
     {
       "word": "its",
-      "startMs": 77760,
+      "startMs": 77740,
       "endMs": 77820
     },
     {
@@ -1123,11 +1128,11 @@
     {
       "word": "reorganized",
       "startMs": 80020,
-      "endMs": 80440
+      "endMs": 80460
     },
     {
       "word": "the",
-      "startMs": 80440,
+      "startMs": 80460,
       "endMs": 80780
     },
     {
@@ -1193,11 +1198,11 @@
     {
       "word": "kept",
       "startMs": 84560,
-      "endMs": 84800
+      "endMs": 84820
     },
     {
       "word": "seven",
-      "startMs": 84800,
+      "startMs": 84820,
       "endMs": 85180
     },
     {
@@ -1248,11 +1253,11 @@
     {
       "word": "whoever",
       "startMs": 89020,
-      "endMs": 89120
+      "endMs": 89140
     },
     {
       "word": "asks,",
-      "startMs": 89120,
+      "startMs": 89140,
       "endMs": 89580
     },
     {
@@ -1283,7 +1288,7 @@
     {
       "word": "weapons,",
       "startMs": 91400,
-      "endMs": 91740
+      "endMs": 91760
     },
     {
       "word": "undermining",
@@ -1298,7 +1303,7 @@
     {
       "word": "oversight,",
       "startMs": 92920,
-      "endMs": 93200
+      "endMs": 93220
     },
     {
       "word": "child",
@@ -1317,7 +1322,7 @@
     },
     {
       "word": "harmful",
-      "startMs": 94620,
+      "startMs": 94600,
       "endMs": 94860
     },
     {
@@ -1362,7 +1367,7 @@
     },
     {
       "word": "lines",
-      "startMs": 97280,
+      "startMs": 97260,
       "endMs": 97400
     },
     {
@@ -1396,18 +1401,18 @@
       "endMs": 98940
     },
     {
-      "word": "disempower",
+      "word": "disempower,",
       "startMs": 98940,
       "endMs": 99460
     },
     {
       "word": "a",
-      "startMs": 99460,
-      "endMs": 99820
+      "startMs": 99720,
+      "endMs": 99860
     },
     {
       "word": "large",
-      "startMs": 99820,
+      "startMs": 99860,
       "endMs": 100040
     },
     {
@@ -1423,16 +1428,16 @@
     {
       "word": "humanity,",
       "startMs": 100540,
-      "endMs": 100800
+      "endMs": 100780
     },
     {
       "word": "and",
       "startMs": 101120,
-      "endMs": 101240
+      "endMs": 101220
     },
     {
       "word": "don't",
-      "startMs": 101240,
+      "startMs": 101220,
       "endMs": 101500
     },
     {
@@ -1487,7 +1492,7 @@
     },
     {
       "word": "that",
-      "startMs": 105180,
+      "startMs": 105160,
       "endMs": 105300
     },
     {
@@ -1513,7 +1518,7 @@
     {
       "word": "groups.",
       "startMs": 106640,
-      "endMs": 106940
+      "endMs": 106920
     },
     {
       "word": "Those",
@@ -1643,11 +1648,11 @@
     {
       "word": "training.",
       "startMs": 116360,
-      "endMs": 116740
+      "endMs": 116760
     },
     {
       "word": "Not",
-      "startMs": 117040,
+      "startMs": 117020,
       "endMs": 117080
     },
     {
@@ -1671,23 +1676,23 @@
       "endMs": 118440
     },
     {
-      "word": "1",
+      "word": "one",
       "startMs": 118440,
-      "endMs": 118720
+      "endMs": 118680
     },
     {
-      "word": "%",
-      "startMs": 118720,
-      "endMs": 119060
+      "word": "percent",
+      "startMs": 118680,
+      "endMs": 119040
     },
     {
       "word": "is",
-      "startMs": 119060,
-      "endMs": 119260
+      "startMs": 119040,
+      "endMs": 119280
     },
     {
       "word": "fair",
-      "startMs": 119260,
+      "startMs": 119280,
       "endMs": 119500
     },
     {
@@ -1697,27 +1702,27 @@
     },
     {
       "word": "That",
-      "startMs": 120500,
+      "startMs": 120560,
       "endMs": 120640
     },
     {
       "word": "question",
       "startMs": 120640,
-      "endMs": 120940
+      "endMs": 120920
     },
     {
       "word": "came",
-      "startMs": 120940,
+      "startMs": 120920,
       "endMs": 121320
     },
     {
       "word": "from",
       "startMs": 121320,
-      "endMs": 121580
+      "endMs": 121560
     },
     {
       "word": "Daniel",
-      "startMs": 121580,
+      "startMs": 121560,
       "endMs": 121980
     },
     {
@@ -1738,11 +1743,11 @@
     {
       "word": "professor",
       "startMs": 122860,
-      "endMs": 123280
+      "endMs": 123300
     },
     {
       "word": "at",
-      "startMs": 123280,
+      "startMs": 123300,
       "endMs": 123600
     },
     {
@@ -1767,12 +1772,12 @@
     },
     {
       "word": "Reading",
-      "startMs": 125100,
-      "endMs": 125200
+      "startMs": 125120,
+      "endMs": 125180
     },
     {
       "word": "those",
-      "startMs": 125200,
+      "startMs": 125180,
       "endMs": 125500
     },
     {
@@ -1798,11 +1803,11 @@
     {
       "word": "on",
       "startMs": 127120,
-      "endMs": 127460
+      "endMs": 127480
     },
     {
       "word": "X.",
-      "startMs": 127460,
+      "startMs": 127480,
       "endMs": 127800
     },
     {
@@ -1863,11 +1868,11 @@
     {
       "word": "kill",
       "startMs": 131080,
-      "endMs": 131420
+      "endMs": 131440
     },
     {
       "word": "a",
-      "startMs": 131420,
+      "startMs": 131440,
       "endMs": 131640
     },
     {
@@ -1892,7 +1897,7 @@
     },
     {
       "word": "What",
-      "startMs": 132700,
+      "startMs": 132720,
       "endMs": 132800
     },
     {
@@ -1993,11 +1998,11 @@
     {
       "word": "believe",
       "startMs": 138820,
-      "endMs": 139260
+      "endMs": 139280
     },
     {
       "word": "Claude",
-      "startMs": 139260,
+      "startMs": 139280,
       "endMs": 139660
     },
     {
@@ -2018,41 +2023,36 @@
     {
       "word": "to",
       "startMs": 140480,
-      "endMs": 140860
+      "endMs": 140880
     },
     {
       "word": "kill,",
-      "startMs": 140860,
+      "startMs": 140880,
       "endMs": 141180
     },
     {
       "word": "disempower,",
-      "startMs": 141500,
-      "endMs": 141960
+      "startMs": 141480,
+      "endMs": 141980
     },
     {
-      "word": "et",
+      "word": "etc.",
       "startMs": 142320,
-      "endMs": 142400
-    },
-    {
-      "word": "cetera,",
-      "startMs": 142400,
-      "endMs": 142780
+      "endMs": 142540
     },
     {
       "word": "in",
-      "startMs": 142920,
+      "startMs": 142900,
       "endMs": 143040
     },
     {
       "word": "some",
       "startMs": 143040,
-      "endMs": 143360
+      "endMs": 143340
     },
     {
       "word": "circumstances.",
-      "startMs": 143360,
+      "startMs": 143340,
       "endMs": 143940
     },
     {
@@ -2073,11 +2073,11 @@
     {
       "word": "was",
       "startMs": 145700,
-      "endMs": 145900
+      "endMs": 145880
     },
     {
       "word": "Michael",
-      "startMs": 145900,
+      "startMs": 145880,
       "endMs": 146240
     },
     {
@@ -2158,7 +2158,7 @@
     {
       "word": "Instagram,",
       "startMs": 151580,
-      "endMs": 152000
+      "endMs": 151980
     },
     {
       "word": "and",
@@ -2171,19 +2171,19 @@
       "endMs": 152740
     },
     {
-      "word": ".ai.",
+      "word": ".ai,",
       "startMs": 152740,
-      "endMs": 153440
+      "endMs": 153420
     },
     {
-      "word": "Worth",
+      "word": "worth",
       "startMs": 153640,
       "endMs": 153820
     },
     {
       "word": "noting,",
       "startMs": 153820,
-      "endMs": 154140
+      "endMs": 154180
     },
     {
       "word": "his",
@@ -2227,18 +2227,18 @@
     },
     {
       "word": "not",
-      "startMs": 156560,
-      "endMs": 156800
+      "startMs": 156580,
+      "endMs": 156780
     },
     {
       "word": "company",
-      "startMs": 156800,
+      "startMs": 156780,
       "endMs": 157280
     },
     {
       "word": "policy.",
       "startMs": 157280,
-      "endMs": 157760
+      "endMs": 157780
     },
     {
       "word": "Verbatim,",
@@ -2263,7 +2263,7 @@
     {
       "word": "it,",
       "startMs": 159860,
-      "endMs": 160120
+      "endMs": 160140
     },
     {
       "word": "I",
@@ -2283,11 +2283,11 @@
     {
       "word": "should",
       "startMs": 161080,
-      "endMs": 161340
+      "endMs": 161360
     },
     {
       "word": "be",
-      "startMs": 161340,
+      "startMs": 161360,
       "endMs": 161500
     },
     {
@@ -2318,11 +2318,11 @@
     {
       "word": "circumstances",
       "startMs": 162700,
-      "endMs": 163320
+      "endMs": 163300
     },
     {
       "word": "for",
-      "startMs": 163320,
+      "startMs": 163300,
       "endMs": 163820
     },
     {
@@ -2353,11 +2353,11 @@
     {
       "word": "the",
       "startMs": 165060,
-      "endMs": 165220
+      "endMs": 165240
     },
     {
       "word": "military",
-      "startMs": 165220,
+      "startMs": 165240,
       "endMs": 165700
     },
     {
@@ -2498,11 +2498,11 @@
     {
       "word": "on",
       "startMs": 175800,
-      "endMs": 176060
+      "endMs": 176040
     },
     {
       "word": "superintelligence,",
-      "startMs": 176060,
+      "startMs": 176040,
       "endMs": 176860
     },
     {
@@ -2618,16 +2618,16 @@
     {
       "word": "align",
       "startMs": 184520,
-      "endMs": 184860
+      "endMs": 184840
     },
     {
       "word": "superintelligence.",
-      "startMs": 184860,
-      "endMs": 185740
+      "startMs": 184840,
+      "endMs": 185720
     },
     {
       "word": "His",
-      "startMs": 186140,
+      "startMs": 186160,
       "endMs": 186260
     },
     {
@@ -2736,18 +2736,13 @@
       "endMs": 193360
     },
     {
-      "word": "tech",
+      "word": "TechPress,",
       "startMs": 193360,
-      "endMs": 193540
-    },
-    {
-      "word": "press,",
-      "startMs": 193540,
       "endMs": 193740
     },
     {
       "word": "from",
-      "startMs": 193980,
+      "startMs": 194020,
       "endMs": 194120
     },
     {
@@ -2783,16 +2778,16 @@
     {
       "word": "News.",
       "startMs": 196200,
-      "endMs": 196440
+      "endMs": 196420
     },
     {
       "word": "Gropchik",
       "startMs": 196900,
-      "endMs": 197180
+      "endMs": 197160
     },
     {
       "word": "deleted",
-      "startMs": 197180,
+      "startMs": 197160,
       "endMs": 197460
     },
     {
@@ -2842,7 +2837,7 @@
     },
     {
       "word": "Edwin",
-      "startMs": 200520,
+      "startMs": 200540,
       "endMs": 200640
     },
     {
@@ -2877,7 +2872,7 @@
     },
     {
       "word": "replied",
-      "startMs": 203560,
+      "startMs": 203540,
       "endMs": 203780
     },
     {
@@ -2917,7 +2912,7 @@
     },
     {
       "word": "and",
-      "startMs": 205680,
+      "startMs": 205660,
       "endMs": 205720
     },
     {
@@ -2951,819 +2946,819 @@
       "endMs": 207360
     },
     {
-      "word": "Arbus",
+      "word": "Arbus,",
       "startMs": 207880,
       "endMs": 208140
     },
     {
       "word": "linked",
-      "startMs": 208140,
+      "startMs": 208300,
       "endMs": 208400
     },
     {
       "word": "to",
       "startMs": 208400,
-      "endMs": 208640
+      "endMs": 208600
     },
     {
       "word": "a",
-      "startMs": 208640,
-      "endMs": 208760
+      "startMs": 208600,
+      "endMs": 208720
     },
     {
       "word": "post",
-      "startMs": 208760,
-      "endMs": 208980
+      "startMs": 208720,
+      "endMs": 208880
     },
     {
-      "word": "CEO",
-      "startMs": 208980,
-      "endMs": 209820
+      "word": "CEO,",
+      "startMs": 208880,
+      "endMs": 209440
     },
     {
-      "word": "Dario,",
-      "startMs": 209820,
-      "endMs": 210480
+      "word": "Dario",
+      "startMs": 209780,
+      "endMs": 210040
     },
     {
-      "word": "Amenafde",
-      "startMs": 210800,
-      "endMs": 211320
+      "word": "Amade,",
+      "startMs": 210040,
+      "endMs": 210500
     },
     {
       "word": "wrote",
-      "startMs": 211320,
-      "endMs": 211680
+      "startMs": 210720,
+      "endMs": 210880
     },
     {
       "word": "on",
-      "startMs": 211680,
-      "endMs": 211900
+      "startMs": 210880,
+      "endMs": 211100
     },
     {
       "word": "November",
-      "startMs": 211900,
-      "endMs": 212120
+      "startMs": 211100,
+      "endMs": 211300
     },
     {
-      "word": "25th.",
-      "startMs": 212120,
-      "endMs": 213060
+      "word": "25th,",
+      "startMs": 211300,
+      "endMs": 212300
     },
     {
       "word": "No,",
-      "startMs": 213060,
-      "endMs": 213180
+      "startMs": 212300,
+      "endMs": 212360
     },
     {
       "word": "I",
-      "startMs": 213480,
-      "endMs": 213560
+      "startMs": 212620,
+      "endMs": 212740
     },
     {
       "word": "do",
-      "startMs": 213560,
-      "endMs": 213680
+      "startMs": 212740,
+      "endMs": 212860
     },
     {
       "word": "not",
-      "startMs": 213680,
-      "endMs": 213960
+      "startMs": 212860,
+      "endMs": 213080
     },
     {
       "word": "believe",
-      "startMs": 213960,
-      "endMs": 214300
+      "startMs": 213080,
+      "endMs": 213380
     },
     {
       "word": "that",
-      "startMs": 214300,
-      "endMs": 214520
+      "startMs": 213380,
+      "endMs": 213620
     },
     {
       "word": "we",
-      "startMs": 214520,
-      "endMs": 214720
+      "startMs": 213620,
+      "endMs": 213780
     },
     {
       "word": "should",
-      "startMs": 214720,
-      "endMs": 214920
+      "startMs": 213780,
+      "endMs": 213960
     },
     {
       "word": "surrender",
-      "startMs": 214920,
-      "endMs": 215460
+      "startMs": 213960,
+      "endMs": 214480
     },
     {
       "word": "human",
-      "startMs": 215460,
-      "endMs": 215880
+      "startMs": 214480,
+      "endMs": 214860
     },
     {
       "word": "free",
-      "startMs": 215880,
-      "endMs": 216180
+      "startMs": 214860,
+      "endMs": 215140
     },
     {
       "word": "will",
-      "startMs": 216180,
-      "endMs": 216440
+      "startMs": 215140,
+      "endMs": 215380
     },
     {
       "word": "to",
-      "startMs": 216440,
-      "endMs": 216700
+      "startMs": 215380,
+      "endMs": 215640
     },
     {
       "word": "AI",
-      "startMs": 216700,
-      "endMs": 217020
+      "startMs": 215640,
+      "endMs": 215900
     },
     {
       "word": "systems,",
-      "startMs": 217020,
-      "endMs": 217420
+      "startMs": 215900,
+      "endMs": 216300
     },
     {
       "word": "and",
-      "startMs": 217740,
-      "endMs": 217820
+      "startMs": 216600,
+      "endMs": 216700
     },
     {
       "word": "it's",
-      "startMs": 217820,
-      "endMs": 217980
+      "startMs": 216700,
+      "endMs": 216920
     },
     {
       "word": "absurd",
-      "startMs": 217980,
-      "endMs": 218380
+      "startMs": 216920,
+      "endMs": 217340
     },
     {
       "word": "to",
-      "startMs": 218380,
-      "endMs": 218600
+      "startMs": 217340,
+      "endMs": 217600
     },
     {
       "word": "suggest",
-      "startMs": 218600,
-      "endMs": 218900
+      "startMs": 217600,
+      "endMs": 217920
     },
     {
       "word": "that",
-      "startMs": 218900,
-      "endMs": 219140
+      "startMs": 217920,
+      "endMs": 218200
     },
     {
       "word": "I",
-      "startMs": 219140,
-      "endMs": 219300
+      "startMs": 218200,
+      "endMs": 218360
     },
     {
       "word": "do.",
-      "startMs": 219300,
-      "endMs": 219500
+      "startMs": 218360,
+      "endMs": 218560
     },
     {
       "word": "What",
-      "startMs": 219660,
-      "endMs": 219780
+      "startMs": 218740,
+      "endMs": 218900
     },
     {
       "word": "Arbus",
-      "startMs": 219780,
-      "endMs": 219980
+      "startMs": 218900,
+      "endMs": 219180
     },
     {
       "word": "didn't",
-      "startMs": 219980,
-      "endMs": 220280
+      "startMs": 219180,
+      "endMs": 219500
     },
     {
       "word": "address,",
-      "startMs": 220280,
-      "endMs": 220560
+      "startMs": 219500,
+      "endMs": 219840
     },
     {
       "word": "the",
-      "startMs": 220820,
-      "endMs": 220900
+      "startMs": 220140,
+      "endMs": 220260
     },
     {
       "word": "phrasing",
-      "startMs": 220900,
-      "endMs": 221240
+      "startMs": 220260,
+      "endMs": 220580
     },
     {
       "word": "inside",
-      "startMs": 221240,
-      "endMs": 221660
+      "startMs": 220580,
+      "endMs": 221100
     },
     {
       "word": "Claude's",
-      "startMs": 221660,
-      "endMs": 222060
+      "startMs": 221100,
+      "endMs": 221600
     },
     {
       "word": "constitution",
-      "startMs": 222060,
-      "endMs": 222540
+      "startMs": 221600,
+      "endMs": 222040
     },
     {
       "word": "itself.",
-      "startMs": 222540,
-      "endMs": 223160
+      "startMs": 222040,
+      "endMs": 222680
     },
     {
       "word": "Beyond",
-      "startMs": 223800,
-      "endMs": 224080
+      "startMs": 223340,
+      "endMs": 223620
     },
     {
       "word": "the",
-      "startMs": 224080,
-      "endMs": 224220
+      "startMs": 223620,
+      "endMs": 223780
     },
     {
       "word": "outrage,",
-      "startMs": 224220,
-      "endMs": 224640
+      "startMs": 223780,
+      "endMs": 224200
     },
     {
       "word": "the",
-      "startMs": 224940,
-      "endMs": 225040
+      "startMs": 224480,
+      "endMs": 224600
     },
     {
       "word": "tension",
-      "startMs": 225040,
-      "endMs": 225340
+      "startMs": 224600,
+      "endMs": 224880
     },
     {
       "word": "here",
-      "startMs": 225340,
-      "endMs": 225740
+      "startMs": 224880,
+      "endMs": 225280
     },
     {
       "word": "isn't",
-      "startMs": 225740,
-      "endMs": 226060
+      "startMs": 225280,
+      "endMs": 225620
     },
     {
       "word": "going",
-      "startMs": 226060,
-      "endMs": 226280
+      "startMs": 225620,
+      "endMs": 225820
     },
     {
       "word": "away.",
-      "startMs": 226280,
-      "endMs": 226620
+      "startMs": 225820,
+      "endMs": 226180
     },
     {
       "word": "Anthropic",
-      "startMs": 226940,
-      "endMs": 227500
+      "startMs": 226520,
+      "endMs": 227040
     },
     {
       "word": "fought",
-      "startMs": 227500,
-      "endMs": 227780
+      "startMs": 227040,
+      "endMs": 227320
     },
     {
       "word": "the",
-      "startMs": 227780,
-      "endMs": 227940
+      "startMs": 227320,
+      "endMs": 227480
     },
     {
       "word": "Pentagon",
-      "startMs": 227940,
-      "endMs": 228260
+      "startMs": 227480,
+      "endMs": 227820
     },
     {
       "word": "in",
-      "startMs": 228260,
-      "endMs": 228580
+      "startMs": 227820,
+      "endMs": 228140
     },
     {
       "word": "federal",
-      "startMs": 228580,
-      "endMs": 228860
+      "startMs": 228140,
+      "endMs": 228400
     },
     {
       "word": "court",
-      "startMs": 228860,
-      "endMs": 229260
+      "startMs": 228400,
+      "endMs": 228820
     },
     {
       "word": "to",
-      "startMs": 229260,
-      "endMs": 229540
+      "startMs": 228820,
+      "endMs": 229100
     },
     {
       "word": "keep",
-      "startMs": 229540,
-      "endMs": 229720
+      "startMs": 229100,
+      "endMs": 229280
     },
     {
       "word": "Claude",
-      "startMs": 229720,
-      "endMs": 230080
+      "startMs": 229280,
+      "endMs": 229620
     },
     {
       "word": "out",
-      "startMs": 230080,
-      "endMs": 230220
+      "startMs": 229620,
+      "endMs": 229800
     },
     {
       "word": "of",
-      "startMs": 230220,
-      "endMs": 230380
+      "startMs": 229800,
+      "endMs": 229960
     },
     {
       "word": "fully",
-      "startMs": 230380,
-      "endMs": 230620
+      "startMs": 229960,
+      "endMs": 230180
     },
     {
       "word": "autonomous",
-      "startMs": 230620,
-      "endMs": 231060
+      "startMs": 230180,
+      "endMs": 230680
     },
     {
       "word": "weapons,",
-      "startMs": 231060,
-      "endMs": 231560
+      "startMs": 230680,
+      "endMs": 231020
     },
     {
       "word": "yet",
-      "startMs": 231800,
-      "endMs": 231940
+      "startMs": 231340,
+      "endMs": 231480
     },
     {
       "word": "one",
-      "startMs": 231940,
-      "endMs": 232300
+      "startMs": 231480,
+      "endMs": 231860
     },
     {
       "word": "of",
-      "startMs": 232300,
-      "endMs": 232440
+      "startMs": 231860,
+      "endMs": 231980
     },
     {
       "word": "its",
-      "startMs": 232440,
-      "endMs": 232560
+      "startMs": 231980,
+      "endMs": 232100
     },
     {
       "word": "own",
-      "startMs": 232560,
-      "endMs": 232740
+      "startMs": 232100,
+      "endMs": 232300
     },
     {
       "word": "engineers",
-      "startMs": 232740,
-      "endMs": 233200
+      "startMs": 232300,
+      "endMs": 232740
     },
     {
       "word": "publicly",
-      "startMs": 233200,
-      "endMs": 233760
+      "startMs": 232740,
+      "endMs": 233300
     },
     {
       "word": "wondered",
-      "startMs": 233760,
-      "endMs": 234160
+      "startMs": 233300,
+      "endMs": 233700
     },
     {
       "word": "if",
-      "startMs": 234160,
-      "endMs": 234620
+      "startMs": 233700,
+      "endMs": 234160
     },
     {
       "word": "democracies",
-      "startMs": 234620,
-      "endMs": 235240
+      "startMs": 234160,
+      "endMs": 234780
     },
     {
       "word": "might",
-      "startMs": 235240,
-      "endMs": 235600
+      "startMs": 234780,
+      "endMs": 235160
     },
     {
       "word": "someday",
-      "startMs": 235600,
-      "endMs": 236160
+      "startMs": 235160,
+      "endMs": 235680
     },
     {
       "word": "treat",
-      "startMs": 236160,
-      "endMs": 236540
+      "startMs": 235680,
+      "endMs": 236120
     },
     {
       "word": "AI",
-      "startMs": 236540,
-      "endMs": 236940
+      "startMs": 236120,
+      "endMs": 236500
     },
     {
       "word": "force",
-      "startMs": 236940,
-      "endMs": 237300
+      "startMs": 236500,
+      "endMs": 236860
     },
     {
       "word": "like",
-      "startMs": 237300,
-      "endMs": 237780
+      "startMs": 236860,
+      "endMs": 237320
     },
     {
       "word": "a",
-      "startMs": 237780,
-      "endMs": 238080
+      "startMs": 237320,
+      "endMs": 237500
     },
     {
       "word": "badge",
-      "startMs": 238080,
-      "endMs": 238280
+      "startMs": 237500,
+      "endMs": 237840
     },
     {
       "word": "or",
-      "startMs": 238280,
-      "endMs": 238500
+      "startMs": 237840,
+      "endMs": 238060
     },
     {
       "word": "a",
-      "startMs": 238500,
-      "endMs": 238620
+      "startMs": 238060,
+      "endMs": 238180
     },
     {
       "word": "rifle.",
-      "startMs": 238620,
-      "endMs": 238940
+      "startMs": 238180,
+      "endMs": 238480
     },
     {
       "word": "That's",
-      "startMs": 239560,
-      "endMs": 239800
+      "startMs": 239140,
+      "endMs": 239360
     },
     {
       "word": "why",
-      "startMs": 239800,
-      "endMs": 239940
+      "startMs": 239360,
+      "endMs": 239500
     },
     {
       "word": "words",
-      "startMs": 239940,
-      "endMs": 240180
+      "startMs": 239500,
+      "endMs": 239740
     },
     {
       "word": "like",
-      "startMs": 240180,
-      "endMs": 240480
+      "startMs": 239740,
+      "endMs": 240040
     },
     {
       "word": "large",
-      "startMs": 240480,
-      "endMs": 240740
+      "startMs": 240040,
+      "endMs": 240300
     },
     {
       "word": "fraction",
-      "startMs": 240740,
-      "endMs": 241160
+      "startMs": 240300,
+      "endMs": 240720
     },
     {
       "word": "and",
-      "startMs": 241160,
-      "endMs": 241680
+      "startMs": 240720,
+      "endMs": 241220
     },
     {
       "word": "illegitimate",
-      "startMs": 241680,
-      "endMs": 242140
+      "startMs": 241220,
+      "endMs": 241680
     },
     {
       "word": "matter.",
-      "startMs": 242140,
-      "endMs": 242660
+      "startMs": 241680,
+      "endMs": 242200
     },
     {
       "word": "Loopholes",
-      "startMs": 242900,
-      "endMs": 243220
+      "startMs": 242420,
+      "endMs": 242760
     },
     {
       "word": "rarely",
-      "startMs": 243220,
-      "endMs": 243520
+      "startMs": 242760,
+      "endMs": 243080
     },
     {
       "word": "start",
-      "startMs": 243520,
-      "endMs": 243960
+      "startMs": 243080,
+      "endMs": 243500
     },
     {
       "word": "with",
-      "startMs": 243960,
-      "endMs": 244160
+      "startMs": 243500,
+      "endMs": 243700
     },
     {
       "word": "villains.",
-      "startMs": 244160,
-      "endMs": 244460
+      "startMs": 243700,
+      "endMs": 244000
     },
     {
       "word": "They",
-      "startMs": 244820,
-      "endMs": 244860
+      "startMs": 244360,
+      "endMs": 244400
     },
     {
       "word": "start",
-      "startMs": 244860,
-      "endMs": 245080
+      "startMs": 244400,
+      "endMs": 244640
     },
     {
       "word": "with",
-      "startMs": 245080,
-      "endMs": 245260
+      "startMs": 244640,
+      "endMs": 244820
     },
     {
       "word": "polite",
-      "startMs": 245260,
-      "endMs": 245580
+      "startMs": 244820,
+      "endMs": 245140
     },
     {
       "word": "caveats",
-      "startMs": 245580,
-      "endMs": 246020
+      "startMs": 245140,
+      "endMs": 245580
     },
     {
       "word": "written",
-      "startMs": 246020,
-      "endMs": 246320
+      "startMs": 245580,
+      "endMs": 245880
     },
     {
       "word": "by",
-      "startMs": 246320,
-      "endMs": 246600
+      "startMs": 245880,
+      "endMs": 246140
     },
     {
       "word": "smart",
-      "startMs": 246600,
-      "endMs": 246940
+      "startMs": 246140,
+      "endMs": 246500
     },
     {
       "word": "people,",
-      "startMs": 246940,
-      "endMs": 247300
+      "startMs": 246500,
+      "endMs": 246840
     },
     {
       "word": "assuming",
-      "startMs": 247600,
-      "endMs": 247840
+      "startMs": 247120,
+      "endMs": 247380
     },
     {
       "word": "the",
-      "startMs": 247840,
-      "endMs": 248060
+      "startMs": 247380,
+      "endMs": 247620
     },
     {
       "word": "next",
-      "startMs": 248060,
-      "endMs": 248220
+      "startMs": 247620,
+      "endMs": 247780
     },
     {
       "word": "exception",
-      "startMs": 248220,
-      "endMs": 248700
+      "startMs": 247780,
+      "endMs": 248260
     },
     {
       "word": "stays",
-      "startMs": 248700,
-      "endMs": 249080
+      "startMs": 248260,
+      "endMs": 248640
     },
     {
       "word": "reasonable.",
-      "startMs": 249080,
-      "endMs": 249640
+      "startMs": 248640,
+      "endMs": 249200
     },
     {
       "word": "Deleting",
-      "startMs": 249900,
-      "endMs": 250120
+      "startMs": 249460,
+      "endMs": 249680
     },
     {
       "word": "a",
-      "startMs": 250120,
-      "endMs": 250260
+      "startMs": 249680,
+      "endMs": 249820
     },
     {
       "word": "tweet",
-      "startMs": 250260,
-      "endMs": 250500
+      "startMs": 249820,
+      "endMs": 250060
     },
     {
       "word": "erases",
-      "startMs": 250500,
-      "endMs": 251080
+      "startMs": 250060,
+      "endMs": 250620
     },
     {
       "word": "the",
-      "startMs": 251080,
-      "endMs": 251260
+      "startMs": 250620,
+      "endMs": 250820
     },
     {
       "word": "post.",
-      "startMs": 251260,
-      "endMs": 251540
+      "startMs": 250820,
+      "endMs": 251080
     },
     {
       "word": "It",
-      "startMs": 251780,
-      "endMs": 251800
+      "startMs": 251320,
+      "endMs": 251340
     },
     {
       "word": "doesn't",
-      "startMs": 251800,
-      "endMs": 252060
+      "startMs": 251340,
+      "endMs": 251600
     },
     {
       "word": "answer",
-      "startMs": 252060,
-      "endMs": 252320
+      "startMs": 251600,
+      "endMs": 251880
     },
     {
       "word": "the",
-      "startMs": 252320,
-      "endMs": 252460
+      "startMs": 251880,
+      "endMs": 252020
     },
     {
       "word": "question.",
-      "startMs": 252460,
-      "endMs": 252760
+      "startMs": 252020,
+      "endMs": 252340
     },
     {
       "word": "So",
-      "startMs": 253400,
-      "endMs": 253600
+      "startMs": 252960,
+      "endMs": 253140
     },
     {
       "word": "here's",
-      "startMs": 253600,
-      "endMs": 253840
+      "startMs": 253140,
+      "endMs": 253400
     },
     {
       "word": "the",
-      "startMs": 253840,
-      "endMs": 253960
+      "startMs": 253400,
+      "endMs": 253500
     },
     {
       "word": "question",
-      "startMs": 253960,
-      "endMs": 254220
+      "startMs": 253500,
+      "endMs": 253780
     },
     {
       "word": "left",
-      "startMs": 254220,
-      "endMs": 254520
+      "startMs": 253780,
+      "endMs": 254080
     },
     {
       "word": "on",
-      "startMs": 254520,
-      "endMs": 254700
+      "startMs": 254080,
+      "endMs": 254260
     },
     {
       "word": "the",
-      "startMs": 254700,
-      "endMs": 254840
+      "startMs": 254260,
+      "endMs": 254400
     },
     {
       "word": "table.",
-      "startMs": 254840,
-      "endMs": 255140
+      "startMs": 254400,
+      "endMs": 254680
     },
     {
       "word": "Should",
-      "startMs": 255420,
-      "endMs": 255500
+      "startMs": 254960,
+      "endMs": 255060
     },
     {
       "word": "any",
-      "startMs": 255500,
-      "endMs": 255840
+      "startMs": 255060,
+      "endMs": 255380
     },
     {
       "word": "AI",
-      "startMs": 255840,
-      "endMs": 256240
+      "startMs": 255380,
+      "endMs": 255800
     },
     {
       "word": "ever",
-      "startMs": 256240,
-      "endMs": 256540
+      "startMs": 255800,
+      "endMs": 256100
     },
     {
       "word": "hold",
-      "startMs": 256540,
-      "endMs": 256840
+      "startMs": 256100,
+      "endMs": 256400
     },
     {
       "word": "state",
-      "startMs": 256840,
-      "endMs": 257160
+      "startMs": 256400,
+      "endMs": 256720
     },
     {
       "word": "-sanctioned",
-      "startMs": 257160,
-      "endMs": 257820
+      "startMs": 256720,
+      "endMs": 257380
     },
     {
       "word": "lethal",
-      "startMs": 257820,
-      "endMs": 257980
+      "startMs": 257380,
+      "endMs": 257520
     },
     {
       "word": "authority,",
-      "startMs": 257980,
-      "endMs": 258540
+      "startMs": 257520,
+      "endMs": 258080
     },
     {
       "word": "even",
-      "startMs": 258800,
-      "endMs": 259000
+      "startMs": 258380,
+      "endMs": 258560
     },
     {
       "word": "under",
-      "startMs": 259000,
-      "endMs": 259320
+      "startMs": 258560,
+      "endMs": 258860
     },
     {
       "word": "a",
-      "startMs": 259320,
-      "endMs": 259500
+      "startMs": 258860,
+      "endMs": 259060
     },
     {
       "word": "democratic",
-      "startMs": 259500,
-      "endMs": 259900
+      "startMs": 259060,
+      "endMs": 259440
     },
     {
       "word": "vote?",
-      "startMs": 259900,
-      "endMs": 260320
+      "startMs": 259440,
+      "endMs": 259840
     },
     {
       "word": "Leave",
-      "startMs": 260600,
-      "endMs": 260720
+      "startMs": 259840,
+      "endMs": 260240
     },
     {
       "word": "your",
-      "startMs": 260720,
-      "endMs": 260920
+      "startMs": 260240,
+      "endMs": 260460
     },
     {
       "word": "answer",
-      "startMs": 260920,
-      "endMs": 261240
+      "startMs": 260460,
+      "endMs": 260800
     },
     {
       "word": "below",
-      "startMs": 261240,
-      "endMs": 261660
+      "startMs": 260800,
+      "endMs": 261200
     },
     {
       "word": "and",
-      "startMs": 261660,
-      "endMs": 262080
+      "startMs": 261200,
+      "endMs": 261620
     },
     {
       "word": "subscribe",
-      "startMs": 262080,
-      "endMs": 262580
+      "startMs": 261620,
+      "endMs": 262140
     },
     {
       "word": "for",
-      "startMs": 262580,
-      "endMs": 262940
+      "startMs": 262140,
+      "endMs": 262500
     },
     {
       "word": "more",
-      "startMs": 262940,
-      "endMs": 263180
+      "startMs": 262500,
+      "endMs": 262740
     },
     {
       "word": "source",
-      "startMs": 263180,
-      "endMs": 263480
+      "startMs": 262740,
+      "endMs": 263040
     },
     {
       "word": "deep",
-      "startMs": 263480,
-      "endMs": 263760
+      "startMs": 263040,
+      "endMs": 263300
     },
     {
       "word": "dives.",
-      "startMs": 263760,
-      "endMs": 264140
+      "startMs": 263300,
+      "endMs": 263740
     }
   ]
 }
