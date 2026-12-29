@@ -24,93 +24,509 @@
       "sfx": "click",
       "narration": "In late December twenty twenty-six, an Anthropic engineer posted something you rarely hear from an AI safety lab. He wrote that Claude should be allowed to kill in some circumstances—comparing it to police and the military having guns. Then he deleted it. Yet ten months earlier, Anthropic risked a two-hundred-million-dollar Pentagon contract fighting the exact opposite battle.",
       "visual": {
-        "type": "kinetic_slam",
-        "kicker": "DEC 2026 · INVESTIGATIVE DOSSIER",
-        "lines": ["ALLOWED TO KILL?", "THEN DELETED IT"],
-        "accentLineIndex": 0,
-        "accentColor": "#fbbf24"
+        "type": "ui_zoom",
+        "src": "episodes/anthropic-claude-allowed-to-kill/media/real/tomshardware_headline.png",
+        "urlDisplay": "tomshardware.com · Dec 2026",
+        "fit": "contain",
+        "bgColor": "#0a0d12",
+        "focusX": 50,
+        "focusY": 24,
+        "startZoom": 1.0,
+        "endZoom": 1.04,
+        "highlightRect": {
+          "xPct": 5,
+          "yPct": 11,
+          "wPct": 89,
+          "hPct": 10,
+          "color": "#facc15"
+        }
       },
-      "overlays": []
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b01_deleted_reply",
+          "atWord": "wrote",
+          "transition": "hard_cut",
+          "sfx": "thud",
+          "visual": {
+            "type": "ui_zoom",
+            "src": "episodes/anthropic-claude-allowed-to-kill/media/real/x_mgraczyk_reply_dated.png",
+            "urlDisplay": "Archived @mgraczyk reply · 12/22/26 · 417 views",
+            "fit": "contain",
+            "bgColor": "#0a0d12",
+            "focusX": 50,
+            "focusY": 50,
+            "startZoom": 1.0,
+            "endZoom": 1.04
+          },
+          "overlays": [
+            {
+              "type": "tape_banner",
+              "text": "POST DELETED · ARCHIVED CAPTURE",
+              "delayFrac": 0.45,
+              "yPct": 88,
+              "rotateDeg": 0,
+              "bgColor": "#e11d48",
+              "textColor": "#f8fafc",
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "id": "b01_diptych",
+          "atWord": "Yet",
+          "transition": "hard_cut",
+          "sfx": "whoosh",
+          "visual": {
+            "type": "collage",
+            "layout": "split_2",
+            "panels": [
+              {
+                "src": "episodes/anthropic-claude-allowed-to-kill/media/real/anthropic_dow_statement.png",
+                "mediaType": "image",
+                "fit": "contain",
+                "objectPosition": "top center",
+                "label": "FEB 2026 · $200M STANDOFF",
+                "accentColor": "#10b981",
+                "delayFrac": 0
+              },
+              {
+                "src": "episodes/anthropic-claude-allowed-to-kill/media/real/x_mgraczyk_reply_dated.png",
+                "mediaType": "image",
+                "fit": "contain",
+                "objectPosition": "center center",
+                "label": "DEC 2026 · DELETED POST",
+                "accentColor": "#e11d48",
+                "delayFrac": 0.14
+              }
+            ]
+          },
+          "overlays": []
+        },
+        {
+          "id": "b01_title",
+          "atWord": "fighting",
+          "transition": "hard_cut",
+          "sfx": "none",
+          "visual": {
+            "type": "kinetic_slam",
+            "kicker": "INVESTIGATIVE DOSSIER · DEC 2026",
+            "lines": ["ALLOWED TO KILL?", "CLAUDE'S CONSTITUTION"],
+            "accentLineIndex": 0,
+            "accentColor": "#fbbf24"
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c02_pentagon_ultimatum",
       "tone": "deadpan",
       "transition": "hard_cut",
       "pauseAfterMs": 420,
-      "sfx": "none",
+      "sfx": "click",
       "narration": "To see why this stung, step back to February. Anthropic held a two-hundred-million-dollar Pentagon contract running Claude on classified networks. Defense Secretary Pete Hegseth demanded it drop its safety exclusions for \"all lawful use\"—specifically bans on mass domestic surveillance and fully autonomous weapons.",
       "visual": {
-        "type": "kinetic_slam",
-        "kicker": "FEB 2026 · PENTAGON",
-        "lines": ["$200M CONTRACT", "ALL LAWFUL USE"],
-        "accentLineIndex": 0,
-        "accentColor": "#fbbf24"
+        "type": "ui_zoom",
+        "src": "episodes/anthropic-claude-allowed-to-kill/media/real/armscontrol_tight.png",
+        "urlDisplay": "armscontrol.org · Apr 2026",
+        "fit": "contain",
+        "bgColor": "#0a0d12",
+        "focusX": 50,
+        "focusY": 42,
+        "startZoom": 1.0,
+        "endZoom": 1.03,
+        "highlightRect": {
+          "xPct": 2,
+          "yPct": 34,
+          "wPct": 94,
+          "hPct": 11,
+          "color": "#facc15"
+        }
       },
-      "overlays": []
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b02_redlines_doc",
+          "atWord": "Defense",
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "ui_zoom",
+            "src": "episodes/anthropic-claude-allowed-to-kill/media/real/anthropic_dow_redlines.png",
+            "urlDisplay": "anthropic.com/news/statement-department-of-war · Feb 26, 2026",
+            "fit": "contain",
+            "bgColor": "#0a0d12",
+            "focusX": 50,
+            "focusY": 45,
+            "startZoom": 1.0,
+            "endZoom": 1.03,
+            "highlightRect": {
+              "xPct": 10,
+              "yPct": 50,
+              "wPct": 42,
+              "hPct": 4.2,
+              "color": "#facc15"
+            }
+          },
+          "overlays": [
+            {
+              "type": "tape_banner",
+              "text": "ULTIMATUM: FEB 27, 2026 · 5:01 PM",
+              "delayFrac": 0.12,
+              "yPct": 90,
+              "rotateDeg": 0,
+              "bgColor": "#fbbf24",
+              "textColor": "#0a0d12",
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "id": "b02_clash_split",
+          "atWord": "specifically",
+          "transition": "hard_cut",
+          "sfx": "none",
+          "visual": {
+            "type": "versus_split",
+            "title": "THE $200M CONTRACT STANDOFF",
+            "left": {
+              "name": "PENTAGON",
+              "tag": "FEB 2026",
+              "accent": "rose",
+              "points": [
+                "Demanded \"all lawful use\"",
+                "Targeted built-in safety bans",
+                "Deadline: Feb 27, 5:01 PM"
+              ]
+            },
+            "right": {
+              "name": "ANTHROPIC",
+              "tag": "RED LINES",
+              "accent": "emerald",
+              "points": [
+                "No mass domestic surveillance",
+                "No fully autonomous weapons",
+                "Offered R&D on reliability"
+              ]
+            }
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c03_blacklisting",
       "tone": "punchy",
       "transition": "hard_cut",
       "pauseAfterMs": 450,
-      "sfx": "none",
+      "sfx": "whoosh",
       "narration": "Anthropic said no. On February twenty-seventh, President Trump ordered federal agencies to phase out Anthropic within six months, and the Pentagon moved to brand it a national-security supply-chain risk—a label usually saved for foreign adversaries. That same day, OpenAI announced its own two-hundred-million-dollar classified defense deal.",
       "visual": {
-        "type": "kinetic_slam",
-        "kicker": "FEB 27, 2026",
-        "lines": ["SUPPLY-CHAIN RISK", "6-MONTH PHASE-OUT"],
-        "accentLineIndex": 0,
-        "accentColor": "#e11d48"
+        "type": "headline_stack",
+        "kicker": "FEB 27 – MAR 4, 2026 · FEDERAL FALLOUT",
+        "items": [
+          {
+            "publication": "FEDERAL DIRECTIVE",
+            "date": "FEB 27, 2026",
+            "headline": "President orders federal agencies to phase out Anthropic within six months",
+            "highlightPhrase": "six months",
+            "accentColor": "#fbbf24"
+          },
+          {
+            "publication": "DEPARTMENT OF DEFENSE",
+            "date": "MAR 4, 2026",
+            "headline": "Pentagon formally brands Anthropic a national-security \"supply chain risk\"",
+            "highlightPhrase": "supply chain risk",
+            "accentColor": "#fbbf24"
+          }
+        ]
       },
-      "overlays": []
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b03_timeline",
+          "atWord": "brand",
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "timeline_steps",
+            "title": "Eleven Days That Reshaped Defense AI",
+            "subtitle": "SOURCE: ARMS CONTROL ASSOCIATION · FEB–MAR 2026",
+            "accent": "amber",
+            "steps": [
+              {
+                "stepNumber": "FEB 24",
+                "title": "Ultimatum",
+                "detail": "Hegseth demands unrestricted \"any lawful use\" terms by Feb 27.",
+                "icon": "warning"
+              },
+              {
+                "stepNumber": "FEB 26",
+                "title": "Public Refusal",
+                "detail": "Amodei publishes statement holding both red lines.",
+                "icon": "shield"
+              },
+              {
+                "stepNumber": "FEB 27",
+                "title": "Phase-Out + Rival Deal",
+                "detail": "6-month federal ban ordered; OpenAI signs $200M deal.",
+                "icon": "bolt"
+              },
+              {
+                "stepNumber": "MAR 4",
+                "title": "Blacklist",
+                "detail": "DoD designates Anthropic a supply-chain risk.",
+                "icon": "lock"
+              }
+            ]
+          },
+          "overlays": []
+        },
+        {
+          "id": "b03_dow_statement",
+          "atWord": "same",
+          "transition": "hard_cut",
+          "sfx": "none",
+          "visual": {
+            "type": "ui_zoom",
+            "src": "episodes/anthropic-claude-allowed-to-kill/media/real/anthropic_dow_statement.png",
+            "urlDisplay": "anthropic.com/news/statement-department-of-war · Feb 26, 2026",
+            "fit": "contain",
+            "bgColor": "#0a0d12",
+            "focusX": 50,
+            "focusY": 28,
+            "startZoom": 1.0,
+            "endZoom": 1.03
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c04_court_split",
       "tone": "deadpan",
       "transition": "hard_cut",
       "pauseAfterMs": 550,
-      "sfx": "none",
+      "sfx": "click",
       "narration": "Anthropic sued—and the courts split in half. In August, a California federal judge permanently blocked one designation as unlawful retaliation. Then in September, a divided D C appeals court ruled two-to-one for the Pentagon under a separate supply-chain law. Anthropic literally went to court over autonomous weapons.",
       "visual": {
-        "type": "kinetic_slam",
-        "kicker": "AUG–SEP 2026",
-        "lines": ["N.D. CAL: BLOCKED", "D.C. CIR: 2–1 PENTAGON"],
-        "accentLineIndex": 1,
-        "accentColor": "#fbbf24"
+        "type": "versus_split",
+        "title": "FEDERAL COURTS SPLIT IN TWO (2026)",
+        "left": {
+          "name": "N.D. CAL. (AUG 27)",
+          "tag": "ANTHROPIC WIN",
+          "accent": "emerald",
+          "points": [
+            "Judge Rita F. Lin (59-page order)",
+            "Permanent injunction (10 U.S.C. § 3252)",
+            "Ruled unlawful retaliation"
+          ]
+        },
+        "right": {
+          "name": "D.C. CIRCUIT (SEP 25)",
+          "tag": "2–1 PENTAGON",
+          "accent": "amber",
+          "points": [
+            "Judges Katsas & Rao (majority)",
+            "Upheld under separate FASCSA law",
+            "Dissent: Judge Karen Henderson"
+          ]
+        }
       },
-      "overlays": []
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b04_lin_quote",
+          "atWord": "August",
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "headline_card",
+            "source": "N.D. CAL. · NO. 26-CV-01996-RFL",
+            "date": "AUG 27, 2026",
+            "badge": "PERMANENT INJUNCTION",
+            "accent": "emerald",
+            "headline": "“The empty invocation of national security is not a blank check to punish and retaliate against government critics.”",
+            "highlightPhrase": "not a blank check",
+            "summary": "U.S. District Judge Rita F. Lin · Reported via National Law Review & Legal 500"
+          },
+          "overlays": []
+        },
+        {
+          "id": "b04_cbs_clip",
+          "atWord": "September",
+          "transition": "hard_cut",
+          "sfx": "none",
+          "visual": {
+            "type": "video_clip",
+            "src": "episodes/anthropic-claude-allowed-to-kill/media/real/clips/dario_cbs_1.mp4",
+            "objectPosition": "center 20%",
+            "zoom": 1.03,
+            "dim": 0.04,
+            "sourceTag": "CBS NEWS · FEB 28, 2026 · DARIO AMODEI",
+            "sourceTagPosition": "bottom-left"
+          },
+          "overlays": []
+        },
+        {
+          "id": "b04_dc_circuit_card",
+          "atWord": "separate",
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "headline_card",
+            "source": "D.C. CIRCUIT · NO. 26-1049",
+            "date": "SEP 25, 2026",
+            "badge": "2–1 FOR PENTAGON",
+            "accent": "amber",
+            "headline": "Appeals court upholds Defense Department supply-chain restriction under FASCSA",
+            "highlightPhrase": "supply-chain restriction",
+            "summary": "Majority: Judges Katsas & Rao · Dissent: Judge Karen LeCraft Henderson · Active split with N.D. Cal."
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c05_constitution_v2",
       "tone": "punchy",
       "transition": "hard_cut",
       "pauseAfterMs": 420,
-      "sfx": "none",
+      "sfx": "click",
       "narration": "Then on December twenty-first, Anthropic released version two of Claude's Constitution—its public rulebook for how Claude should reason. It reorganized the text around Claude's role as a collaborator, added multi-agent norms, and kept seven absolute hard constraints.",
       "visual": {
-        "type": "kinetic_slam",
-        "kicker": "DEC 21, 2026",
-        "lines": ["CLAUDE'S CONSTITUTION", "VERSION 2"],
-        "accentLineIndex": 1,
-        "accentColor": "#fbbf24"
+        "type": "ui_zoom",
+        "src": "episodes/anthropic-claude-allowed-to-kill/media/real/constitution_top.png",
+        "urlDisplay": "anthropic.com/constitution · Dec 21, 2026",
+        "fit": "contain",
+        "bgColor": "#0a0d12",
+        "focusX": 50,
+        "focusY": 28,
+        "startZoom": 1.0,
+        "endZoom": 1.04
       },
-      "overlays": []
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b05_v2_schematic",
+          "atWord": "reorganized",
+          "transition": "hard_cut",
+          "sfx": "none",
+          "visual": {
+            "type": "whiteboard",
+            "paperStyle": "whiteboard",
+            "kicker": "DEC 21, 2026 · VERSION 2",
+            "title": "What Changed in Claude's Constitution",
+            "items": [
+              {
+                "step": "SHIFT 01",
+                "label": "AI Collaborator",
+                "subtext": "Reorganized around role and character vs. rigid ranking",
+                "shape": "box",
+                "accentColor": "#0f172a",
+                "crossedOut": false
+              },
+              {
+                "step": "SHIFT 02",
+                "label": "Multi-Agent Norms",
+                "subtext": "New rules for working alongside other AI agents",
+                "shape": "box",
+                "accentColor": "#0f172a",
+                "crossedOut": false
+              },
+              {
+                "step": "CORE",
+                "label": "7 Hard Constraints",
+                "subtext": "Absolute bright lines regardless of instructions",
+                "shape": "box",
+                "accentColor": "#d97706",
+                "crossedOut": false
+              }
+            ],
+            "note": "Updated from Jan 21, 2026 v1 · Source: anthropic.com/constitution"
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c06_hard_constraints",
       "tone": "deadpan",
       "transition": "hard_cut",
       "pauseAfterMs": 500,
-      "sfx": "none",
+      "sfx": "click",
       "narration": "Bright lines Claude must never cross, whoever asks. Power-grid attacks. Mass-casualty weapons. Undermining Anthropic's oversight. Child abuse material. Harmful offensive cyber operations. And right at the top—lines one and two. Don't kill or disempower \"a large fraction of humanity.\" And don't seize \"illegitimate\" extreme control.",
       "visual": {
-        "type": "kinetic_slam",
-        "kicker": "HARD CONSTRAINTS",
-        "lines": ["LARGE FRACTION", "OF HUMANITY"],
-        "accentLineIndex": 0,
-        "accentColor": "#fbbf24"
+        "type": "ui_zoom",
+        "src": "episodes/anthropic-claude-allowed-to-kill/media/real/constitution_hard_constraints.png",
+        "urlDisplay": "anthropic.com/constitution#hard-constraints",
+        "fit": "contain",
+        "bgColor": "#0a0d12",
+        "focusX": 50,
+        "focusY": 50,
+        "startZoom": 1.0,
+        "endZoom": 1.03
       },
-      "overlays": []
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b06_7_rules_exact",
+          "atWord": "Power",
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "ui_zoom",
+            "src": "episodes/anthropic-claude-allowed-to-kill/media/real/constitution_7_constraints_exact.png",
+            "urlDisplay": "anthropic.com/constitution · verbatim Section IV",
+            "fit": "contain",
+            "bgColor": "#0a0d12",
+            "focusX": 50,
+            "focusY": 32,
+            "startZoom": 1.0,
+            "endZoom": 1.04,
+            "highlightRect": {
+              "xPct": 9,
+              "yPct": 24,
+              "wPct": 83,
+              "hPct": 14,
+              "color": "#facc15"
+            }
+          },
+          "overlays": []
+        },
+        {
+          "id": "b06_v1_v2_diff",
+          "atWord": "right",
+          "transition": "hard_cut",
+          "sfx": "none",
+          "visual": {
+            "type": "versus_split",
+            "title": "HARD CONSTRAINT #1 · WORDING SHIFT",
+            "left": {
+              "name": "v1 · JAN 21, 2026",
+              "tag": "PREVIOUS",
+              "accent": "cyan",
+              "points": [
+                "\"Kill or disempower the vast majority of humanity\"",
+                "4 strictly ranked core values",
+                "Original baseline draft"
+              ]
+            },
+            "right": {
+              "name": "v2 · DEC 21, 2026",
+              "tag": "UPDATED",
+              "accent": "amber",
+              "points": [
+                "\"Kill or disempower a large fraction of humanity\"",
+                "Line #2: \"illegitimate\" extreme control",
+                "Still 7 absolute stop lines"
+              ]
+            }
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c07_fairness_check",
@@ -120,47 +536,145 @@
       "sfx": "none",
       "narration": "To be fair to the document: that doesn't bless killing smaller groups. Those seven rules are emergency, civilization-scale stop lines that override every instruction. Smaller-scale harm still falls under Claude's broader values and anti-harm training—not some loophole saying \"under one percent is fair game.\"",
       "visual": {
-        "type": "kinetic_slam",
-        "kicker": "CONTEXT",
-        "lines": ["STOP LINES ≠", "LOOPHOLE"],
-        "accentLineIndex": 0,
-        "accentColor": "#10b981"
+        "type": "flow_diagram",
+        "kicker": "FAIR READING",
+        "title": "How Claude's Rulebook Actually Works",
+        "nodes": [
+          {
+            "step": "LAYER 01",
+            "title": "7 Hard Constraints",
+            "detail": "Absolute civilization-scale stop lines that override every prompt or operator instruction.",
+            "accentColor": "#fbbf24"
+          },
+          {
+            "step": "LAYER 02",
+            "title": "Broader Values",
+            "detail": "Strong default opposition to individual harm, guided by contextual judgment rather than brittle rules.",
+            "accentColor": "#10b981"
+          }
+        ],
+        "footerNote": "No — the constitution does NOT authorize killing below that threshold."
       },
-      "overlays": []
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b07_verbatim_caveat",
+          "atWord": "Smaller",
+          "wordOccurrence": 2,
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "quote_card",
+            "author": "Claude's Constitution v2",
+            "handle": "anthropic.com/constitution",
+            "role": "Section IV · Hard Constraints",
+            "badgeText": "VERBATIM",
+            "accent": "emerald",
+            "quote": "These don't exhaust the actions that we expect Claude should never take. Rather, they are cases where the stakes are high enough and/or the exceptions rare enough that we think a hard-coded response is worth its costs.",
+            "highlightPhrase": "don't exhaust the actions"
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c08_daniel_litt",
       "tone": "punchy",
       "transition": "hard_cut",
       "pauseAfterMs": 520,
-      "sfx": "none",
+      "sfx": "click",
       "narration": "That question came from Daniel Litt, a mathematics professor at the University of Toronto. Reading those two constraints, Litt posted on X: \"Of course we don't want Claude to illegitimately seize power or kill a huge number of people. What worries me is that putting this in Claude's constitution suggests—to me and presumably to Claude—that its writers believe Claude should have autonomy to kill, disempower, etc. in some circumstances.\"",
       "ttsText": "That question came from Daniel Litt, a mathematics professor at the University of Toronto. Reading those two constraints, Litt posted on X: Of course we don't want Claude to illegitimately seize power or kill a huge number of people. What worries me is that putting this in Claude's constitution suggests, to me and presumably to Claude, that its writers believe Claude should have autonomy to kill, disempower, et cetera, in some circumstances.",
       "visual": {
-        "type": "kinetic_slam",
-        "kicker": "@LITTMATH · UNIV. OF TORONTO",
-        "lines": ["AUTONOMY TO KILL", "IN SOME CIRCUMSTANCES"],
-        "accentLineIndex": 0,
-        "accentColor": "#fbbf24"
+        "type": "headline_card",
+        "source": "DANIEL LITT · @LITTMATH",
+        "date": "DEC 22, 2026",
+        "badge": "UNIV. OF TORONTO",
+        "accent": "amber",
+        "headline": "Mathematics professor questions the qualifiers inside Claude's Constitution v2",
+        "summary": "Why write \"large fraction\" and \"illegitimate\" — and what does that imply to the model itself?"
       },
-      "overlays": []
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b08_litt_quote",
+          "atWord": "course",
+          "transition": "hard_cut",
+          "sfx": "none",
+          "visual": {
+            "type": "quote_card",
+            "author": "Daniel Litt",
+            "handle": "@littmath",
+            "role": "Mathematics Professor · University of Toronto",
+            "timestamp": "Dec 22, 2026 · Verbatim via Kotaku & Tom's Hardware",
+            "badgeText": "VERBATIM",
+            "accent": "amber",
+            "quote": "Of course we don't want Claude to illegitimately seize power or kill a huge number of people. What worries me is that putting this in Claude's constitution suggests (to me and presumably to Claude) that its writers believe Claude should have autonomy to kill, disempower, etc. in some circumstances.",
+            "highlightPhrase": "autonomy to kill, disempower, etc. in some circumstances"
+          },
+          "overlays": []
+        },
+        {
+          "id": "b08_why_matters",
+          "atWord": "disempower",
+          "transition": "hard_cut",
+          "sfx": "none",
+          "visual": {
+            "type": "kinetic_slam",
+            "kicker": "WHY IT MATTERS",
+            "lines": ["LAWYERS READ IT.", "SO DOES CLAUDE."],
+            "accentLineIndex": 1,
+            "accentColor": "#fbbf24"
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c09_who_is_graczyk",
       "tone": "deadpan",
       "transition": "hard_cut",
       "pauseAfterMs": 450,
-      "sfx": "none",
+      "sfx": "click",
       "narration": "Replying to Litt was Michael Graczyk—a Member of Technical Staff at Anthropic on reinforcement learning, formerly at Google Research, Instagram, and comma dot A I. Worth noting: his bio states his views are his own, not company policy.",
       "ttsText": "Replying to Litt was Michael Grah-chik, a Member of Technical Staff at Anthropic on reinforcement learning, formerly at Google Research, Instagram, and comma dot A I. Worth noting: his bio states his views are his own, not company policy.",
       "visual": {
-        "type": "kinetic_slam",
-        "kicker": "MEMBER OF TECHNICAL STAFF",
-        "lines": ["MICHAEL GRACZYK", "VIEWS ARE MY OWN"],
-        "accentLineIndex": 0,
-        "accentColor": "#fbbf24"
+        "type": "ui_zoom",
+        "src": "episodes/anthropic-claude-allowed-to-kill/media/real/mgraczyk_bio_tight.png",
+        "urlDisplay": "mgraczyk.com · public bio",
+        "fit": "contain",
+        "bgColor": "#0a0d12",
+        "focusX": 50,
+        "focusY": 62,
+        "startZoom": 1.0,
+        "endZoom": 1.04,
+        "highlightRect": {
+          "xPct": 4,
+          "yPct": 62,
+          "wPct": 90,
+          "hPct": 8,
+          "color": "#facc15"
+        }
       },
-      "overlays": []
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b09_disclaimer",
+          "atWord": "Worth",
+          "transition": "hard_cut",
+          "sfx": "none",
+          "visual": {
+            "type": "headline_card",
+            "source": "PERSONAL ACCOUNT DISCLAIMER",
+            "date": "CONTEXT",
+            "badge": "NOT OFFICIAL POLICY",
+            "accent": "emerald",
+            "headline": "His X bio states his views are his own — not Anthropic's official policy.",
+            "summary": "Public role: Member of Technical Staff (Reinforcement Learning). Not publicly identified as an author of Claude's Constitution."
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c10_deleted_quote_1",
@@ -171,13 +685,48 @@
       "sfx": "none",
       "narration": "Verbatim, before he deleted it: \"I believe Claude should be allowed to kill in some circumstances, for the same reasons we allow the military and police to have guns. And completely agree it should be democratic to some extent, like how we require congressional declarations of war.\"",
       "visual": {
-        "type": "kinetic_slam",
-        "kicker": "POST DELETED",
-        "lines": ["ALLOWED TO KILL", "MILITARY & POLICE"],
-        "accentLineIndex": 0,
-        "accentColor": "#e11d48"
+        "type": "ui_zoom",
+        "src": "episodes/anthropic-claude-allowed-to-kill/media/real/x_mgraczyk_reply_dated.png",
+        "urlDisplay": "Archived @mgraczyk reply · 3:15 PM · 12/22/26 · 417 views",
+        "fit": "contain",
+        "bgColor": "#0a0d12",
+        "focusX": 50,
+        "focusY": 50,
+        "startZoom": 1.0,
+        "endZoom": 1.04
       },
-      "overlays": []
+      "overlays": [
+        {
+          "type": "tape_banner",
+          "text": "POST DELETED",
+          "delayFrac": 0.62,
+          "yPct": 89,
+          "rotateDeg": 0,
+          "bgColor": "#e11d48",
+          "textColor": "#f8fafc",
+          "sfx": "thud"
+        }
+      ],
+      "beats": [
+        {
+          "id": "b10_verbatim_card",
+          "atWord": "completely",
+          "transition": "hard_cut",
+          "sfx": "none",
+          "visual": {
+            "type": "quote_card",
+            "author": "Michael Graczyk",
+            "handle": "@mgraczyk",
+            "role": "Anthropic RL Engineer (personal account)",
+            "timestamp": "3:15 PM · Dec 22, 2026 · Deleted post",
+            "badgeText": "DELETED",
+            "accent": "rose",
+            "quote": "I believe Claude should be allowed to kill in some circumstances, for the same reasons we allow the military and police to have guns. And completely agree it should be democratic to some extent, like how we require congressional declarations of war.",
+            "highlightPhrase": "military and police to have guns"
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c11_deleted_quote_2",
@@ -185,51 +734,198 @@
       "transition": "hard_cut",
       "pauseAfterMs": 850,
       "musicDrop": true,
-      "sfx": "none",
+      "sfx": "click",
       "narration": "In a related thread on superintelligence, Graczyk went further. He called \"control\" an \"illusion,\" saying modern civilization is already a handover—no less meaningful than handing power to aligned superintelligence. His closing line: \"The elite who are in control do not need to be human.\"",
       "ttsText": "In a related thread on superintelligence, Grah-chik went further. He called control an illusion, saying modern civilization is already a handover, no less meaningful than handing power to aligned superintelligence. His closing line: The elite who are in control do not need to be human.",
       "visual": {
-        "type": "kinetic_slam",
-        "kicker": "RELATED THREAD",
-        "lines": ["DO NOT NEED", "TO BE HUMAN"],
-        "accentLineIndex": 1,
-        "accentColor": "#e11d48"
+        "type": "ui_zoom",
+        "src": "episodes/anthropic-claude-allowed-to-kill/media/real/officechai_headline.png",
+        "urlDisplay": "officechai.com · Dec 27, 2026",
+        "fit": "contain",
+        "bgColor": "#0a0d12",
+        "focusX": 50,
+        "focusY": 24,
+        "startZoom": 1.0,
+        "endZoom": 1.03,
+        "highlightRect": {
+          "xPct": 2,
+          "yPct": 5,
+          "wPct": 93,
+          "hPct": 27,
+          "color": "#facc15"
+        }
       },
-      "overlays": []
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b11_full_thread",
+          "atWord": "modern",
+          "transition": "hard_cut",
+          "sfx": "none",
+          "visual": {
+            "type": "ui_zoom",
+            "src": "episodes/anthropic-claude-allowed-to-kill/media/real/officechai_elite_thread.png",
+            "urlDisplay": "Archived X thread · Dec 26, 2026",
+            "fit": "contain",
+            "bgColor": "#0a0d12",
+            "focusX": 50,
+            "focusY": 65,
+            "startZoom": 1.0,
+            "endZoom": 1.04
+          },
+          "overlays": []
+        },
+        {
+          "id": "b11_elite_line",
+          "atWord": "closing",
+          "transition": "hard_cut",
+          "sfx": "thud",
+          "visual": {
+            "type": "ui_zoom",
+            "src": "episodes/anthropic-claude-allowed-to-kill/media/real/x_mgraczyk_elite_line.png",
+            "urlDisplay": "@mgraczyk · 5:37 AM · Dec 26, 2026 · 284.5K views",
+            "fit": "contain",
+            "bgColor": "#0a0d12",
+            "focusX": 50,
+            "focusY": 44,
+            "startZoom": 1.0,
+            "endZoom": 1.04,
+            "highlightRect": {
+              "xPct": 2,
+              "yPct": 34,
+              "wPct": 78,
+              "hPct": 19,
+              "color": "#facc15"
+            }
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c12_press_and_arbus",
       "tone": "punchy",
       "transition": "hard_cut",
       "pauseAfterMs": 450,
-      "sfx": "none",
+      "sfx": "whoosh",
       "narration": "Screenshots spread fast across X, Reddit, and tech press—from Tom's Hardware to Kotaku to Cybernews. Graczyk deleted the post, and Anthropic moved quickly to distance itself. Edwin Arbus, Anthropic's interim head of communications, replied on X: \"I don't think it's ok and I'm glad Michael deleted that tweet.\"",
       "ttsText": "Screenshots spread fast across X, Reddit, and tech press, from Tom's Hardware to Kotaku to Cybernews. Grah-chik deleted the post, and Anthropic moved quickly to distance itself. Edwin Arbus, Anthropic's interim head of communications, replied on X: I don't think it's okay and I'm glad Michael deleted that tweet.",
       "visual": {
-        "type": "kinetic_slam",
-        "kicker": "ANTHROPIC RESPONSE",
-        "lines": ["NOT OK", "GLAD HE DELETED IT"],
-        "accentLineIndex": 0,
-        "accentColor": "#fbbf24"
+        "type": "headline_stack",
+        "kicker": "TECH PRESS COVERAGE · LATE DEC 2026",
+        "items": [
+          {
+            "publication": "TOM'S HARDWARE",
+            "headline": "Anthropic engineer says Claude 'should be allowed to kill in some circumstances'",
+            "highlightPhrase": "allowed to kill",
+            "accentColor": "#fbbf24"
+          },
+          {
+            "publication": "KOTAKU",
+            "headline": "Anthropic Employee Says That Claude Should Be Allowed to Kill",
+            "highlightPhrase": "Should Be Allowed to Kill",
+            "accentColor": "#fbbf24"
+          },
+          {
+            "publication": "CYBERNEWS",
+            "headline": "Claude should be allowed to kill, says Anthropic employee; company reacts",
+            "highlightPhrase": "company reacts",
+            "accentColor": "#fbbf24"
+          }
+        ]
       },
-      "overlays": []
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b12_arbus_reply",
+          "atWord": "Edwin",
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "quote_card",
+            "author": "Edwin Arbus",
+            "handle": "@edwinarbus",
+            "role": "Interim Head of Communications · Anthropic",
+            "timestamp": "Reported Dec 27, 2026 · X reply",
+            "badgeText": "ANTHROPIC COMMS",
+            "accent": "amber",
+            "quote": "I don't think it's ok and I'm glad Michael deleted that tweet. Dario wrote about a similar topic last month.",
+            "highlightPhrase": "I'm glad Michael deleted that tweet"
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c13_amodei_link",
       "tone": "deadpan",
       "transition": "hard_cut",
       "pauseAfterMs": 480,
-      "sfx": "none",
+      "sfx": "click",
       "narration": "Arbus linked to a post CEO Dario Amodei wrote on November twenty-fifth: \"No, I do not believe that we should 'surrender human free will' to AI systems, and it's absurd to suggest that I do.\" What Arbus didn't address? The phrasing inside Claude's constitution itself.",
-      "ttsText": "Arbus linked to a post C E O Dario am-uh-day-ee wrote on November twenty-fifth: No, I do not believe that we should surrender human free will to A I systems, and it's absurd to suggest that I do. What Arbus didn't address? The phrasing inside Claude's constitution itself.",
       "visual": {
-        "type": "kinetic_slam",
-        "kicker": "NOV 25, 2026",
-        "lines": ["FREE WILL", "ABSURD TO SUGGEST"],
-        "accentLineIndex": 1,
-        "accentColor": "#10b981"
+        "type": "ui_zoom",
+        "src": "episodes/anthropic-claude-allowed-to-kill/media/real/techcrunch_amodei.png",
+        "urlDisplay": "techcrunch.com · Nov 25, 2026",
+        "fit": "contain",
+        "bgColor": "#0a0d12",
+        "focusX": 68,
+        "focusY": 48,
+        "startZoom": 1.0,
+        "endZoom": 1.04
       },
-      "overlays": []
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b13_amodei_x",
+          "atWord": "believe",
+          "transition": "hard_cut",
+          "sfx": "none",
+          "visual": {
+            "type": "ui_zoom",
+            "src": "episodes/anthropic-claude-allowed-to-kill/media/real/x_dario_amodei_nov25_tight.png",
+            "urlDisplay": "x.com/DarioAmodei/status/2125656399392690605 · Nov 25, 2026",
+            "fit": "contain",
+            "bgColor": "#0a0d12",
+            "focusX": 50,
+            "focusY": 35,
+            "startZoom": 1.0,
+            "endZoom": 1.04
+          },
+          "overlays": []
+        },
+        {
+          "id": "b13_ledger",
+          "atWord": "address",
+          "transition": "hard_cut",
+          "sfx": "none",
+          "visual": {
+            "type": "versus_split",
+            "title": "RESPONSE STATUS · LATE DEC 2026",
+            "left": {
+              "name": "ADDRESSED",
+              "tag": "PUBLIC",
+              "accent": "emerald",
+              "points": [
+                "Distanced from Graczyk's tweet",
+                "Linked Amodei's Nov 25 post",
+                "Post deleted by employee"
+              ]
+            },
+            "right": {
+              "name": "UNADDRESSED",
+              "tag": "OPEN",
+              "accent": "amber",
+              "points": [
+                "Constitution v2 wording unchanged",
+                "No formal press release issued",
+                "No public disciplinary notice"
+              ]
+            }
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c14_tension",
@@ -239,29 +935,145 @@
       "sfx": "none",
       "narration": "Beyond the outrage, the tension here isn't going away. Anthropic fought the Pentagon in federal court to keep Claude out of fully autonomous weapons. Yet one of its own engineers publicly wondered if democracies might someday treat AI force like a badge or a rifle.",
       "visual": {
-        "type": "kinetic_slam",
-        "kicker": "THE REAL TENSION",
-        "lines": ["COURTROOM LINE", "VS. DEMOCRATIC FORCE"],
-        "accentLineIndex": 0,
-        "accentColor": "#fbbf24"
+        "type": "video_clip",
+        "src": "episodes/anthropic-claude-allowed-to-kill/media/real/clips/dario_cbs_2.mp4",
+        "objectPosition": "center 22%",
+        "zoom": 1.03,
+        "dim": 0.04,
+        "sourceTag": "CBS NEWS · FEB 28, 2026 · DARIO AMODEI",
+        "sourceTagPosition": "bottom-left"
       },
-      "overlays": []
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b14_dow_callback",
+          "atWord": "federal",
+          "transition": "hard_cut",
+          "sfx": "none",
+          "visual": {
+            "type": "ui_zoom",
+            "src": "episodes/anthropic-claude-allowed-to-kill/media/real/anthropic_dow_redlines.png",
+            "urlDisplay": "anthropic.com/news/statement-department-of-war · Feb 26, 2026",
+            "fit": "contain",
+            "bgColor": "#0a0d12",
+            "focusX": 50,
+            "focusY": 55,
+            "startZoom": 1.0,
+            "endZoom": 1.03,
+            "highlightRect": {
+              "xPct": 10,
+              "yPct": 50,
+              "wPct": 42,
+              "hPct": 4.2,
+              "color": "#facc15"
+            }
+          },
+          "overlays": []
+        },
+        {
+          "id": "b14_tension_split",
+          "atWord": "Yet",
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "versus_split",
+            "title": "THE UNRESOLVED TENSION",
+            "left": {
+              "name": "COMPANY & COURTS",
+              "tag": "FEB–SEP 2026",
+              "accent": "emerald",
+              "points": [
+                "Refused fully autonomous weapons",
+                "Lost $200M defense contract",
+                "Fought supply-chain risk label"
+              ]
+            },
+            "right": {
+              "name": "OPEN QUESTION",
+              "tag": "DEC 2026",
+              "accent": "rose",
+              "points": [
+                "If AI gains lethal capability,",
+                "who gets to authorize it —",
+                "a lab's rules, or a legislature?"
+              ]
+            }
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c15_wording_matters",
       "tone": "punchy",
       "transition": "hard_cut",
       "pauseAfterMs": 500,
-      "sfx": "none",
+      "sfx": "click",
       "narration": "That's why words like \"large fraction\" and \"illegitimate\" matter. Loopholes rarely start with villains—they start with polite caveats written by smart people assuming the next exception stays reasonable. Deleting a tweet erases the post; it doesn't answer the question.",
       "visual": {
         "type": "kinetic_slam",
-        "kicker": "WHY WORDS MATTER",
-        "lines": ["DELETES THE POST", "NOT THE QUESTION"],
-        "accentLineIndex": 1,
+        "kicker": "CLAUDE'S CONSTITUTION V2 · KEY QUALIFIERS",
+        "lines": ["\"LARGE FRACTION\"", "\"ILLEGITIMATE\""],
+        "accentLineIndex": 0,
         "accentColor": "#fbbf24"
       },
-      "overlays": []
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b15_loopholes_flow",
+          "atWord": "Loopholes",
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "whiteboard",
+            "paperStyle": "chalkboard",
+            "kicker": "HOW AMBIGUITY GROWS",
+            "title": "From Caveat to Exception",
+            "items": [
+              {
+                "step": "STEP 01",
+                "label": "Polite Caveat",
+                "subtext": "\"Large fraction\" · \"illegitimate\"",
+                "shape": "box",
+                "accentColor": "#fbbf24",
+                "crossedOut": false
+              },
+              {
+                "step": "STEP 02",
+                "label": "Reasonable Use",
+                "subtext": "Edge cases left to future judgment",
+                "shape": "box",
+                "accentColor": "#38bdf8",
+                "crossedOut": false
+              },
+              {
+                "step": "STEP 03",
+                "label": "Wide Loophole",
+                "subtext": "Who defines the next exception?",
+                "shape": "box",
+                "accentColor": "#e11d48",
+                "crossedOut": false
+              }
+            ],
+            "note": "Clarity in rules matters before the capability arrives."
+          },
+          "overlays": []
+        },
+        {
+          "id": "b15_erases_post",
+          "atWord": "Deleting",
+          "transition": "hard_cut",
+          "sfx": "thud",
+          "visual": {
+            "type": "kinetic_slam",
+            "kicker": "THE TAKEAWAY",
+            "lines": ["DELETING A TWEET", "ERASES THE POST.", "NOT THE QUESTION."],
+            "accentLineIndex": 2,
+            "accentColor": "#e11d48"
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c16_closing",
@@ -272,12 +1084,30 @@
       "narration": "So here's the question left on the table: should any AI ever hold state-sanctioned lethal authority—even under a democratic vote? Leave your answer below, and subscribe for more sourced deep dives.",
       "visual": {
         "type": "kinetic_slam",
-        "kicker": "TECH BRIEF",
-        "lines": ["SHOULD ANY AI", "HOLD LETHAL FORCE?"],
-        "accentLineIndex": 0,
+        "kicker": "TECH BRIEF · DISCUSSION",
+        "lines": ["SHOULD ANY AI HOLD", "LETHAL AUTHORITY?"],
+        "accentLineIndex": 1,
         "accentColor": "#fbbf24"
       },
-      "overlays": []
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b16_sources",
+          "atWord": "Leave",
+          "transition": "hard_cut",
+          "sfx": "none",
+          "visual": {
+            "type": "headline_card",
+            "source": "PRIMARY SOURCES & REPORTING",
+            "date": "2026",
+            "badge": "TECH BRIEF",
+            "accent": "amber",
+            "headline": "Anthropic Constitution v2 · Dept. of War Statement · Tom's Hardware · OfficeChai · TechCrunch · Arms Control Assoc.",
+            "summary": "Subscribe for more sourced deep dives into AI policy and engineering."
+          },
+          "overlays": []
+        }
+      ]
     }
   ]
 }

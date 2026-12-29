@@ -1,0 +1,120 @@
+{
+  "slug": "anthropic-claude-allowed-to-kill",
+  "hasVoiceover": true,
+  "voiceoverFile": "voiceover.mp3",
+  "totalDurationMs": 265769,
+  "scenes": [
+    {
+      "id": "c01_hook",
+      "startMs": 0,
+      "speechEndMs": 20828,
+      "endMs": 21248,
+      "durationMs": 21248
+    },
+    {
+      "id": "c02_pentagon_ultimatum",
+      "startMs": 21248,
+      "speechEndMs": 37034,
+      "endMs": 37454,
+      "durationMs": 16206
+    },
+    {
+      "id": "c03_blacklisting",
+      "startMs": 37454,
+      "speechEndMs": 55246,
+      "endMs": 55696,
+      "durationMs": 18242
+    },
+    {
+      "id": "c04_court_split",
+      "startMs": 55696,
+      "speechEndMs": 72809,
+      "endMs": 73359,
+      "durationMs": 17663
+    },
+    {
+      "id": "c05_constitution_v2",
+      "startMs": 73359,
+      "speechEndMs": 86758,
+      "endMs": 87178,
+      "durationMs": 13819
+    },
+    {
+      "id": "c06_hard_constraints",
+      "startMs": 87178,
+      "speechEndMs": 103306,
+      "endMs": 103806,
+      "durationMs": 16628
+    },
+    {
+      "id": "c07_fairness_check",
+      "startMs": 103806,
+      "speechEndMs": 119930,
+      "endMs": 120410,
+      "durationMs": 16604
+    },
+    {
+      "id": "c08_daniel_litt",
+      "startMs": 120410,
+      "speechEndMs": 144275,
+      "endMs": 144795,
+      "durationMs": 24385
+    },
+    {
+      "id": "c09_who_is_graczyk",
+      "startMs": 144795,
+      "speechEndMs": 157898,
+      "endMs": 158348,
+      "durationMs": 13553
+    },
+    {
+      "id": "c10_deleted_quote_1",
+      "startMs": 158348,
+      "speechEndMs": 174149,
+      "endMs": 174999,
+      "durationMs": 16651
+    },
+    {
+      "id": "c11_deleted_quote_2",
+      "startMs": 174999,
+      "speechEndMs": 190088,
+      "endMs": 190938,
+      "durationMs": 15939
+    },
+    {
+      "id": "c12_press_and_arbus",
+      "startMs": 190938,
+      "speechEndMs": 207390,
+      "endMs": 207840,
+      "durationMs": 16902
+    },
+    {
+      "id": "c13_amodei_link",
+      "startMs": 207840,
+      "speechEndMs": 223262,
+      "endMs": 223742,
+      "durationMs": 15902
+    },
+    {
+      "id": "c14_tension",
+      "startMs": 223742,
+      "speechEndMs": 239046,
+      "endMs": 239526,
+      "durationMs": 15784
+    },
+    {
+      "id": "c15_wording_matters",
+      "startMs": 239526,
+      "speechEndMs": 252935,
+      "endMs": 253435,
+      "durationMs": 13909
+    },
+    {
+      "id": "c16_closing",
+      "startMs": 253435,
+      "speechEndMs": 264269,
+      "endMs": 265769,
+      "durationMs": 12334
+    }
+  ]
+}

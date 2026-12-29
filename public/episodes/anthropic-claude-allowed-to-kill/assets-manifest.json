@@ -1,0 +1,27 @@
+{
+  "episode": "anthropic-claude-allowed-to-kill",
+  "collectedAt": "2026-12-29",
+  "policy": "Zero memes, zero AI-generated faces, zero fabricated tweet metrics. All assets visually verified via read_file. Rejected 404/403 captures (apnews.com, legal500.com, kotaku.com, cybernews.com, fedscoop.com, clearinghouse.net) and mid-blink frame were deleted.",
+  "assets": [
+    { "file": "media/real/constitution_top.png", "source": "https://www.anthropic.com/constitution", "kind": "primary_screenshot", "verified": true },
+    { "file": "media/real/constitution_hard_constraints.png", "source": "https://www.anthropic.com/constitution#hard-constraints", "kind": "primary_screenshot", "verified": true },
+    { "file": "media/real/constitution_7_constraints_exact.png", "source": "https://www.anthropic.com/constitution#hard-constraints", "kind": "primary_clause_crop_2x", "verified": true },
+    { "file": "media/real/anthropic_dow_statement.png", "source": "https://www.anthropic.com/news/statement-department-of-war", "kind": "primary_screenshot", "verified": true },
+    { "file": "media/real/anthropic_dow_redlines.png", "source": "https://www.anthropic.com/news/statement-department-of-war", "kind": "primary_clause_crop_2x", "verified": true },
+    { "file": "media/real/armscontrol_tight.png", "source": "https://www.armscontrol.org/act/2026-04/news-briefs/pentagon-labels-ai-company-supply-chain-risk", "kind": "press_screenshot_crop", "verified": true },
+    { "file": "media/real/techcrunch_amodei.png", "source": "https://techcrunch.com/2026/11/25/anthropics-dario-amodei-calls-accusations-of-surrendering-human-control-to-ai-absurd/", "kind": "press_screenshot", "verified": true },
+    { "file": "media/real/x_dario_amodei_nov25_tight.png", "source": "https://x.com/DarioAmodei/status/2125656399392690605", "kind": "x_embed", "verified": true },
+    { "file": "media/real/tomshardware_headline.png", "source": "https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-engineer-says-claude-should-be-allowed-to-kill-in-some-circumstances-compares-lethal-ai-autonomy-to-police-military-and-congressionally-authorized-acts-of-war", "kind": "press_screenshot_crop", "verified": true },
+    { "file": "media/real/officechai_headline.png", "source": "https://officechai.com/ai/the-elite-who-are-in-control-dont-need-to-be-human-anthropic-employee-michael-graczyk/", "kind": "press_screenshot_crop", "verified": true },
+    { "file": "media/real/officechai_elite_thread.png", "source": "https://officechai.com/wp-content/uploads/2026/12/image-56.png", "kind": "archived_x_thread", "verified": true },
+    { "file": "media/real/x_mgraczyk_elite_line.png", "source": "https://officechai.com/wp-content/uploads/2026/12/image-56.png", "kind": "archived_x_crop", "verified": true },
+    { "file": "media/real/x_mgraczyk_reply_dated.png", "source": "archived screenshot embedded in Tom's Hardware article (3:15 PM · 12/22/26 · 417 Views)", "kind": "archived_deleted_x_crop", "verified": true },
+    { "file": "media/real/mgraczyk_bio_tight.png", "source": "https://mgraczyk.com/", "kind": "primary_bio_crop", "verified": true },
+    { "file": "media/real/dario_cbs_f1.jpg", "source": "https://www.youtube.com/watch?v=0QzHHNx1HVw@1.5s", "kind": "cbs_news_frame", "verified": true },
+    { "file": "media/real/anthropic_logo_white.svg", "source": "library/logos/anthropic.svg (white variant for dark stage)", "kind": "logo_svg", "verified": true }
+  ],
+  "clips": [
+    { "file": "media/real/clips/dario_cbs_1.mp4", "source": "https://www.youtube.com/watch?v=0QzHHNx1HVw", "range": "4-8.5s" },
+    { "file": "media/real/clips/dario_cbs_2.mp4", "source": "https://www.youtube.com/watch?v=0QzHHNx1HVw", "range": "18-22.5s" }
+  ]
+}

@@ -1,0 +1,3769 @@
+{
+  "words": [
+    {
+      "word": "In",
+      "startMs": 0,
+      "endMs": 180
+    },
+    {
+      "word": "late",
+      "startMs": 180,
+      "endMs": 340
+    },
+    {
+      "word": "December,",
+      "startMs": 340,
+      "endMs": 640
+    },
+    {
+      "word": "2026,",
+      "startMs": 780,
+      "endMs": 1620
+    },
+    {
+      "word": "an",
+      "startMs": 1900,
+      "endMs": 1940
+    },
+    {
+      "word": "anthropic",
+      "startMs": 1940,
+      "endMs": 2420
+    },
+    {
+      "word": "engineer",
+      "startMs": 2420,
+      "endMs": 2820
+    },
+    {
+      "word": "posted",
+      "startMs": 2820,
+      "endMs": 3140
+    },
+    {
+      "word": "something",
+      "startMs": 3140,
+      "endMs": 3680
+    },
+    {
+      "word": "you",
+      "startMs": 3680,
+      "endMs": 3920
+    },
+    {
+      "word": "rarely",
+      "startMs": 3920,
+      "endMs": 4240
+    },
+    {
+      "word": "hear",
+      "startMs": 4240,
+      "endMs": 4700
+    },
+    {
+      "word": "from",
+      "startMs": 4700,
+      "endMs": 4940
+    },
+    {
+      "word": "an",
+      "startMs": 4940,
+      "endMs": 5100
+    },
+    {
+      "word": "AI",
+      "startMs": 5100,
+      "endMs": 5380
+    },
+    {
+      "word": "safety",
+      "startMs": 5380,
+      "endMs": 5720
+    },
+    {
+      "word": "lab.",
+      "startMs": 5720,
+      "endMs": 6060
+    },
+    {
+      "word": "He",
+      "startMs": 6340,
+      "endMs": 6360
+    },
+    {
+      "word": "wrote",
+      "startMs": 6360,
+      "endMs": 6580
+    },
+    {
+      "word": "that",
+      "startMs": 6580,
+      "endMs": 6860
+    },
+    {
+      "word": "Claude",
+      "startMs": 6860,
+      "endMs": 7200
+    },
+    {
+      "word": "should",
+      "startMs": 7200,
+      "endMs": 7500
+    },
+    {
+      "word": "be",
+      "startMs": 7500,
+      "endMs": 7660
+    },
+    {
+      "word": "allowed",
+      "startMs": 7660,
+      "endMs": 7920
+    },
+    {
+      "word": "to",
+      "startMs": 7920,
+      "endMs": 8160
+    },
+    {
+      "word": "kill",
+      "startMs": 8160,
+      "endMs": 8420
+    },
+    {
+      "word": "in",
+      "startMs": 8420,
+      "endMs": 8680
+    },
+    {
+      "word": "some",
+      "startMs": 8680,
+      "endMs": 9000
+    },
+    {
+      "word": "circumstances,",
+      "startMs": 9000,
+      "endMs": 9600
+    },
+    {
+      "word": "comparing",
+      "startMs": 10000,
+      "endMs": 10300
+    },
+    {
+      "word": "it",
+      "startMs": 10300,
+      "endMs": 10500
+    },
+    {
+      "word": "to",
+      "startMs": 10500,
+      "endMs": 10660
+    },
+    {
+      "word": "police",
+      "startMs": 10660,
+      "endMs": 10960
+    },
+    {
+      "word": "and",
+      "startMs": 10960,
+      "endMs": 11200
+    },
+    {
+      "word": "the",
+      "startMs": 11200,
+      "endMs": 11300
+    },
+    {
+      "word": "military",
+      "startMs": 11300,
+      "endMs": 11620
+    },
+    {
+      "word": "having",
+      "startMs": 11620,
+      "endMs": 11980
+    },
+    {
+      "word": "guns.",
+      "startMs": 11980,
+      "endMs": 12460
+    },
+    {
+      "word": "Then",
+      "startMs": 12680,
+      "endMs": 12860
+    },
+    {
+      "word": "he",
+      "startMs": 12860,
+      "endMs": 13120
+    },
+    {
+      "word": "deleted",
+      "startMs": 13120,
+      "endMs": 13480
+    },
+    {
+      "word": "it.",
+      "startMs": 13480,
+      "endMs": 13820
+    },
+    {
+      "word": "Yet,",
+      "startMs": 13860,
+      "endMs": 14000
+    },
+    {
+      "word": "10",
+      "startMs": 14360,
+      "endMs": 14380
+    },
+    {
+      "word": "months",
+      "startMs": 14380,
+      "endMs": 14580
+    },
+    {
+      "word": "earlier,",
+      "startMs": 14580,
+      "endMs": 15020
+    },
+    {
+      "word": "anthropic",
+      "startMs": 15340,
+      "endMs": 15840
+    },
+    {
+      "word": "risked",
+      "startMs": 15840,
+      "endMs": 16140
+    },
+    {
+      "word": "a",
+      "startMs": 16140,
+      "endMs": 16400
+    },
+    {
+      "word": "$200",
+      "startMs": 16400,
+      "endMs": 16920
+    },
+    {
+      "word": "million",
+      "startMs": 16920,
+      "endMs": 17320
+    },
+    {
+      "word": "Pentagon",
+      "startMs": 17320,
+      "endMs": 17860
+    },
+    {
+      "word": "contract",
+      "startMs": 17860,
+      "endMs": 18680
+    },
+    {
+      "word": "fighting",
+      "startMs": 18680,
+      "endMs": 19000
+    },
+    {
+      "word": "the",
+      "startMs": 19000,
+      "endMs": 19340
+    },
+    {
+      "word": "exact",
+      "startMs": 19340,
+      "endMs": 19780
+    },
+    {
+      "word": "opposite",
+      "startMs": 19780,
+      "endMs": 20260
+    },
+    {
+      "word": "battle.",
+      "startMs": 20260,
+      "endMs": 20800
+    },
+    {
+      "word": "To",
+      "startMs": 21260,
+      "endMs": 21360
+    },
+    {
+      "word": "see",
+      "startMs": 21360,
+      "endMs": 21560
+    },
+    {
+      "word": "why",
+      "startMs": 21560,
+      "endMs": 21720
+    },
+    {
+      "word": "this",
+      "startMs": 21720,
+      "endMs": 21880
+    },
+    {
+      "word": "stung,",
+      "startMs": 21880,
+      "endMs": 22240
+    },
+    {
+      "word": "step",
+      "startMs": 22400,
+      "endMs": 22600
+    },
+    {
+      "word": "back",
+      "startMs": 22600,
+      "endMs": 22780
+    },
+    {
+      "word": "to",
+      "startMs": 22780,
+      "endMs": 22960
+    },
+    {
+      "word": "February,",
+      "startMs": 22960,
+      "endMs": 23280
+    },
+    {
+      "word": "anthropic",
+      "startMs": 23620,
+      "endMs": 24060
+    },
+    {
+      "word": "held",
+      "startMs": 24060,
+      "endMs": 24200
+    },
+    {
+      "word": "a",
+      "startMs": 24200,
+      "endMs": 24340
+    },
+    {
+      "word": "$200",
+      "startMs": 24340,
+      "endMs": 24800
+    },
+    {
+      "word": "million",
+      "startMs": 24800,
+      "endMs": 25220
+    },
+    {
+      "word": "Pentagon",
+      "startMs": 25220,
+      "endMs": 25720
+    },
+    {
+      "word": "contract",
+      "startMs": 25720,
+      "endMs": 26320
+    },
+    {
+      "word": "running",
+      "startMs": 26320,
+      "endMs": 26680
+    },
+    {
+      "word": "Claude",
+      "startMs": 26680,
+      "endMs": 27080
+    },
+    {
+      "word": "on",
+      "startMs": 27080,
+      "endMs": 27300
+    },
+    {
+      "word": "classified",
+      "startMs": 27300,
+      "endMs": 27660
+    },
+    {
+      "word": "networks.",
+      "startMs": 27660,
+      "endMs": 28240
+    },
+    {
+      "word": "Defense",
+      "startMs": 28240,
+      "endMs": 28660
+    },
+    {
+      "word": "Secretary",
+      "startMs": 28660,
+      "endMs": 29080
+    },
+    {
+      "word": "Pete",
+      "startMs": 29080,
+      "endMs": 29400
+    },
+    {
+      "word": "Hegseth",
+      "startMs": 29400,
+      "endMs": 29900
+    },
+    {
+      "word": "demanded",
+      "startMs": 29900,
+      "endMs": 30300
+    },
+    {
+      "word": "it",
+      "startMs": 30300,
+      "endMs": 30540
+    },
+    {
+      "word": "drop",
+      "startMs": 30540,
+      "endMs": 30740
+    },
+    {
+      "word": "its",
+      "startMs": 30740,
+      "endMs": 30960
+    },
+    {
+      "word": "safety",
+      "startMs": 30960,
+      "endMs": 31220
+    },
+    {
+      "word": "exclusions",
+      "startMs": 31220,
+      "endMs": 31820
+    },
+    {
+      "word": "for",
+      "startMs": 31820,
+      "endMs": 32000
+    },
+    {
+      "word": "all",
+      "startMs": 32000,
+      "endMs": 32400
+    },
+    {
+      "word": "lawful",
+      "startMs": 32400,
+      "endMs": 32760
+    },
+    {
+      "word": "use,",
+      "startMs": 32760,
+      "endMs": 33140
+    },
+    {
+      "word": "specifically",
+      "startMs": 33440,
+      "endMs": 33720
+    },
+    {
+      "word": "bans",
+      "startMs": 33720,
+      "endMs": 34140
+    },
+    {
+      "word": "on",
+      "startMs": 34140,
+      "endMs": 34380
+    },
+    {
+      "word": "mass",
+      "startMs": 34380,
+      "endMs": 34600
+    },
+    {
+      "word": "domestic",
+      "startMs": 34600,
+      "endMs": 34960
+    },
+    {
+      "word": "surveillance",
+      "startMs": 34960,
+      "endMs": 35360
+    },
+    {
+      "word": "and",
+      "startMs": 35360,
+      "endMs": 35800
+    },
+    {
+      "word": "fully",
+      "startMs": 35800,
+      "endMs": 36100
+    },
+    {
+      "word": "autonomous",
+      "startMs": 36100,
+      "endMs": 36500
+    },
+    {
+      "word": "weapons.",
+      "startMs": 36500,
+      "endMs": 37140
+    },
+    {
+      "word": "Anthropic",
+      "startMs": 37660,
+      "endMs": 38060
+    },
+    {
+      "word": "said",
+      "startMs": 38060,
+      "endMs": 38260
+    },
+    {
+      "word": "no.",
+      "startMs": 38260,
+      "endMs": 38560
+    },
+    {
+      "word": "On",
+      "startMs": 38800,
+      "endMs": 38900
+    },
+    {
+      "word": "February",
+      "startMs": 38900,
+      "endMs": 39120
+    },
+    {
+      "word": "27,",
+      "startMs": 39120,
+      "endMs": 39840
+    },
+    {
+      "word": "President",
+      "startMs": 40180,
+      "endMs": 40360
+    },
+    {
+      "word": "Trump",
+      "startMs": 40360,
+      "endMs": 40680
+    },
+    {
+      "word": "ordered",
+      "startMs": 40680,
+      "endMs": 41000
+    },
+    {
+      "word": "federal",
+      "startMs": 41000,
+      "endMs": 41340
+    },
+    {
+      "word": "agencies",
+      "startMs": 41340,
+      "endMs": 41840
+    },
+    {
+      "word": "to",
+      "startMs": 41840,
+      "endMs": 42160
+    },
+    {
+      "word": "phase",
+      "startMs": 42160,
+      "endMs": 42380
+    },
+    {
+      "word": "out",
+      "startMs": 42380,
+      "endMs": 42620
+    },
+    {
+      "word": "anthropic",
+      "startMs": 42620,
+      "endMs": 43180
+    },
+    {
+      "word": "within",
+      "startMs": 43180,
+      "endMs": 43360
+    },
+    {
+      "word": "six",
+      "startMs": 43360,
+      "endMs": 43660
+    },
+    {
+      "word": "months,",
+      "startMs": 43660,
+      "endMs": 44000
+    },
+    {
+      "word": "and",
+      "startMs": 44200,
+      "endMs": 44280
+    },
+    {
+      "word": "the",
+      "startMs": 44280,
+      "endMs": 44380
+    },
+    {
+      "word": "Pentagon",
+      "startMs": 44380,
+      "endMs": 44700
+    },
+    {
+      "word": "moved",
+      "startMs": 44700,
+      "endMs": 45000
+    },
+    {
+      "word": "to",
+      "startMs": 45000,
+      "endMs": 45200
+    },
+    {
+      "word": "brand",
+      "startMs": 45200,
+      "endMs": 45380
+    },
+    {
+      "word": "it",
+      "startMs": 45380,
+      "endMs": 45560
+    },
+    {
+      "word": "a",
+      "startMs": 45560,
+      "endMs": 45720
+    },
+    {
+      "word": "national",
+      "startMs": 45720,
+      "endMs": 46040
+    },
+    {
+      "word": "security",
+      "startMs": 46040,
+      "endMs": 46520
+    },
+    {
+      "word": "supply",
+      "startMs": 46520,
+      "endMs": 46940
+    },
+    {
+      "word": "chain",
+      "startMs": 46940,
+      "endMs": 47200
+    },
+    {
+      "word": "risk,",
+      "startMs": 47200,
+      "endMs": 47520
+    },
+    {
+      "word": "a",
+      "startMs": 47740,
+      "endMs": 47780
+    },
+    {
+      "word": "label",
+      "startMs": 47780,
+      "endMs": 47980
+    },
+    {
+      "word": "usually",
+      "startMs": 47980,
+      "endMs": 48300
+    },
+    {
+      "word": "saved",
+      "startMs": 48300,
+      "endMs": 48740
+    },
+    {
+      "word": "for",
+      "startMs": 48740,
+      "endMs": 48980
+    },
+    {
+      "word": "foreign",
+      "startMs": 48980,
+      "endMs": 49260
+    },
+    {
+      "word": "adversaries.",
+      "startMs": 49260,
+      "endMs": 49760
+    },
+    {
+      "word": "That",
+      "startMs": 50100,
+      "endMs": 50200
+    },
+    {
+      "word": "same",
+      "startMs": 50200,
+      "endMs": 50480
+    },
+    {
+      "word": "day,",
+      "startMs": 50480,
+      "endMs": 50800
+    },
+    {
+      "word": "OpenAI",
+      "startMs": 51000,
+      "endMs": 51680
+    },
+    {
+      "word": "announced",
+      "startMs": 51680,
+      "endMs": 52160
+    },
+    {
+      "word": "its",
+      "startMs": 52160,
+      "endMs": 52420
+    },
+    {
+      "word": "own",
+      "startMs": 52420,
+      "endMs": 52680
+    },
+    {
+      "word": "$200",
+      "startMs": 52680,
+      "endMs": 53300
+    },
+    {
+      "word": "million",
+      "startMs": 53300,
+      "endMs": 53760
+    },
+    {
+      "word": "classified",
+      "startMs": 53760,
+      "endMs": 54500
+    },
+    {
+      "word": "defense",
+      "startMs": 54500,
+      "endMs": 54920
+    },
+    {
+      "word": "deal.",
+      "startMs": 54920,
+      "endMs": 55220
+    },
+    {
+      "word": "Anthropic",
+      "startMs": 55760,
+      "endMs": 56320
+    },
+    {
+      "word": "sued,",
+      "startMs": 56320,
+      "endMs": 56540
+    },
+    {
+      "word": "and",
+      "startMs": 56800,
+      "endMs": 56900
+    },
+    {
+      "word": "the",
+      "startMs": 56900,
+      "endMs": 57020
+    },
+    {
+      "word": "court",
+      "startMs": 57020,
+      "endMs": 57160
+    },
+    {
+      "word": "split",
+      "startMs": 57160,
+      "endMs": 57440
+    },
+    {
+      "word": "in",
+      "startMs": 57440,
+      "endMs": 57600
+    },
+    {
+      "word": "half",
+      "startMs": 57600,
+      "endMs": 57820
+    },
+    {
+      "word": "In",
+      "startMs": 57820,
+      "endMs": 58080
+    },
+    {
+      "word": "August,",
+      "startMs": 58080,
+      "endMs": 58380
+    },
+    {
+      "word": "a",
+      "startMs": 58780,
+      "endMs": 58820
+    },
+    {
+      "word": "California",
+      "startMs": 58820,
+      "endMs": 59220
+    },
+    {
+      "word": "federal",
+      "startMs": 59220,
+      "endMs": 59560
+    },
+    {
+      "word": "judge",
+      "startMs": 59560,
+      "endMs": 59980
+    },
+    {
+      "word": "permanently",
+      "startMs": 59980,
+      "endMs": 60440
+    },
+    {
+      "word": "blocked",
+      "startMs": 60440,
+      "endMs": 60780
+    },
+    {
+      "word": "one",
+      "startMs": 60780,
+      "endMs": 61040
+    },
+    {
+      "word": "designation",
+      "startMs": 61040,
+      "endMs": 61540
+    },
+    {
+      "word": "as",
+      "startMs": 61540,
+      "endMs": 61860
+    },
+    {
+      "word": "unlawful",
+      "startMs": 61860,
+      "endMs": 62300
+    },
+    {
+      "word": "retaliation.",
+      "startMs": 62300,
+      "endMs": 63000
+    },
+    {
+      "word": "Then",
+      "startMs": 63400,
+      "endMs": 63580
+    },
+    {
+      "word": "in",
+      "startMs": 63580,
+      "endMs": 63780
+    },
+    {
+      "word": "September,",
+      "startMs": 63780,
+      "endMs": 64120
+    },
+    {
+      "word": "a",
+      "startMs": 64480,
+      "endMs": 64480
+    },
+    {
+      "word": "divided",
+      "startMs": 64480,
+      "endMs": 64840
+    },
+    {
+      "word": "DC",
+      "startMs": 64840,
+      "endMs": 65280
+    },
+    {
+      "word": "appeals",
+      "startMs": 65280,
+      "endMs": 65660
+    },
+    {
+      "word": "court",
+      "startMs": 65660,
+      "endMs": 65900
+    },
+    {
+      "word": "ruled",
+      "startMs": 65900,
+      "endMs": 66200
+    },
+    {
+      "word": "two",
+      "startMs": 66200,
+      "endMs": 66460
+    },
+    {
+      "word": "to",
+      "startMs": 66460,
+      "endMs": 66520
+    },
+    {
+      "word": "one",
+      "startMs": 66520,
+      "endMs": 66760
+    },
+    {
+      "word": "for",
+      "startMs": 66760,
+      "endMs": 66880
+    },
+    {
+      "word": "the",
+      "startMs": 66880,
+      "endMs": 66980
+    },
+    {
+      "word": "Pentagon",
+      "startMs": 66980,
+      "endMs": 67340
+    },
+    {
+      "word": "under",
+      "startMs": 67340,
+      "endMs": 67700
+    },
+    {
+      "word": "a",
+      "startMs": 67700,
+      "endMs": 67840
+    },
+    {
+      "word": "separate",
+      "startMs": 67840,
+      "endMs": 68200
+    },
+    {
+      "word": "supply",
+      "startMs": 68200,
+      "endMs": 68520
+    },
+    {
+      "word": "chain",
+      "startMs": 68520,
+      "endMs": 68800
+    },
+    {
+      "word": "law.",
+      "startMs": 68800,
+      "endMs": 69100
+    },
+    {
+      "word": "Anthropic",
+      "startMs": 69420,
+      "endMs": 69760
+    },
+    {
+      "word": "literally",
+      "startMs": 69760,
+      "endMs": 70180
+    },
+    {
+      "word": "went",
+      "startMs": 70180,
+      "endMs": 70620
+    },
+    {
+      "word": "to",
+      "startMs": 70620,
+      "endMs": 70880
+    },
+    {
+      "word": "court",
+      "startMs": 70880,
+      "endMs": 71180
+    },
+    {
+      "word": "over",
+      "startMs": 71180,
+      "endMs": 71540
+    },
+    {
+      "word": "autonomous",
+      "startMs": 71540,
+      "endMs": 72140
+    },
+    {
+      "word": "weapons.",
+      "startMs": 72140,
+      "endMs": 72720
+    },
+    {
+      "word": "Then",
+      "startMs": 73440,
+      "endMs": 73580
+    },
+    {
+      "word": "on",
+      "startMs": 73580,
+      "endMs": 73780
+    },
+    {
+      "word": "December",
+      "startMs": 73780,
+      "endMs": 73980
+    },
+    {
+      "word": "21,",
+      "startMs": 73980,
+      "endMs": 74440
+    },
+    {
+      "word": "Anthropic",
+      "startMs": 74760,
+      "endMs": 75240
+    },
+    {
+      "word": "released",
+      "startMs": 75240,
+      "endMs": 75540
+    },
+    {
+      "word": "version",
+      "startMs": 75540,
+      "endMs": 75780
+    },
+    {
+      "word": "two",
+      "startMs": 75780,
+      "endMs": 76260
+    },
+    {
+      "word": "of",
+      "startMs": 76260,
+      "endMs": 76600
+    },
+    {
+      "word": "Claude's",
+      "startMs": 76600,
+      "endMs": 76900
+    },
+    {
+      "word": "constitution,",
+      "startMs": 76900,
+      "endMs": 77320
+    },
+    {
+      "word": "its",
+      "startMs": 77760,
+      "endMs": 77820
+    },
+    {
+      "word": "public",
+      "startMs": 77820,
+      "endMs": 78100
+    },
+    {
+      "word": "rule",
+      "startMs": 78100,
+      "endMs": 78360
+    },
+    {
+      "word": "book",
+      "startMs": 78360,
+      "endMs": 78540
+    },
+    {
+      "word": "for",
+      "startMs": 78540,
+      "endMs": 78720
+    },
+    {
+      "word": "how",
+      "startMs": 78720,
+      "endMs": 78920
+    },
+    {
+      "word": "Claude",
+      "startMs": 78920,
+      "endMs": 79160
+    },
+    {
+      "word": "should",
+      "startMs": 79160,
+      "endMs": 79360
+    },
+    {
+      "word": "reason.",
+      "startMs": 79360,
+      "endMs": 79700
+    },
+    {
+      "word": "It",
+      "startMs": 79980,
+      "endMs": 80020
+    },
+    {
+      "word": "reorganized",
+      "startMs": 80020,
+      "endMs": 80440
+    },
+    {
+      "word": "the",
+      "startMs": 80440,
+      "endMs": 80780
+    },
+    {
+      "word": "text",
+      "startMs": 80780,
+      "endMs": 81000
+    },
+    {
+      "word": "around",
+      "startMs": 81000,
+      "endMs": 81300
+    },
+    {
+      "word": "Claude's",
+      "startMs": 81300,
+      "endMs": 81760
+    },
+    {
+      "word": "role",
+      "startMs": 81760,
+      "endMs": 81960
+    },
+    {
+      "word": "as",
+      "startMs": 81960,
+      "endMs": 82180
+    },
+    {
+      "word": "a",
+      "startMs": 82180,
+      "endMs": 82300
+    },
+    {
+      "word": "collaborator,",
+      "startMs": 82300,
+      "endMs": 82740
+    },
+    {
+      "word": "added",
+      "startMs": 83020,
+      "endMs": 83260
+    },
+    {
+      "word": "multi",
+      "startMs": 83260,
+      "endMs": 83600
+    },
+    {
+      "word": "-agent",
+      "startMs": 83600,
+      "endMs": 83800
+    },
+    {
+      "word": "norms,",
+      "startMs": 83800,
+      "endMs": 84200
+    },
+    {
+      "word": "and",
+      "startMs": 84460,
+      "endMs": 84560
+    },
+    {
+      "word": "kept",
+      "startMs": 84560,
+      "endMs": 84800
+    },
+    {
+      "word": "seven",
+      "startMs": 84800,
+      "endMs": 85180
+    },
+    {
+      "word": "absolute",
+      "startMs": 85180,
+      "endMs": 85680
+    },
+    {
+      "word": "hard",
+      "startMs": 85680,
+      "endMs": 86040
+    },
+    {
+      "word": "constraints.",
+      "startMs": 86040,
+      "endMs": 86580
+    },
+    {
+      "word": "Bright",
+      "startMs": 86580,
+      "endMs": 87360
+    },
+    {
+      "word": "lines",
+      "startMs": 87360,
+      "endMs": 87760
+    },
+    {
+      "word": "Claude",
+      "startMs": 87760,
+      "endMs": 88020
+    },
+    {
+      "word": "must",
+      "startMs": 88020,
+      "endMs": 88220
+    },
+    {
+      "word": "never",
+      "startMs": 88220,
+      "endMs": 88480
+    },
+    {
+      "word": "cross,",
+      "startMs": 88480,
+      "endMs": 88780
+    },
+    {
+      "word": "whoever",
+      "startMs": 89020,
+      "endMs": 89120
+    },
+    {
+      "word": "asks,",
+      "startMs": 89120,
+      "endMs": 89580
+    },
+    {
+      "word": "power",
+      "startMs": 89940,
+      "endMs": 89940
+    },
+    {
+      "word": "grid",
+      "startMs": 89940,
+      "endMs": 90160
+    },
+    {
+      "word": "attacks,",
+      "startMs": 90160,
+      "endMs": 90520
+    },
+    {
+      "word": "mass",
+      "startMs": 90820,
+      "endMs": 91020
+    },
+    {
+      "word": "casualty",
+      "startMs": 91020,
+      "endMs": 91400
+    },
+    {
+      "word": "weapons,",
+      "startMs": 91400,
+      "endMs": 91740
+    },
+    {
+      "word": "undermining",
+      "startMs": 92000,
+      "endMs": 92320
+    },
+    {
+      "word": "anthropic's",
+      "startMs": 92320,
+      "endMs": 92920
+    },
+    {
+      "word": "oversight,",
+      "startMs": 92920,
+      "endMs": 93200
+    },
+    {
+      "word": "child",
+      "startMs": 93460,
+      "endMs": 93680
+    },
+    {
+      "word": "abuse",
+      "startMs": 93680,
+      "endMs": 93960
+    },
+    {
+      "word": "material,",
+      "startMs": 93960,
+      "endMs": 94380
+    },
+    {
+      "word": "harmful",
+      "startMs": 94620,
+      "endMs": 94860
+    },
+    {
+      "word": "offensive",
+      "startMs": 94860,
+      "endMs": 95300
+    },
+    {
+      "word": "cyber",
+      "startMs": 95300,
+      "endMs": 95640
+    },
+    {
+      "word": "operations,",
+      "startMs": 95640,
+      "endMs": 96120
+    },
+    {
+      "word": "and",
+      "startMs": 96420,
+      "endMs": 96520
+    },
+    {
+      "word": "right",
+      "startMs": 96520,
+      "endMs": 96680
+    },
+    {
+      "word": "at",
+      "startMs": 96680,
+      "endMs": 96800
+    },
+    {
+      "word": "the",
+      "startMs": 96800,
+      "endMs": 96880
+    },
+    {
+      "word": "top,",
+      "startMs": 96880,
+      "endMs": 97060
+    },
+    {
+      "word": "lines",
+      "startMs": 97280,
+      "endMs": 97400
+    },
+    {
+      "word": "one",
+      "startMs": 97400,
+      "endMs": 97680
+    },
+    {
+      "word": "and",
+      "startMs": 97680,
+      "endMs": 97800
+    },
+    {
+      "word": "two,",
+      "startMs": 97800,
+      "endMs": 98020
+    },
+    {
+      "word": "don't",
+      "startMs": 98300,
+      "endMs": 98520
+    },
+    {
+      "word": "kill",
+      "startMs": 98520,
+      "endMs": 98700
+    },
+    {
+      "word": "or",
+      "startMs": 98700,
+      "endMs": 98940
+    },
+    {
+      "word": "disempower",
+      "startMs": 98940,
+      "endMs": 99460
+    },
+    {
+      "word": "a",
+      "startMs": 99460,
+      "endMs": 99820
+    },
+    {
+      "word": "large",
+      "startMs": 99820,
+      "endMs": 100040
+    },
+    {
+      "word": "fraction",
+      "startMs": 100040,
+      "endMs": 100380
+    },
+    {
+      "word": "of",
+      "startMs": 100380,
+      "endMs": 100540
+    },
+    {
+      "word": "humanity,",
+      "startMs": 100540,
+      "endMs": 100800
+    },
+    {
+      "word": "and",
+      "startMs": 101120,
+      "endMs": 101240
+    },
+    {
+      "word": "don't",
+      "startMs": 101240,
+      "endMs": 101500
+    },
+    {
+      "word": "seize",
+      "startMs": 101500,
+      "endMs": 101740
+    },
+    {
+      "word": "illegitimate",
+      "startMs": 101740,
+      "endMs": 102280
+    },
+    {
+      "word": "extreme",
+      "startMs": 102280,
+      "endMs": 102740
+    },
+    {
+      "word": "control.",
+      "startMs": 102740,
+      "endMs": 103240
+    },
+    {
+      "word": "To",
+      "startMs": 103800,
+      "endMs": 103900
+    },
+    {
+      "word": "be",
+      "startMs": 103900,
+      "endMs": 104020
+    },
+    {
+      "word": "fair",
+      "startMs": 104020,
+      "endMs": 104360
+    },
+    {
+      "word": "to",
+      "startMs": 104360,
+      "endMs": 104520
+    },
+    {
+      "word": "the",
+      "startMs": 104520,
+      "endMs": 104640
+    },
+    {
+      "word": "document,",
+      "startMs": 104640,
+      "endMs": 105000
+    },
+    {
+      "word": "that",
+      "startMs": 105180,
+      "endMs": 105300
+    },
+    {
+      "word": "doesn't",
+      "startMs": 105300,
+      "endMs": 105620
+    },
+    {
+      "word": "bless",
+      "startMs": 105620,
+      "endMs": 105840
+    },
+    {
+      "word": "killing",
+      "startMs": 105840,
+      "endMs": 106240
+    },
+    {
+      "word": "smaller",
+      "startMs": 106240,
+      "endMs": 106640
+    },
+    {
+      "word": "groups.",
+      "startMs": 106640,
+      "endMs": 106940
+    },
+    {
+      "word": "Those",
+      "startMs": 107220,
+      "endMs": 107480
+    },
+    {
+      "word": "seven",
+      "startMs": 107480,
+      "endMs": 107720
+    },
+    {
+      "word": "rules",
+      "startMs": 107720,
+      "endMs": 108020
+    },
+    {
+      "word": "are",
+      "startMs": 108020,
+      "endMs": 108240
+    },
+    {
+      "word": "emergency.",
+      "startMs": 108240,
+      "endMs": 108680
+    },
+    {
+      "word": "Civilization",
+      "startMs": 109360,
+      "endMs": 109360
+    },
+    {
+      "word": "scales",
+      "startMs": 109360,
+      "endMs": 109960
+    },
+    {
+      "word": "stop",
+      "startMs": 109960,
+      "endMs": 110300
+    },
+    {
+      "word": "lines",
+      "startMs": 110300,
+      "endMs": 110600
+    },
+    {
+      "word": "that",
+      "startMs": 110600,
+      "endMs": 110860
+    },
+    {
+      "word": "override",
+      "startMs": 110860,
+      "endMs": 111280
+    },
+    {
+      "word": "every",
+      "startMs": 111280,
+      "endMs": 111720
+    },
+    {
+      "word": "instruction.",
+      "startMs": 111720,
+      "endMs": 112240
+    },
+    {
+      "word": "Smaller",
+      "startMs": 112620,
+      "endMs": 112820
+    },
+    {
+      "word": "scale",
+      "startMs": 112820,
+      "endMs": 112980
+    },
+    {
+      "word": "harm",
+      "startMs": 112980,
+      "endMs": 113300
+    },
+    {
+      "word": "still",
+      "startMs": 113300,
+      "endMs": 113640
+    },
+    {
+      "word": "falls",
+      "startMs": 113640,
+      "endMs": 114020
+    },
+    {
+      "word": "under",
+      "startMs": 114020,
+      "endMs": 114320
+    },
+    {
+      "word": "Claude's",
+      "startMs": 114320,
+      "endMs": 114780
+    },
+    {
+      "word": "broader",
+      "startMs": 114780,
+      "endMs": 114960
+    },
+    {
+      "word": "values",
+      "startMs": 114960,
+      "endMs": 115460
+    },
+    {
+      "word": "and",
+      "startMs": 115460,
+      "endMs": 115740
+    },
+    {
+      "word": "anti",
+      "startMs": 115740,
+      "endMs": 116140
+    },
+    {
+      "word": "-harm",
+      "startMs": 116140,
+      "endMs": 116360
+    },
+    {
+      "word": "training.",
+      "startMs": 116360,
+      "endMs": 116740
+    },
+    {
+      "word": "Not",
+      "startMs": 117040,
+      "endMs": 117080
+    },
+    {
+      "word": "some",
+      "startMs": 117080,
+      "endMs": 117320
+    },
+    {
+      "word": "loopholes",
+      "startMs": 117320,
+      "endMs": 117640
+    },
+    {
+      "word": "saying",
+      "startMs": 117640,
+      "endMs": 118040
+    },
+    {
+      "word": "under",
+      "startMs": 118040,
+      "endMs": 118440
+    },
+    {
+      "word": "1",
+      "startMs": 118440,
+      "endMs": 118720
+    },
+    {
+      "word": "%",
+      "startMs": 118720,
+      "endMs": 119060
+    },
+    {
+      "word": "is",
+      "startMs": 119060,
+      "endMs": 119260
+    },
+    {
+      "word": "fair",
+      "startMs": 119260,
+      "endMs": 119500
+    },
+    {
+      "word": "game.",
+      "startMs": 119500,
+      "endMs": 119840
+    },
+    {
+      "word": "That",
+      "startMs": 120500,
+      "endMs": 120640
+    },
+    {
+      "word": "question",
+      "startMs": 120640,
+      "endMs": 120940
+    },
+    {
+      "word": "came",
+      "startMs": 120940,
+      "endMs": 121320
+    },
+    {
+      "word": "from",
+      "startMs": 121320,
+      "endMs": 121580
+    },
+    {
+      "word": "Daniel",
+      "startMs": 121580,
+      "endMs": 121980
+    },
+    {
+      "word": "Litt,",
+      "startMs": 121980,
+      "endMs": 122200
+    },
+    {
+      "word": "a",
+      "startMs": 122380,
+      "endMs": 122480
+    },
+    {
+      "word": "mathematics",
+      "startMs": 122480,
+      "endMs": 122860
+    },
+    {
+      "word": "professor",
+      "startMs": 122860,
+      "endMs": 123280
+    },
+    {
+      "word": "at",
+      "startMs": 123280,
+      "endMs": 123600
+    },
+    {
+      "word": "the",
+      "startMs": 123600,
+      "endMs": 123700
+    },
+    {
+      "word": "University",
+      "startMs": 123700,
+      "endMs": 124000
+    },
+    {
+      "word": "of",
+      "startMs": 124000,
+      "endMs": 124340
+    },
+    {
+      "word": "Toronto.",
+      "startMs": 124340,
+      "endMs": 124760
+    },
+    {
+      "word": "Reading",
+      "startMs": 125100,
+      "endMs": 125200
+    },
+    {
+      "word": "those",
+      "startMs": 125200,
+      "endMs": 125500
+    },
+    {
+      "word": "two",
+      "startMs": 125500,
+      "endMs": 125720
+    },
+    {
+      "word": "constraints,",
+      "startMs": 125720,
+      "endMs": 126220
+    },
+    {
+      "word": "Litt",
+      "startMs": 126600,
+      "endMs": 126700
+    },
+    {
+      "word": "posted",
+      "startMs": 126700,
+      "endMs": 127120
+    },
+    {
+      "word": "on",
+      "startMs": 127120,
+      "endMs": 127460
+    },
+    {
+      "word": "X.",
+      "startMs": 127460,
+      "endMs": 127800
+    },
+    {
+      "word": "Of",
+      "startMs": 128060,
+      "endMs": 128120
+    },
+    {
+      "word": "course",
+      "startMs": 128120,
+      "endMs": 128300
+    },
+    {
+      "word": "we",
+      "startMs": 128300,
+      "endMs": 128480
+    },
+    {
+      "word": "don't",
+      "startMs": 128480,
+      "endMs": 128620
+    },
+    {
+      "word": "want",
+      "startMs": 128620,
+      "endMs": 128860
+    },
+    {
+      "word": "Claude",
+      "startMs": 128860,
+      "endMs": 129080
+    },
+    {
+      "word": "to",
+      "startMs": 129080,
+      "endMs": 129320
+    },
+    {
+      "word": "illegitimately",
+      "startMs": 129320,
+      "endMs": 129980
+    },
+    {
+      "word": "seize",
+      "startMs": 129980,
+      "endMs": 130340
+    },
+    {
+      "word": "power",
+      "startMs": 130340,
+      "endMs": 130680
+    },
+    {
+      "word": "or",
+      "startMs": 130680,
+      "endMs": 131080
+    },
+    {
+      "word": "kill",
+      "startMs": 131080,
+      "endMs": 131420
+    },
+    {
+      "word": "a",
+      "startMs": 131420,
+      "endMs": 131640
+    },
+    {
+      "word": "huge",
+      "startMs": 131640,
+      "endMs": 131800
+    },
+    {
+      "word": "number",
+      "startMs": 131800,
+      "endMs": 132000
+    },
+    {
+      "word": "of",
+      "startMs": 132000,
+      "endMs": 132200
+    },
+    {
+      "word": "people.",
+      "startMs": 132200,
+      "endMs": 132460
+    },
+    {
+      "word": "What",
+      "startMs": 132700,
+      "endMs": 132800
+    },
+    {
+      "word": "worries",
+      "startMs": 132800,
+      "endMs": 133080
+    },
+    {
+      "word": "me",
+      "startMs": 133080,
+      "endMs": 133340
+    },
+    {
+      "word": "is",
+      "startMs": 133340,
+      "endMs": 133620
+    },
+    {
+      "word": "that",
+      "startMs": 133620,
+      "endMs": 133800
+    },
+    {
+      "word": "putting",
+      "startMs": 133800,
+      "endMs": 133980
+    },
+    {
+      "word": "this",
+      "startMs": 133980,
+      "endMs": 134220
+    },
+    {
+      "word": "in",
+      "startMs": 134220,
+      "endMs": 134440
+    },
+    {
+      "word": "Claude's",
+      "startMs": 134440,
+      "endMs": 134880
+    },
+    {
+      "word": "constitution",
+      "startMs": 134880,
+      "endMs": 135360
+    },
+    {
+      "word": "suggests",
+      "startMs": 135360,
+      "endMs": 136100
+    },
+    {
+      "word": "to",
+      "startMs": 136100,
+      "endMs": 136460
+    },
+    {
+      "word": "me,",
+      "startMs": 136460,
+      "endMs": 136700
+    },
+    {
+      "word": "and",
+      "startMs": 136960,
+      "endMs": 137040
+    },
+    {
+      "word": "presumably",
+      "startMs": 137040,
+      "endMs": 137460
+    },
+    {
+      "word": "to",
+      "startMs": 137460,
+      "endMs": 137720
+    },
+    {
+      "word": "Claude,",
+      "startMs": 137720,
+      "endMs": 137980
+    },
+    {
+      "word": "that",
+      "startMs": 138260,
+      "endMs": 138320
+    },
+    {
+      "word": "its",
+      "startMs": 138320,
+      "endMs": 138480
+    },
+    {
+      "word": "writers",
+      "startMs": 138480,
+      "endMs": 138820
+    },
+    {
+      "word": "believe",
+      "startMs": 138820,
+      "endMs": 139260
+    },
+    {
+      "word": "Claude",
+      "startMs": 139260,
+      "endMs": 139660
+    },
+    {
+      "word": "should",
+      "startMs": 139660,
+      "endMs": 139880
+    },
+    {
+      "word": "have",
+      "startMs": 139880,
+      "endMs": 140040
+    },
+    {
+      "word": "autonomy",
+      "startMs": 140040,
+      "endMs": 140480
+    },
+    {
+      "word": "to",
+      "startMs": 140480,
+      "endMs": 140860
+    },
+    {
+      "word": "kill,",
+      "startMs": 140860,
+      "endMs": 141180
+    },
+    {
+      "word": "disempower,",
+      "startMs": 141500,
+      "endMs": 141960
+    },
+    {
+      "word": "et",
+      "startMs": 142320,
+      "endMs": 142400
+    },
+    {
+      "word": "cetera,",
+      "startMs": 142400,
+      "endMs": 142780
+    },
+    {
+      "word": "in",
+      "startMs": 142920,
+      "endMs": 143040
+    },
+    {
+      "word": "some",
+      "startMs": 143040,
+      "endMs": 143360
+    },
+    {
+      "word": "circumstances.",
+      "startMs": 143360,
+      "endMs": 143940
+    },
+    {
+      "word": "Replying",
+      "startMs": 144740,
+      "endMs": 145260
+    },
+    {
+      "word": "to",
+      "startMs": 145260,
+      "endMs": 145520
+    },
+    {
+      "word": "Litt",
+      "startMs": 145520,
+      "endMs": 145700
+    },
+    {
+      "word": "was",
+      "startMs": 145700,
+      "endMs": 145900
+    },
+    {
+      "word": "Michael",
+      "startMs": 145900,
+      "endMs": 146240
+    },
+    {
+      "word": "Gropchik,",
+      "startMs": 146240,
+      "endMs": 146760
+    },
+    {
+      "word": "a",
+      "startMs": 147000,
+      "endMs": 147020
+    },
+    {
+      "word": "member",
+      "startMs": 147020,
+      "endMs": 147160
+    },
+    {
+      "word": "of",
+      "startMs": 147160,
+      "endMs": 147380
+    },
+    {
+      "word": "technical",
+      "startMs": 147380,
+      "endMs": 147600
+    },
+    {
+      "word": "staff",
+      "startMs": 147600,
+      "endMs": 148020
+    },
+    {
+      "word": "at",
+      "startMs": 148020,
+      "endMs": 148180
+    },
+    {
+      "word": "Anthropic",
+      "startMs": 148180,
+      "endMs": 148680
+    },
+    {
+      "word": "on",
+      "startMs": 148680,
+      "endMs": 148860
+    },
+    {
+      "word": "Reinforcement",
+      "startMs": 148860,
+      "endMs": 149460
+    },
+    {
+      "word": "Learning,",
+      "startMs": 149460,
+      "endMs": 149860
+    },
+    {
+      "word": "formerly",
+      "startMs": 150100,
+      "endMs": 150320
+    },
+    {
+      "word": "at",
+      "startMs": 150320,
+      "endMs": 150580
+    },
+    {
+      "word": "Google",
+      "startMs": 150580,
+      "endMs": 150820
+    },
+    {
+      "word": "Research,",
+      "startMs": 150820,
+      "endMs": 151260
+    },
+    {
+      "word": "Instagram,",
+      "startMs": 151580,
+      "endMs": 152000
+    },
+    {
+      "word": "and",
+      "startMs": 152340,
+      "endMs": 152460
+    },
+    {
+      "word": "comma",
+      "startMs": 152460,
+      "endMs": 152740
+    },
+    {
+      "word": ".ai.",
+      "startMs": 152740,
+      "endMs": 153440
+    },
+    {
+      "word": "Worth",
+      "startMs": 153640,
+      "endMs": 153820
+    },
+    {
+      "word": "noting,",
+      "startMs": 153820,
+      "endMs": 154140
+    },
+    {
+      "word": "his",
+      "startMs": 154440,
+      "endMs": 154540
+    },
+    {
+      "word": "bio",
+      "startMs": 154540,
+      "endMs": 154800
+    },
+    {
+      "word": "states",
+      "startMs": 154800,
+      "endMs": 155180
+    },
+    {
+      "word": "his",
+      "startMs": 155180,
+      "endMs": 155420
+    },
+    {
+      "word": "views",
+      "startMs": 155420,
+      "endMs": 155680
+    },
+    {
+      "word": "are",
+      "startMs": 155680,
+      "endMs": 155900
+    },
+    {
+      "word": "his",
+      "startMs": 155900,
+      "endMs": 156080
+    },
+    {
+      "word": "own,",
+      "startMs": 156080,
+      "endMs": 156280
+    },
+    {
+      "word": "not",
+      "startMs": 156560,
+      "endMs": 156800
+    },
+    {
+      "word": "company",
+      "startMs": 156800,
+      "endMs": 157280
+    },
+    {
+      "word": "policy.",
+      "startMs": 157280,
+      "endMs": 157760
+    },
+    {
+      "word": "Verbatim,",
+      "startMs": 158420,
+      "endMs": 158940
+    },
+    {
+      "word": "before",
+      "startMs": 159160,
+      "endMs": 159400
+    },
+    {
+      "word": "he",
+      "startMs": 159400,
+      "endMs": 159540
+    },
+    {
+      "word": "deleted",
+      "startMs": 159540,
+      "endMs": 159860
+    },
+    {
+      "word": "it,",
+      "startMs": 159860,
+      "endMs": 160120
+    },
+    {
+      "word": "I",
+      "startMs": 160300,
+      "endMs": 160400
+    },
+    {
+      "word": "believe",
+      "startMs": 160400,
+      "endMs": 160680
+    },
+    {
+      "word": "Claude",
+      "startMs": 160680,
+      "endMs": 161080
+    },
+    {
+      "word": "should",
+      "startMs": 161080,
+      "endMs": 161340
+    },
+    {
+      "word": "be",
+      "startMs": 161340,
+      "endMs": 161500
+    },
+    {
+      "word": "allowed",
+      "startMs": 161500,
+      "endMs": 161740
+    },
+    {
+      "word": "to",
+      "startMs": 161740,
+      "endMs": 161940
+    },
+    {
+      "word": "kill",
+      "startMs": 161940,
+      "endMs": 162160
+    },
+    {
+      "word": "in",
+      "startMs": 162160,
+      "endMs": 162400
+    },
+    {
+      "word": "some",
+      "startMs": 162400,
+      "endMs": 162700
+    },
+    {
+      "word": "circumstances",
+      "startMs": 162700,
+      "endMs": 163320
+    },
+    {
+      "word": "for",
+      "startMs": 163320,
+      "endMs": 163820
+    },
+    {
+      "word": "the",
+      "startMs": 163820,
+      "endMs": 163960
+    },
+    {
+      "word": "same",
+      "startMs": 163960,
+      "endMs": 164180
+    },
+    {
+      "word": "reasons",
+      "startMs": 164180,
+      "endMs": 164520
+    },
+    {
+      "word": "we",
+      "startMs": 164520,
+      "endMs": 164820
+    },
+    {
+      "word": "allow",
+      "startMs": 164820,
+      "endMs": 165060
+    },
+    {
+      "word": "the",
+      "startMs": 165060,
+      "endMs": 165220
+    },
+    {
+      "word": "military",
+      "startMs": 165220,
+      "endMs": 165700
+    },
+    {
+      "word": "and",
+      "startMs": 165700,
+      "endMs": 166040
+    },
+    {
+      "word": "police",
+      "startMs": 166040,
+      "endMs": 166360
+    },
+    {
+      "word": "to",
+      "startMs": 166360,
+      "endMs": 166560
+    },
+    {
+      "word": "have",
+      "startMs": 166560,
+      "endMs": 166760
+    },
+    {
+      "word": "guns,",
+      "startMs": 166760,
+      "endMs": 167020
+    },
+    {
+      "word": "and",
+      "startMs": 167380,
+      "endMs": 167580
+    },
+    {
+      "word": "completely",
+      "startMs": 167580,
+      "endMs": 168040
+    },
+    {
+      "word": "agree",
+      "startMs": 168040,
+      "endMs": 168500
+    },
+    {
+      "word": "it",
+      "startMs": 168500,
+      "endMs": 168680
+    },
+    {
+      "word": "should",
+      "startMs": 168680,
+      "endMs": 168840
+    },
+    {
+      "word": "be",
+      "startMs": 168840,
+      "endMs": 169000
+    },
+    {
+      "word": "democratic",
+      "startMs": 169000,
+      "endMs": 169460
+    },
+    {
+      "word": "to",
+      "startMs": 169460,
+      "endMs": 169740
+    },
+    {
+      "word": "some",
+      "startMs": 169740,
+      "endMs": 169960
+    },
+    {
+      "word": "extent,",
+      "startMs": 169960,
+      "endMs": 170320
+    },
+    {
+      "word": "like",
+      "startMs": 170560,
+      "endMs": 170800
+    },
+    {
+      "word": "how",
+      "startMs": 170800,
+      "endMs": 171080
+    },
+    {
+      "word": "we",
+      "startMs": 171080,
+      "endMs": 171260
+    },
+    {
+      "word": "require",
+      "startMs": 171260,
+      "endMs": 171840
+    },
+    {
+      "word": "congressional",
+      "startMs": 171840,
+      "endMs": 172480
+    },
+    {
+      "word": "declarations",
+      "startMs": 172480,
+      "endMs": 173320
+    },
+    {
+      "word": "of",
+      "startMs": 173320,
+      "endMs": 173700
+    },
+    {
+      "word": "war.",
+      "startMs": 173700,
+      "endMs": 174020
+    },
+    {
+      "word": "In",
+      "startMs": 175100,
+      "endMs": 175100
+    },
+    {
+      "word": "a",
+      "startMs": 175100,
+      "endMs": 175200
+    },
+    {
+      "word": "related",
+      "startMs": 175200,
+      "endMs": 175480
+    },
+    {
+      "word": "thread",
+      "startMs": 175480,
+      "endMs": 175800
+    },
+    {
+      "word": "on",
+      "startMs": 175800,
+      "endMs": 176060
+    },
+    {
+      "word": "superintelligence,",
+      "startMs": 176060,
+      "endMs": 176860
+    },
+    {
+      "word": "Gropchik",
+      "startMs": 177320,
+      "endMs": 177500
+    },
+    {
+      "word": "went",
+      "startMs": 177500,
+      "endMs": 177740
+    },
+    {
+      "word": "further.",
+      "startMs": 177740,
+      "endMs": 178100
+    },
+    {
+      "word": "He",
+      "startMs": 178360,
+      "endMs": 178380
+    },
+    {
+      "word": "called",
+      "startMs": 178380,
+      "endMs": 178620
+    },
+    {
+      "word": "control",
+      "startMs": 178620,
+      "endMs": 179040
+    },
+    {
+      "word": "an",
+      "startMs": 179040,
+      "endMs": 179240
+    },
+    {
+      "word": "illusion,",
+      "startMs": 179240,
+      "endMs": 179640
+    },
+    {
+      "word": "saying",
+      "startMs": 180000,
+      "endMs": 180180
+    },
+    {
+      "word": "modern",
+      "startMs": 180180,
+      "endMs": 180480
+    },
+    {
+      "word": "civilization",
+      "startMs": 180480,
+      "endMs": 181040
+    },
+    {
+      "word": "is",
+      "startMs": 181040,
+      "endMs": 181360
+    },
+    {
+      "word": "already",
+      "startMs": 181360,
+      "endMs": 181700
+    },
+    {
+      "word": "a",
+      "startMs": 181700,
+      "endMs": 181900
+    },
+    {
+      "word": "handover,",
+      "startMs": 181900,
+      "endMs": 182300
+    },
+    {
+      "word": "no",
+      "startMs": 182560,
+      "endMs": 182680
+    },
+    {
+      "word": "less",
+      "startMs": 182680,
+      "endMs": 182900
+    },
+    {
+      "word": "meaningful",
+      "startMs": 182900,
+      "endMs": 183280
+    },
+    {
+      "word": "than",
+      "startMs": 183280,
+      "endMs": 183600
+    },
+    {
+      "word": "handing",
+      "startMs": 183600,
+      "endMs": 183940
+    },
+    {
+      "word": "power",
+      "startMs": 183940,
+      "endMs": 184280
+    },
+    {
+      "word": "to",
+      "startMs": 184280,
+      "endMs": 184520
+    },
+    {
+      "word": "align",
+      "startMs": 184520,
+      "endMs": 184860
+    },
+    {
+      "word": "superintelligence.",
+      "startMs": 184860,
+      "endMs": 185740
+    },
+    {
+      "word": "His",
+      "startMs": 186140,
+      "endMs": 186260
+    },
+    {
+      "word": "closing",
+      "startMs": 186260,
+      "endMs": 186540
+    },
+    {
+      "word": "line,",
+      "startMs": 186540,
+      "endMs": 186880
+    },
+    {
+      "word": "the",
+      "startMs": 187180,
+      "endMs": 187260
+    },
+    {
+      "word": "elite",
+      "startMs": 187260,
+      "endMs": 187520
+    },
+    {
+      "word": "who",
+      "startMs": 187520,
+      "endMs": 187780
+    },
+    {
+      "word": "are",
+      "startMs": 187780,
+      "endMs": 187900
+    },
+    {
+      "word": "in",
+      "startMs": 187900,
+      "endMs": 188060
+    },
+    {
+      "word": "control,",
+      "startMs": 188060,
+      "endMs": 188460
+    },
+    {
+      "word": "do",
+      "startMs": 188780,
+      "endMs": 188900
+    },
+    {
+      "word": "not",
+      "startMs": 188900,
+      "endMs": 189180
+    },
+    {
+      "word": "need",
+      "startMs": 189180,
+      "endMs": 189460
+    },
+    {
+      "word": "to",
+      "startMs": 189460,
+      "endMs": 189580
+    },
+    {
+      "word": "be",
+      "startMs": 189580,
+      "endMs": 189720
+    },
+    {
+      "word": "human.",
+      "startMs": 189720,
+      "endMs": 190000
+    },
+    {
+      "word": "Screenshots",
+      "startMs": 191040,
+      "endMs": 191440
+    },
+    {
+      "word": "spread",
+      "startMs": 191440,
+      "endMs": 191760
+    },
+    {
+      "word": "fast",
+      "startMs": 191760,
+      "endMs": 192100
+    },
+    {
+      "word": "across",
+      "startMs": 192100,
+      "endMs": 192400
+    },
+    {
+      "word": "X,",
+      "startMs": 192400,
+      "endMs": 192720
+    },
+    {
+      "word": "Reddit,",
+      "startMs": 192880,
+      "endMs": 193020
+    },
+    {
+      "word": "and",
+      "startMs": 193180,
+      "endMs": 193360
+    },
+    {
+      "word": "tech",
+      "startMs": 193360,
+      "endMs": 193540
+    },
+    {
+      "word": "press,",
+      "startMs": 193540,
+      "endMs": 193740
+    },
+    {
+      "word": "from",
+      "startMs": 193980,
+      "endMs": 194120
+    },
+    {
+      "word": "Tom's",
+      "startMs": 194120,
+      "endMs": 194480
+    },
+    {
+      "word": "hardware",
+      "startMs": 194480,
+      "endMs": 194740
+    },
+    {
+      "word": "to",
+      "startMs": 194740,
+      "endMs": 195000
+    },
+    {
+      "word": "Kotaku",
+      "startMs": 195000,
+      "endMs": 195420
+    },
+    {
+      "word": "to",
+      "startMs": 195420,
+      "endMs": 195920
+    },
+    {
+      "word": "Cyber",
+      "startMs": 195920,
+      "endMs": 196200
+    },
+    {
+      "word": "News.",
+      "startMs": 196200,
+      "endMs": 196440
+    },
+    {
+      "word": "Gropchik",
+      "startMs": 196900,
+      "endMs": 197180
+    },
+    {
+      "word": "deleted",
+      "startMs": 197180,
+      "endMs": 197460
+    },
+    {
+      "word": "the",
+      "startMs": 197460,
+      "endMs": 197640
+    },
+    {
+      "word": "post,",
+      "startMs": 197640,
+      "endMs": 197880
+    },
+    {
+      "word": "and",
+      "startMs": 198100,
+      "endMs": 198160
+    },
+    {
+      "word": "Anthropic",
+      "startMs": 198160,
+      "endMs": 198660
+    },
+    {
+      "word": "moved",
+      "startMs": 198660,
+      "endMs": 198860
+    },
+    {
+      "word": "quickly",
+      "startMs": 198860,
+      "endMs": 199300
+    },
+    {
+      "word": "to",
+      "startMs": 199300,
+      "endMs": 199540
+    },
+    {
+      "word": "distance",
+      "startMs": 199540,
+      "endMs": 199840
+    },
+    {
+      "word": "itself.",
+      "startMs": 199840,
+      "endMs": 200260
+    },
+    {
+      "word": "Edwin",
+      "startMs": 200520,
+      "endMs": 200640
+    },
+    {
+      "word": "Arbus,",
+      "startMs": 200640,
+      "endMs": 200980
+    },
+    {
+      "word": "Anthropic's",
+      "startMs": 200980,
+      "endMs": 201960
+    },
+    {
+      "word": "interim",
+      "startMs": 201960,
+      "endMs": 202280
+    },
+    {
+      "word": "head",
+      "startMs": 202280,
+      "endMs": 202520
+    },
+    {
+      "word": "of",
+      "startMs": 202520,
+      "endMs": 202640
+    },
+    {
+      "word": "communications,",
+      "startMs": 202640,
+      "endMs": 203220
+    },
+    {
+      "word": "replied",
+      "startMs": 203560,
+      "endMs": 203780
+    },
+    {
+      "word": "on",
+      "startMs": 203780,
+      "endMs": 204000
+    },
+    {
+      "word": "X,",
+      "startMs": 204000,
+      "endMs": 204320
+    },
+    {
+      "word": "I",
+      "startMs": 204600,
+      "endMs": 204660
+    },
+    {
+      "word": "don't",
+      "startMs": 204660,
+      "endMs": 204860
+    },
+    {
+      "word": "think",
+      "startMs": 204860,
+      "endMs": 204980
+    },
+    {
+      "word": "it's",
+      "startMs": 204980,
+      "endMs": 205160
+    },
+    {
+      "word": "okay,",
+      "startMs": 205160,
+      "endMs": 205440
+    },
+    {
+      "word": "and",
+      "startMs": 205680,
+      "endMs": 205720
+    },
+    {
+      "word": "I'm",
+      "startMs": 205720,
+      "endMs": 205980
+    },
+    {
+      "word": "glad",
+      "startMs": 205980,
+      "endMs": 206140
+    },
+    {
+      "word": "Michael",
+      "startMs": 206140,
+      "endMs": 206420
+    },
+    {
+      "word": "deleted",
+      "startMs": 206420,
+      "endMs": 206840
+    },
+    {
+      "word": "that",
+      "startMs": 206840,
+      "endMs": 207080
+    },
+    {
+      "word": "tweet.",
+      "startMs": 207080,
+      "endMs": 207360
+    },
+    {
+      "word": "Arbus",
+      "startMs": 207880,
+      "endMs": 208140
+    },
+    {
+      "word": "linked",
+      "startMs": 208140,
+      "endMs": 208400
+    },
+    {
+      "word": "to",
+      "startMs": 208400,
+      "endMs": 208640
+    },
+    {
+      "word": "a",
+      "startMs": 208640,
+      "endMs": 208760
+    },
+    {
+      "word": "post",
+      "startMs": 208760,
+      "endMs": 208980
+    },
+    {
+      "word": "CEO",
+      "startMs": 208980,
+      "endMs": 209820
+    },
+    {
+      "word": "Dario,",
+      "startMs": 209820,
+      "endMs": 210480
+    },
+    {
+      "word": "Amenafde",
+      "startMs": 210800,
+      "endMs": 211320
+    },
+    {
+      "word": "wrote",
+      "startMs": 211320,
+      "endMs": 211680
+    },
+    {
+      "word": "on",
+      "startMs": 211680,
+      "endMs": 211900
+    },
+    {
+      "word": "November",
+      "startMs": 211900,
+      "endMs": 212120
+    },
+    {
+      "word": "25th.",
+      "startMs": 212120,
+      "endMs": 213060
+    },
+    {
+      "word": "No,",
+      "startMs": 213060,
+      "endMs": 213180
+    },
+    {
+      "word": "I",
+      "startMs": 213480,
+      "endMs": 213560
+    },
+    {
+      "word": "do",
+      "startMs": 213560,
+      "endMs": 213680
+    },
+    {
+      "word": "not",
+      "startMs": 213680,
+      "endMs": 213960
+    },
+    {
+      "word": "believe",
+      "startMs": 213960,
+      "endMs": 214300
+    },
+    {
+      "word": "that",
+      "startMs": 214300,
+      "endMs": 214520
+    },
+    {
+      "word": "we",
+      "startMs": 214520,
+      "endMs": 214720
+    },
+    {
+      "word": "should",
+      "startMs": 214720,
+      "endMs": 214920
+    },
+    {
+      "word": "surrender",
+      "startMs": 214920,
+      "endMs": 215460
+    },
+    {
+      "word": "human",
+      "startMs": 215460,
+      "endMs": 215880
+    },
+    {
+      "word": "free",
+      "startMs": 215880,
+      "endMs": 216180
+    },
+    {
+      "word": "will",
+      "startMs": 216180,
+      "endMs": 216440
+    },
+    {
+      "word": "to",
+      "startMs": 216440,
+      "endMs": 216700
+    },
+    {
+      "word": "AI",
+      "startMs": 216700,
+      "endMs": 217020
+    },
+    {
+      "word": "systems,",
+      "startMs": 217020,
+      "endMs": 217420
+    },
+    {
+      "word": "and",
+      "startMs": 217740,
+      "endMs": 217820
+    },
+    {
+      "word": "it's",
+      "startMs": 217820,
+      "endMs": 217980
+    },
+    {
+      "word": "absurd",
+      "startMs": 217980,
+      "endMs": 218380
+    },
+    {
+      "word": "to",
+      "startMs": 218380,
+      "endMs": 218600
+    },
+    {
+      "word": "suggest",
+      "startMs": 218600,
+      "endMs": 218900
+    },
+    {
+      "word": "that",
+      "startMs": 218900,
+      "endMs": 219140
+    },
+    {
+      "word": "I",
+      "startMs": 219140,
+      "endMs": 219300
+    },
+    {
+      "word": "do.",
+      "startMs": 219300,
+      "endMs": 219500
+    },
+    {
+      "word": "What",
+      "startMs": 219660,
+      "endMs": 219780
+    },
+    {
+      "word": "Arbus",
+      "startMs": 219780,
+      "endMs": 219980
+    },
+    {
+      "word": "didn't",
+      "startMs": 219980,
+      "endMs": 220280
+    },
+    {
+      "word": "address,",
+      "startMs": 220280,
+      "endMs": 220560
+    },
+    {
+      "word": "the",
+      "startMs": 220820,
+      "endMs": 220900
+    },
+    {
+      "word": "phrasing",
+      "startMs": 220900,
+      "endMs": 221240
+    },
+    {
+      "word": "inside",
+      "startMs": 221240,
+      "endMs": 221660
+    },
+    {
+      "word": "Claude's",
+      "startMs": 221660,
+      "endMs": 222060
+    },
+    {
+      "word": "constitution",
+      "startMs": 222060,
+      "endMs": 222540
+    },
+    {
+      "word": "itself.",
+      "startMs": 222540,
+      "endMs": 223160
+    },
+    {
+      "word": "Beyond",
+      "startMs": 223800,
+      "endMs": 224080
+    },
+    {
+      "word": "the",
+      "startMs": 224080,
+      "endMs": 224220
+    },
+    {
+      "word": "outrage,",
+      "startMs": 224220,
+      "endMs": 224640
+    },
+    {
+      "word": "the",
+      "startMs": 224940,
+      "endMs": 225040
+    },
+    {
+      "word": "tension",
+      "startMs": 225040,
+      "endMs": 225340
+    },
+    {
+      "word": "here",
+      "startMs": 225340,
+      "endMs": 225740
+    },
+    {
+      "word": "isn't",
+      "startMs": 225740,
+      "endMs": 226060
+    },
+    {
+      "word": "going",
+      "startMs": 226060,
+      "endMs": 226280
+    },
+    {
+      "word": "away.",
+      "startMs": 226280,
+      "endMs": 226620
+    },
+    {
+      "word": "Anthropic",
+      "startMs": 226940,
+      "endMs": 227500
+    },
+    {
+      "word": "fought",
+      "startMs": 227500,
+      "endMs": 227780
+    },
+    {
+      "word": "the",
+      "startMs": 227780,
+      "endMs": 227940
+    },
+    {
+      "word": "Pentagon",
+      "startMs": 227940,
+      "endMs": 228260
+    },
+    {
+      "word": "in",
+      "startMs": 228260,
+      "endMs": 228580
+    },
+    {
+      "word": "federal",
+      "startMs": 228580,
+      "endMs": 228860
+    },
+    {
+      "word": "court",
+      "startMs": 228860,
+      "endMs": 229260
+    },
+    {
+      "word": "to",
+      "startMs": 229260,
+      "endMs": 229540
+    },
+    {
+      "word": "keep",
+      "startMs": 229540,
+      "endMs": 229720
+    },
+    {
+      "word": "Claude",
+      "startMs": 229720,
+      "endMs": 230080
+    },
+    {
+      "word": "out",
+      "startMs": 230080,
+      "endMs": 230220
+    },
+    {
+      "word": "of",
+      "startMs": 230220,
+      "endMs": 230380
+    },
+    {
+      "word": "fully",
+      "startMs": 230380,
+      "endMs": 230620
+    },
+    {
+      "word": "autonomous",
+      "startMs": 230620,
+      "endMs": 231060
+    },
+    {
+      "word": "weapons,",
+      "startMs": 231060,
+      "endMs": 231560
+    },
+    {
+      "word": "yet",
+      "startMs": 231800,
+      "endMs": 231940
+    },
+    {
+      "word": "one",
+      "startMs": 231940,
+      "endMs": 232300
+    },
+    {
+      "word": "of",
+      "startMs": 232300,
+      "endMs": 232440
+    },
+    {
+      "word": "its",
+      "startMs": 232440,
+      "endMs": 232560
+    },
+    {
+      "word": "own",
+      "startMs": 232560,
+      "endMs": 232740
+    },
+    {
+      "word": "engineers",
+      "startMs": 232740,
+      "endMs": 233200
+    },
+    {
+      "word": "publicly",
+      "startMs": 233200,
+      "endMs": 233760
+    },
+    {
+      "word": "wondered",
+      "startMs": 233760,
+      "endMs": 234160
+    },
+    {
+      "word": "if",
+      "startMs": 234160,
+      "endMs": 234620
+    },
+    {
+      "word": "democracies",
+      "startMs": 234620,
+      "endMs": 235240
+    },
+    {
+      "word": "might",
+      "startMs": 235240,
+      "endMs": 235600
+    },
+    {
+      "word": "someday",
+      "startMs": 235600,
+      "endMs": 236160
+    },
+    {
+      "word": "treat",
+      "startMs": 236160,
+      "endMs": 236540
+    },
+    {
+      "word": "AI",
+      "startMs": 236540,
+      "endMs": 236940
+    },
+    {
+      "word": "force",
+      "startMs": 236940,
+      "endMs": 237300
+    },
+    {
+      "word": "like",
+      "startMs": 237300,
+      "endMs": 237780
+    },
+    {
+      "word": "a",
+      "startMs": 237780,
+      "endMs": 238080
+    },
+    {
+      "word": "badge",
+      "startMs": 238080,
+      "endMs": 238280
+    },
+    {
+      "word": "or",
+      "startMs": 238280,
+      "endMs": 238500
+    },
+    {
+      "word": "a",
+      "startMs": 238500,
+      "endMs": 238620
+    },
+    {
+      "word": "rifle.",
+      "startMs": 238620,
+      "endMs": 238940
+    },
+    {
+      "word": "That's",
+      "startMs": 239560,
+      "endMs": 239800
+    },
+    {
+      "word": "why",
+      "startMs": 239800,
+      "endMs": 239940
+    },
+    {
+      "word": "words",
+      "startMs": 239940,
+      "endMs": 240180
+    },
+    {
+      "word": "like",
+      "startMs": 240180,
+      "endMs": 240480
+    },
+    {
+      "word": "large",
+      "startMs": 240480,
+      "endMs": 240740
+    },
+    {
+      "word": "fraction",
+      "startMs": 240740,
+      "endMs": 241160
+    },
+    {
+      "word": "and",
+      "startMs": 241160,
+      "endMs": 241680
+    },
+    {
+      "word": "illegitimate",
+      "startMs": 241680,
+      "endMs": 242140
+    },
+    {
+      "word": "matter.",
+      "startMs": 242140,
+      "endMs": 242660
+    },
+    {
+      "word": "Loopholes",
+      "startMs": 242900,
+      "endMs": 243220
+    },
+    {
+      "word": "rarely",
+      "startMs": 243220,
+      "endMs": 243520
+    },
+    {
+      "word": "start",
+      "startMs": 243520,
+      "endMs": 243960
+    },
+    {
+      "word": "with",
+      "startMs": 243960,
+      "endMs": 244160
+    },
+    {
+      "word": "villains.",
+      "startMs": 244160,
+      "endMs": 244460
+    },
+    {
+      "word": "They",
+      "startMs": 244820,
+      "endMs": 244860
+    },
+    {
+      "word": "start",
+      "startMs": 244860,
+      "endMs": 245080
+    },
+    {
+      "word": "with",
+      "startMs": 245080,
+      "endMs": 245260
+    },
+    {
+      "word": "polite",
+      "startMs": 245260,
+      "endMs": 245580
+    },
+    {
+      "word": "caveats",
+      "startMs": 245580,
+      "endMs": 246020
+    },
+    {
+      "word": "written",
+      "startMs": 246020,
+      "endMs": 246320
+    },
+    {
+      "word": "by",
+      "startMs": 246320,
+      "endMs": 246600
+    },
+    {
+      "word": "smart",
+      "startMs": 246600,
+      "endMs": 246940
+    },
+    {
+      "word": "people,",
+      "startMs": 246940,
+      "endMs": 247300
+    },
+    {
+      "word": "assuming",
+      "startMs": 247600,
+      "endMs": 247840
+    },
+    {
+      "word": "the",
+      "startMs": 247840,
+      "endMs": 248060
+    },
+    {
+      "word": "next",
+      "startMs": 248060,
+      "endMs": 248220
+    },
+    {
+      "word": "exception",
+      "startMs": 248220,
+      "endMs": 248700
+    },
+    {
+      "word": "stays",
+      "startMs": 248700,
+      "endMs": 249080
+    },
+    {
+      "word": "reasonable.",
+      "startMs": 249080,
+      "endMs": 249640
+    },
+    {
+      "word": "Deleting",
+      "startMs": 249900,
+      "endMs": 250120
+    },
+    {
+      "word": "a",
+      "startMs": 250120,
+      "endMs": 250260
+    },
+    {
+      "word": "tweet",
+      "startMs": 250260,
+      "endMs": 250500
+    },
+    {
+      "word": "erases",
+      "startMs": 250500,
+      "endMs": 251080
+    },
+    {
+      "word": "the",
+      "startMs": 251080,
+      "endMs": 251260
+    },
+    {
+      "word": "post.",
+      "startMs": 251260,
+      "endMs": 251540
+    },
+    {
+      "word": "It",
+      "startMs": 251780,
+      "endMs": 251800
+    },
+    {
+      "word": "doesn't",
+      "startMs": 251800,
+      "endMs": 252060
+    },
+    {
+      "word": "answer",
+      "startMs": 252060,
+      "endMs": 252320
+    },
+    {
+      "word": "the",
+      "startMs": 252320,
+      "endMs": 252460
+    },
+    {
+      "word": "question.",
+      "startMs": 252460,
+      "endMs": 252760
+    },
+    {
+      "word": "So",
+      "startMs": 253400,
+      "endMs": 253600
+    },
+    {
+      "word": "here's",
+      "startMs": 253600,
+      "endMs": 253840
+    },
+    {
+      "word": "the",
+      "startMs": 253840,
+      "endMs": 253960
+    },
+    {
+      "word": "question",
+      "startMs": 253960,
+      "endMs": 254220
+    },
+    {
+      "word": "left",
+      "startMs": 254220,
+      "endMs": 254520
+    },
+    {
+      "word": "on",
+      "startMs": 254520,
+      "endMs": 254700
+    },
+    {
+      "word": "the",
+      "startMs": 254700,
+      "endMs": 254840
+    },
+    {
+      "word": "table.",
+      "startMs": 254840,
+      "endMs": 255140
+    },
+    {
+      "word": "Should",
+      "startMs": 255420,
+      "endMs": 255500
+    },
+    {
+      "word": "any",
+      "startMs": 255500,
+      "endMs": 255840
+    },
+    {
+      "word": "AI",
+      "startMs": 255840,
+      "endMs": 256240
+    },
+    {
+      "word": "ever",
+      "startMs": 256240,
+      "endMs": 256540
+    },
+    {
+      "word": "hold",
+      "startMs": 256540,
+      "endMs": 256840
+    },
+    {
+      "word": "state",
+      "startMs": 256840,
+      "endMs": 257160
+    },
+    {
+      "word": "-sanctioned",
+      "startMs": 257160,
+      "endMs": 257820
+    },
+    {
+      "word": "lethal",
+      "startMs": 257820,
+      "endMs": 257980
+    },
+    {
+      "word": "authority,",
+      "startMs": 257980,
+      "endMs": 258540
+    },
+    {
+      "word": "even",
+      "startMs": 258800,
+      "endMs": 259000
+    },
+    {
+      "word": "under",
+      "startMs": 259000,
+      "endMs": 259320
+    },
+    {
+      "word": "a",
+      "startMs": 259320,
+      "endMs": 259500
+    },
+    {
+      "word": "democratic",
+      "startMs": 259500,
+      "endMs": 259900
+    },
+    {
+      "word": "vote?",
+      "startMs": 259900,
+      "endMs": 260320
+    },
+    {
+      "word": "Leave",
+      "startMs": 260600,
+      "endMs": 260720
+    },
+    {
+      "word": "your",
+      "startMs": 260720,
+      "endMs": 260920
+    },
+    {
+      "word": "answer",
+      "startMs": 260920,
+      "endMs": 261240
+    },
+    {
+      "word": "below",
+      "startMs": 261240,
+      "endMs": 261660
+    },
+    {
+      "word": "and",
+      "startMs": 261660,
+      "endMs": 262080
+    },
+    {
+      "word": "subscribe",
+      "startMs": 262080,
+      "endMs": 262580
+    },
+    {
+      "word": "for",
+      "startMs": 262580,
+      "endMs": 262940
+    },
+    {
+      "word": "more",
+      "startMs": 262940,
+      "endMs": 263180
+    },
+    {
+      "word": "source",
+      "startMs": 263180,
+      "endMs": 263480
+    },
+    {
+      "word": "deep",
+      "startMs": 263480,
+      "endMs": 263760
+    },
+    {
+      "word": "dives.",
+      "startMs": 263760,
+      "endMs": 264140
+    }
+  ]
+}
