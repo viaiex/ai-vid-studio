@@ -33,7 +33,7 @@
       "pauseAfterMs": 300,
       "sfx": "click",
       "narration": "To see why this hit Mark Zuckerberg so hard, look at what Meta paid for Alexandr Wang. In June twenty twenty-five, Meta invested fourteen point three billion dollars for a forty-nine percent non-voting stake in Scale A I—valuing it around twenty-nine billion.",
-      "ttsText": "To see why this hit Mark Zuckerberg so hard, look at what Meta paid for Alexander Wahng. In June twenty twenty-five, Meta invested fourteen point three billion dollars for a forty-nine percent non-voting stake in Scale A I, valuing it around twenty-nine billion.",
+      "ttsText": "To see why this hit Mark Zuckerberg so hard, look at what Meta paid for Alexander Wang. In June twenty twenty-five, Meta invested fourteen point three billion dollars for a forty-nine percent non-voting stake in Scale A I, valuing it around twenty-nine billion.",
       "visual": { "type": "kinetic_slam", "lines": ["META + SCALE AI", "$14.3 BILLION"], "accentLineIndex": 1, "accentColor": "#0866ff" },
       "overlays": []
     },
@@ -44,7 +44,6 @@
       "pauseAfterMs": 320,
       "sfx": "click",
       "narration": "Wang—then twenty-eight—left Scale's C E O chair to become Meta's first Chief A I Officer, leading Meta Superintelligence Labs alongside ex-GitHub C E O Nat Friedman and Daniel Gross. Four months later, Meta cut roughly six hundred A I roles to trim bureaucracy.",
-      "ttsText": "Wahng, then twenty-eight, left Scale's C E O chair to become Meta's first Chief A I Officer, leading Meta Superintelligence Labs alongside ex-GitHub C E O Nat Friedman and Daniel Gross. Four months later, Meta cut roughly six hundred A I roles to trim bureaucracy.",
       "visual": { "type": "kinetic_slam", "lines": ["META SUPERINTELLIGENCE LABS", "JUNE 2025"], "accentLineIndex": 1, "accentColor": "#0866ff" },
       "overlays": []
     },
@@ -99,7 +98,6 @@
       "pauseAfterMs": 340,
       "sfx": "click",
       "narration": "He didn't spare his own company. Wang described Meta's prior A I organization with a profanity, called Llama four a bad model—and a bad hombre—and said his mission was to completely disempower the leaders who ran it before him.",
-      "ttsText": "He didn't spare his own company. Wahng described Meta's prior A I organization with a profanity, called LAH-mah four a bad model, and a bad OHM-bray, and said his mission was to completely disempower the leaders who ran it before him.",
       "visual": { "type": "kinetic_slam", "lines": ["LLAMA 4", "\"A BAD MODEL\""], "accentLineIndex": 1, "accentColor": "#f59e0b" },
       "overlays": []
     },
@@ -122,7 +120,6 @@
       "pauseAfterMs": 340,
       "sfx": "click",
       "narration": "On December twenty-ninth, Wang apologized on X: I apologize for language I used at a private event last summer. It was totally dumb and wrong and that's on me. Then came the defense: he was asked to explore provocative scenarios, and the excerpts were taken out of context.",
-      "ttsText": "On December twenty-ninth, Wahng apologized on X: I apologize for language I used at a private event last summer. It was totally dumb and wrong and that's on me. Then came the defense: he was asked to explore provocative scenarios, and the excerpts were taken out of context.",
       "visual": { "type": "kinetic_slam", "lines": ["\"TOTALLY DUMB AND WRONG\"", "DEC 29, 2026"], "accentLineIndex": 0, "accentColor": "#f59e0b" },
       "overlays": []
     },
@@ -164,7 +161,6 @@
       "pauseAfterMs": 400,
       "sfx": "whoosh",
       "narration": "The timing couldn't be worse. That same day—December twenty-ninth—incoming House Energy and Commerce Chairman Frank Pallone announced a February ninth hearing, calling Mark Zuckerberg, Sam Altman, Elon Musk, Sundar Pichai, and Dario Amodei. He didn't cite the leak—just that Congress is ready for strong, enforceable guardrails.",
-      "ttsText": "The timing couldn't be worse. That same day, December twenty-ninth, incoming House Energy and Commerce Chairman Frank Pah-LOHN announced a February ninth hearing, calling Mark Zuckerberg, Sam Altman, Elon Musk, SOON-dar pih-CHAI, and DAH-ree-oh ah-moh-DAY-ee. He didn't cite the leak, just that Congress is ready for strong, enforceable guardrails.",
       "visual": { "type": "kinetic_slam", "lines": ["FEB 9, 2027 HEARING", "5 FRONTIER AI CEOS"], "accentLineIndex": 0, "accentColor": "#f59e0b" },
       "overlays": []
     },
