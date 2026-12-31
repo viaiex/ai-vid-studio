@@ -23,8 +23,104 @@
       "pauseAfterMs": 380,
       "sfx": "click",
       "narration": "This summer, Meta spent big telling the world it was betting on people. On December twenty-ninth, The New York Times published leaked audio from a private room—capturing Meta's Chief A I Officer using an ableist slur, saying Humans are so stupid, and warning tech giants would hollow out the economy. Hours later, he apologized—for the language.",
-      "visual": { "type": "kinetic_slam", "lines": ["PUBLIC: BETTING ON PEOPLE", "PRIVATE: ON THE TAPE"], "accentLineIndex": 1, "accentColor": "#f59e0b" },
-      "overlays": []
+      "visual": {
+        "type": "video_clip",
+        "src": "episodes/meta-ai-chief-humans-stupid/media/real/clips/meta_ad_clip_1.mp4",
+        "playbackRate": 1,
+        "startFromSec": 0,
+        "muted": true,
+        "volume": 0,
+        "zoom": 1.03,
+        "objectPosition": "center 35%",
+        "dim": 0.08,
+        "sourceTag": "META · \"THE FUTURE IS FOR EVERYONE\" · JULY 2026",
+        "sourceTagPosition": "bottom-left"
+      },
+      "overlays": [
+        {
+          "type": "impact_text",
+          "text": "PUBLIC: BETTING ON PEOPLE",
+          "delayFrac": 0.08,
+          "position": "upper-right",
+          "color": "#ffffff",
+          "size": "sm",
+          "rotateDeg": 0,
+          "sfx": "none"
+        }
+      ],
+      "beats": [
+        {
+          "id": "b01_tc_headline",
+          "atWord": "December",
+          "transition": "hard_cut",
+          "sfx": "whoosh",
+          "visual": {
+            "type": "ui_zoom",
+            "src": "episodes/meta-ai-chief-humans-stupid/media/real/techcrunch_leak_tight.png",
+            "urlDisplay": "techcrunch.com · Dec 29, 2026",
+            "fit": "contain",
+            "bgColor": "#090c12",
+            "focusX": 50,
+            "focusY": 50,
+            "startZoom": 1.0,
+            "endZoom": 1.04
+          },
+          "overlays": []
+        },
+        {
+          "id": "b01_today_clip",
+          "atWord": "capturing",
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "video_clip",
+            "src": "episodes/meta-ai-chief-humans-stupid/media/real/clips/today_news_2.mp4",
+            "playbackRate": 1,
+            "startFromSec": 0,
+            "muted": true,
+            "volume": 0,
+            "zoom": 1.03,
+            "objectPosition": "center 20%",
+            "dim": 0.05,
+            "sourceTag": "NBC TODAY · DEC 2026",
+            "sourceTagPosition": "top-left"
+          },
+          "overlays": []
+        },
+        {
+          "id": "b01_stupid_quote",
+          "atWord": "humans",
+          "transition": "hard_cut",
+          "sfx": "thud",
+          "visual": {
+            "type": "quote_card",
+            "author": "Alexandr Wang",
+            "handle": "Meta Chief AI Officer",
+            "role": "Greenoaks Private Retreat · Summer 2026",
+            "quote": "We're such [r-slur]. Humans are so stupid. A.I. is definitely going to be better at building businesses than humans.",
+            "highlightPhrase": "Humans are so stupid",
+            "timestamp": "Reported by The New York Times · Dec 29, 2026",
+            "badgeText": "LEAKED AUDIO TRANSCRIPT",
+            "verified": false,
+            "accent": "amber"
+          },
+          "overlays": []
+        },
+        {
+          "id": "b01_title_slam",
+          "atWord": "Hours",
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "kinetic_slam",
+            "kicker": "META AI · DEC 2026",
+            "lines": ["ON THE TAPE", "APOLOGIZED: FOR THE LANGUAGE"],
+            "accentLineIndex": 1,
+            "accentColor": "#f59e0b"
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c02_scale_deal",
@@ -34,8 +130,63 @@
       "sfx": "click",
       "narration": "To see why this hit Mark Zuckerberg so hard, look at what Meta paid for Alexandr Wang. In June twenty twenty-five, Meta invested fourteen point three billion dollars for a forty-nine percent non-voting stake in Scale A I—valuing it around twenty-nine billion.",
       "ttsText": "To see why this hit Mark Zuckerberg so hard, look at what Meta paid for Alexander Wang. In June twenty twenty-five, Meta invested fourteen point three billion dollars for a forty-nine percent non-voting stake in Scale A I, valuing it around twenty-nine billion.",
-      "visual": { "type": "kinetic_slam", "lines": ["META + SCALE AI", "$14.3 BILLION"], "accentLineIndex": 1, "accentColor": "#0866ff" },
-      "overlays": []
+      "visual": {
+        "type": "logo_slam",
+        "mode": "wall",
+        "headline": "THE $14.3 BILLION HIRE",
+        "subline": "JUNE 2025 · 49% NON-VOTING STAKE · ~$29B VALUATION",
+        "bgTint": "#0f172a",
+        "logos": [
+          {
+            "src": "library/logos/meta.svg",
+            "label": "META",
+            "accentColor": "#0866ff"
+          },
+          {
+            "src": "episodes/meta-ai-chief-humans-stupid/media/real/scale_logo_white.svg",
+            "label": "SCALE AI",
+            "accentColor": "#f59e0b"
+          }
+        ]
+      },
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b02_scale_tc",
+          "atWord": "invested",
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "ui_zoom",
+            "src": "episodes/meta-ai-chief-humans-stupid/media/real/techcrunch_scale_deal_tight.png",
+            "urlDisplay": "techcrunch.com · June 13, 2025",
+            "fit": "contain",
+            "bgColor": "#090c12",
+            "focusX": 50,
+            "focusY": 72,
+            "startZoom": 1.0,
+            "endZoom": 1.04
+          },
+          "overlays": []
+        },
+        {
+          "id": "b02_cnbc_still",
+          "atWord": "valuing",
+          "transition": "hard_cut",
+          "sfx": "none",
+          "visual": {
+            "type": "full_bleed",
+            "src": "episodes/meta-ai-chief-humans-stupid/media/real/wang_cnbc_f1.jpg",
+            "mediaType": "image",
+            "motion": "zoom_in",
+            "objectPosition": "center 20%",
+            "framed": false,
+            "dim": 0.04,
+            "reportBadge": false
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c03_msl_launch",
@@ -44,8 +195,70 @@
       "pauseAfterMs": 320,
       "sfx": "click",
       "narration": "Wang—then twenty-eight—left Scale's C E O chair to become Meta's first Chief A I Officer, leading Meta Superintelligence Labs alongside ex-GitHub C E O Nat Friedman and Daniel Gross. Four months later, Meta cut roughly six hundred A I roles to trim bureaucracy.",
-      "visual": { "type": "kinetic_slam", "lines": ["META SUPERINTELLIGENCE LABS", "JUNE 2025"], "accentLineIndex": 1, "accentColor": "#0866ff" },
-      "overlays": []
+      "visual": {
+        "type": "video_clip",
+        "src": "episodes/meta-ai-chief-humans-stupid/media/real/clips/wang_cnbc_1.mp4",
+        "playbackRate": 1,
+        "startFromSec": 0,
+        "muted": true,
+        "volume": 0,
+        "zoom": 1.02,
+        "objectPosition": "center 20%",
+        "dim": 0.04,
+        "sourceTag": "CNBC SQUAWK BOX · ALEXANDR WANG (SCALE AI)",
+        "sourceTagPosition": "top-left"
+      },
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b03_msl_org",
+          "atWord": "leading",
+          "transition": "hard_cut",
+          "sfx": "whoosh",
+          "visual": {
+            "type": "flow_diagram",
+            "kicker": "EST. JUNE 30, 2025",
+            "title": "META SUPERINTELLIGENCE LABS",
+            "nodes": [
+              {
+                "step": "01 · CHIEF AI OFFICER",
+                "title": "Alexandr Wang",
+                "detail": "Former Scale AI CEO · Age 28 at hiring",
+                "accentColor": "#0866ff"
+              },
+              {
+                "step": "02 · CO-LEAD",
+                "title": "Nat Friedman",
+                "detail": "Former GitHub CEO · Product & applied AI",
+                "accentColor": "#38bdf8"
+              },
+              {
+                "step": "03 · CO-LEAD",
+                "title": "Daniel Gross",
+                "detail": "Safe Superintelligence co-founder",
+                "accentColor": "#94a3b8"
+              }
+            ],
+            "footerNote": "Source: Meta announcements, Fortune & Time (June 2025)"
+          },
+          "overlays": []
+        },
+        {
+          "id": "b03_oct_cuts",
+          "atWord": "Four",
+          "transition": "hard_cut",
+          "sfx": "thud",
+          "visual": {
+            "type": "kinetic_slam",
+            "kicker": "OCTOBER 2025 · MSL & FAIR",
+            "lines": ["~600 AI ROLES CUT", "TO TRIM BUREAUCRACY"],
+            "accentLineIndex": 0,
+            "accentColor": "#e11d48",
+            "bgImage": "episodes/meta-ai-chief-humans-stupid/media/real/wang_press_portrait.png"
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c04_cuts_and_capex",
@@ -55,8 +268,117 @@
       "sfx": "thud",
       "narration": "Then came the bigger shift. In May twenty twenty-six, Meta laid off roughly eight thousand employees—about ten percent of its workforce—and canceled six thousand open roles to fund data centers. By Q three, full-year capex guidance hit a hundred thirty-five to a hundred forty-five billion dollars. Nearly double twenty twenty-five.",
       "ttsText": "Then came the bigger shift. In May twenty twenty-six, Meta laid off roughly eight thousand employees, about ten percent of its workforce, and canceled six thousand open roles to fund data centers. By Q three, full-year cap-ex guidance hit a hundred thirty-five to a hundred forty-five billion dollars. Nearly double twenty twenty-five.",
-      "visual": { "type": "kinetic_slam", "lines": ["8,000 JOBS CUT", "$135B-$145B CAPEX"], "accentLineIndex": 1, "accentColor": "#e11d48" },
-      "overlays": []
+      "visual": {
+        "type": "ui_zoom",
+        "src": "episodes/meta-ai-chief-humans-stupid/media/real/aljazeera_layoffs_tight.png",
+        "urlDisplay": "aljazeera.com · May 20, 2026",
+        "fit": "contain",
+        "bgColor": "#090c12",
+        "focusX": 50,
+        "focusY": 28,
+        "startZoom": 1.0,
+        "endZoom": 1.04
+      },
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b04_q3_fcf",
+          "atWord": "cancelled",
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "ui_zoom",
+            "src": "episodes/meta-ai-chief-humans-stupid/media/real/meta_q3_fcf_tight.png",
+            "urlDisplay": "investor.atmeta.com · Q3 2026 Highlights",
+            "fit": "contain",
+            "bgColor": "#090c12",
+            "focusX": 50,
+            "focusY": 65,
+            "startZoom": 1.0,
+            "endZoom": 1.04,
+            "highlightRect": {
+              "xPct": 2,
+              "yPct": 76,
+              "wPct": 63,
+              "hPct": 11,
+              "color": "#fbbf24"
+            }
+          },
+          "overlays": []
+        },
+        {
+          "id": "b04_capex_chart",
+          "atWord": "Q3",
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "annotated_chart",
+            "title": "Meta Annual Capital Expenditures",
+            "yAxisLabel": "USD Billions",
+            "source": "Meta FY 2025 SEC filing & Q3 2026 earnings (incl. finance leases)",
+            "paperStyle": "dark",
+            "unitPrefix": "$",
+            "unitSuffix": "B",
+            "bars": [
+              {
+                "label": "FY 2025",
+                "sublabel": "Actual",
+                "value": 72.22,
+                "color": "#64748b"
+              },
+              {
+                "label": "2026 Low",
+                "sublabel": "Q3 Guidance",
+                "value": 135,
+                "color": "#0866ff"
+              },
+              {
+                "label": "2026 High",
+                "sublabel": "Q3 Guidance",
+                "value": 145,
+                "color": "#f59e0b"
+              }
+            ]
+          },
+          "overlays": [
+            {
+              "type": "impact_text",
+              "text": "Q3 FCF: −$2.12B",
+              "delayFrac": 0.45,
+              "position": "upper-right",
+              "color": "#fb7185",
+              "size": "sm",
+              "rotateDeg": 0,
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "id": "b04_q3_guide_crop",
+          "atWord": "Nearly",
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "ui_zoom",
+            "src": "episodes/meta-ai-chief-humans-stupid/media/real/meta_q3_capex_guide_tight.png",
+            "urlDisplay": "investor.atmeta.com · Oct 21, 2026",
+            "fit": "contain",
+            "bgColor": "#090c12",
+            "focusX": 50,
+            "focusY": 72,
+            "startZoom": 1.0,
+            "endZoom": 1.04,
+            "highlightRect": {
+              "xPct": 0.5,
+              "yPct": 68,
+              "wPct": 85,
+              "hPct": 15,
+              "color": "#fbbf24"
+            }
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c05_future_for_everyone",
@@ -65,8 +387,102 @@
       "pauseAfterMs": 380,
       "sfx": "click",
       "narration": "Two months after those cuts, Meta launched a public optimism campaign. On July twenty-third, an ad set to David Bowie's Five Years declared: Call us optimists, call us dreamers, we're betting on people, and we like those odds. On August tenth, Zuckerberg posted a sixty-five-hundred-word essay, The Future is for Everyone, warning against concentrating A I power.",
-      "visual": { "type": "kinetic_slam", "lines": ["THE FUTURE IS FOR EVERYONE", "JULY - AUG 2026"], "accentLineIndex": 0, "accentColor": "#0866ff" },
-      "overlays": []
+      "visual": {
+        "type": "full_bleed",
+        "src": "episodes/meta-ai-chief-humans-stupid/media/real/meta_ad_still_1.jpg",
+        "mediaType": "image",
+        "motion": "zoom_in",
+        "objectPosition": "center center",
+        "framed": false,
+        "dim": 0.08,
+        "reportBadge": false
+      },
+      "overlays": [
+        {
+          "type": "tape_banner",
+          "text": "JULY 2026 · META OPTIMISM CAMPAIGN",
+          "delayFrac": 0.1,
+          "yPct": 16,
+          "rotateDeg": -1.2,
+          "bgColor": "#0866ff",
+          "textColor": "#ffffff",
+          "sfx": "none"
+        }
+      ],
+      "beats": [
+        {
+          "id": "b05_ad_clip",
+          "atWord": "July",
+          "transition": "hard_cut",
+          "sfx": "whoosh",
+          "visual": {
+            "type": "full_bleed",
+            "src": "episodes/meta-ai-chief-humans-stupid/media/real/meta_ad_still_2.jpg",
+            "mediaType": "image",
+            "motion": "pan_right",
+            "objectPosition": "center center",
+            "framed": false,
+            "dim": 0.06,
+            "reportBadge": false
+          },
+          "overlays": [
+            {
+              "type": "impact_text",
+              "text": "JULY 23, 2026 · OFFICIAL SPOT",
+              "delayFrac": 0.1,
+              "position": "lower-left",
+              "color": "#ffffff",
+              "size": "sm",
+              "rotateDeg": 0,
+              "sfx": "none"
+            }
+          ]
+        },
+        {
+          "id": "b05_ad_quote",
+          "atWord": "Call",
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "quote_card",
+            "author": "Meta Ad Campaign",
+            "handle": "Set to David Bowie's \"Five Years\"",
+            "role": "The Future is for Everyone",
+            "quote": "Call us optimists, call us dreamers, call us whatever the hell you want, but we're betting on people, and we like those odds.",
+            "highlightPhrase": "we're betting on people",
+            "timestamp": "Debuted July 23, 2026 · Official Meta Spot",
+            "badgeText": "PUBLIC CAMPAIGN",
+            "verified": false,
+            "accent": "cyan"
+          },
+          "overlays": []
+        },
+        {
+          "id": "b05_zuck_essay",
+          "atWord": "August",
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "ui_zoom",
+            "src": "episodes/meta-ai-chief-humans-stupid/media/real/meta_future_tight.png",
+            "urlDisplay": "meta.com/thefutureisforeveryone · Aug 10, 2026",
+            "fit": "contain",
+            "bgColor": "#f8fafc",
+            "focusX": 50,
+            "focusY": 55,
+            "startZoom": 1.0,
+            "endZoom": 1.04,
+            "highlightRect": {
+              "xPct": 5,
+              "yPct": 64.5,
+              "wPct": 86,
+              "hPct": 12,
+              "color": "#fbbf24"
+            }
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c06_greenoaks_room",
@@ -76,8 +492,111 @@
       "sfx": "whoosh",
       "narration": "That exact same summer, Wang sat in a very different room. Venture firm Greenoaks hosted a private, off-the-record retreat for startup founders—a forty-five-minute interview led by founder Neil Mehta. On December twenty-ninth, The New York Times reported what was on the tape.",
       "ttsText": "That exact same summer, Wahng sat in a very different room. Venture firm Green-oaks hosted a private, off-the-record retreat for startup founders, a forty-five-minute interview led by founder Neil Meh-tah. On December twenty-ninth, The New York Times reported what was on the tape.",
-      "visual": { "type": "kinetic_slam", "lines": ["GREENOAKS RETREAT", "45 MIN · OFF THE RECORD"], "accentLineIndex": 1, "accentColor": "#f59e0b" },
-      "overlays": []
+      "visual": {
+        "type": "collage",
+        "layout": "split_2",
+        "panels": [
+          {
+            "src": "episodes/meta-ai-chief-humans-stupid/media/real/meta_ad_still_2.jpg",
+            "mediaType": "image",
+            "fit": "cover",
+            "objectPosition": "center center",
+            "label": "PUBLIC · SUMMER 2026",
+            "accentColor": "#0866ff",
+            "delayFrac": 0
+          },
+          {
+            "src": "episodes/meta-ai-chief-humans-stupid/media/real/wang_press_portrait.png",
+            "mediaType": "image",
+            "fit": "cover",
+            "objectPosition": "center 20%",
+            "label": "PRIVATE · SUMMER 2026",
+            "accentColor": "#f59e0b",
+            "delayFrac": 0.15
+          }
+        ]
+      },
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b06_greenoaks_board",
+          "atWord": "Venture",
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "whiteboard",
+            "paperStyle": "chalkboard",
+            "kicker": "SUMMER 2026 · EXACT DATE UNDISCLOSED",
+            "title": "THE GREENOAKS RETREAT",
+            "items": [
+              {
+                "step": "HOST",
+                "label": "Greenoaks VC",
+                "subtext": "Small, off-the-record founders' retreat",
+                "shape": "box",
+                "accentColor": "#f59e0b",
+                "crossedOut": false
+              },
+              {
+                "step": "FORMAT",
+                "label": "45-Min Q&A",
+                "subtext": "Interviewed by founder Neil Mehta",
+                "shape": "box",
+                "accentColor": "#38bdf8",
+                "crossedOut": false
+              },
+              {
+                "step": "SPEAKER",
+                "label": "Alexandr Wang",
+                "subtext": "Meta Chief AI Officer",
+                "shape": "box",
+                "accentColor": "#e11d48",
+                "crossedOut": false
+              }
+            ],
+            "note": "Meta confirmed remarks came from this 45-minute discussion"
+          },
+          "overlays": []
+        },
+        {
+          "id": "b06_wang_clip2",
+          "atWord": "45",
+          "transition": "hard_cut",
+          "sfx": "none",
+          "visual": {
+            "type": "video_clip",
+            "src": "episodes/meta-ai-chief-humans-stupid/media/real/clips/wang_cnbc_2.mp4",
+            "playbackRate": 1,
+            "startFromSec": 0,
+            "muted": true,
+            "volume": 0,
+            "zoom": 1.03,
+            "objectPosition": "center 20%",
+            "dim": 0.06,
+            "sourceTag": "ALEXANDR WANG · FILE FOOTAGE (CNBC)",
+            "sourceTagPosition": "top-left"
+          },
+          "overlays": []
+        },
+        {
+          "id": "b06_pbs_headline",
+          "atWord": "December",
+          "transition": "hard_cut",
+          "sfx": "whoosh",
+          "visual": {
+            "type": "ui_zoom",
+            "src": "episodes/meta-ai-chief-humans-stupid/media/real/pbs_leak_tight.png",
+            "urlDisplay": "pbs.org · Associated Press · Dec 30, 2026",
+            "fit": "contain",
+            "bgColor": "#090c12",
+            "focusX": 50,
+            "focusY": 28,
+            "startZoom": 1.0,
+            "endZoom": 1.04
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c07_humans_stupid",
@@ -88,8 +607,68 @@
       "sfx": "thud",
       "narration": "Discussing A I outperforming humans, Wang used an ableist slur and added, quote: Humans are so stupid. A I is definitely going to be better at building businesses than humans. The room was off the record. Now every newsroom had the clip.",
       "ttsText": "Discussing A I outperforming humans, Wahng used an ableist slur and added, quote: Humans are so stupid. A I is definitely going to be better at building businesses than humans. The room was off the record. Now every newsroom had the clip.",
-      "visual": { "type": "kinetic_slam", "lines": ["\"HUMANS ARE SO STUPID.\"", "LEAKED AUDIO"], "accentLineIndex": 0, "accentColor": "#f59e0b" },
-      "overlays": []
+      "visual": {
+        "type": "headline_stack",
+        "kicker": "DEC 29–30, 2026 COVERAGE",
+        "items": [
+          {
+            "publication": "The New York Times",
+            "headline": "Leaked 45-Minute Recording From Private Founders' Retreat",
+            "highlightPhrase": "45-Minute Recording",
+            "date": "Dec 29, 2026",
+            "accentColor": "#f59e0b"
+          },
+          {
+            "publication": "Associated Press / PBS News",
+            "headline": "Meta AI chief apologizes for using a slur at private event",
+            "highlightPhrase": "using a slur",
+            "date": "Dec 30, 2026",
+            "accentColor": "#fbbf24"
+          }
+        ]
+      },
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b07_verbatim_card",
+          "atWord": "added",
+          "transition": "hard_cut",
+          "sfx": "thud",
+          "visual": {
+            "type": "quote_card",
+            "author": "Alexandr Wang",
+            "handle": "REC · 45 MIN · GREENOAKS RETREAT",
+            "role": "Summer 2026 (Reported Dec 29, 2026)",
+            "quote": "We will all recognize that obviously the A.I. is going to be better at making money than us. We're such [r-slur]. Humans are so stupid. A.I. is definitely going to be better at building businesses than humans.",
+            "highlightPhrase": "Humans are so stupid.",
+            "timestamp": "Source: The New York Times · Global News · PBS/AP",
+            "badgeText": "VERBATIM EXCERPT · REDACTED",
+            "verified": false,
+            "accent": "amber"
+          },
+          "overlays": []
+        },
+        {
+          "id": "b07_today_anchor",
+          "atWord": "room",
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "video_clip",
+            "src": "episodes/meta-ai-chief-humans-stupid/media/real/clips/today_news_1.mp4",
+            "playbackRate": 1,
+            "startFromSec": 0,
+            "muted": true,
+            "volume": 0,
+            "zoom": 1.02,
+            "objectPosition": "center 20%",
+            "dim": 0.04,
+            "sourceTag": "NBC TODAY · DEC 2026",
+            "sourceTagPosition": "top-left"
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c08_llama4",
@@ -98,8 +677,53 @@
       "pauseAfterMs": 340,
       "sfx": "click",
       "narration": "He didn't spare his own company. Wang described Meta's prior A I organization with a profanity, called Llama four a bad model—and a bad hombre—and said his mission was to completely disempower the leaders who ran it before him.",
-      "visual": { "type": "kinetic_slam", "lines": ["LLAMA 4", "\"A BAD MODEL\""], "accentLineIndex": 1, "accentColor": "#f59e0b" },
-      "overlays": []
+      "visual": {
+        "type": "ui_zoom",
+        "src": "episodes/meta-ai-chief-humans-stupid/media/real/techcrunch_leak_tight.png",
+        "urlDisplay": "techcrunch.com · Dec 29, 2026",
+        "fit": "contain",
+        "bgColor": "#090c12",
+        "focusX": 65,
+        "focusY": 48,
+        "startZoom": 1.0,
+        "endZoom": 1.04
+      },
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b08_llama_flow",
+          "atWord": "Lama4",
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "flow_diagram",
+            "kicker": "SAME RECORDING · ON META'S PAST",
+            "title": "DISMISSING THE OLD AI ORG",
+            "nodes": [
+              {
+                "step": "01 · PRIOR AI ORG",
+                "title": "“S--t show”",
+                "detail": "How Wang described Meta's prior AI group",
+                "accentColor": "#f59e0b"
+              },
+              {
+                "step": "02 · LLAMA 4",
+                "title": "“A Bad Model”",
+                "detail": "Also called it “a bad hombre”",
+                "accentColor": "#e11d48"
+              },
+              {
+                "step": "03 · HIS GOAL",
+                "title": "“Disempower”",
+                "detail": "“Completely disempower” prior leaders",
+                "accentColor": "#94a3b8"
+              }
+            ],
+            "footerNote": "Sources: Business Insider, Fortune & Engadget (Dec 29–30, 2026)"
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c09_bone_marrow",
@@ -110,8 +734,77 @@
       "sfx": "click",
       "narration": "Then came the sharpest clash with Zuckerberg's essay. Wang described a sinking feeling that tech giants would act like a siphon, hollowing out society like slurping a bone marrow. Capitalism, he warned, is a false aim—adding, Maybe the world just looks like Norway or something.",
       "ttsText": "Then came the sharpest clash with Zuckerberg's essay. Wahng described a sinking feeling that tech giants would act like a siphon, hollowing out society like slurping a bone marrow. Capitalism, he warned, is a false aim, adding, Maybe the world just looks like Norway or something.",
-      "visual": { "type": "kinetic_slam", "lines": ["\"SLURPING A BONE MARROW\"", "\"CAPITALISM IS A FALSE AIM\""], "accentLineIndex": 0, "accentColor": "#f59e0b" },
-      "overlays": []
+      "visual": {
+        "type": "collage",
+        "layout": "split_2",
+        "panels": [
+          {
+            "src": "episodes/meta-ai-chief-humans-stupid/media/real/meta_future_tight.png",
+            "mediaType": "image",
+            "fit": "contain",
+            "objectPosition": "top center",
+            "label": "ZUCKERBERG · AUG 10, 2026",
+            "accentColor": "#0866ff",
+            "delayFrac": 0
+          },
+          {
+            "src": "episodes/meta-ai-chief-humans-stupid/media/real/techcrunch_norway_tight.png",
+            "mediaType": "image",
+            "fit": "contain",
+            "objectPosition": "top center",
+            "label": "WANG · LEAKED TAPE",
+            "accentColor": "#f59e0b",
+            "delayFrac": 0.16
+          }
+        ]
+      },
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b09_marrow_quote",
+          "atWord": "sinking",
+          "transition": "hard_cut",
+          "sfx": "thud",
+          "visual": {
+            "type": "quote_card",
+            "author": "Alexandr Wang",
+            "handle": "REC · GREENOAKS RETREAT · SUMMER 2026",
+            "role": "On Why He Joined Meta",
+            "quote": "A “siphon” that “slowly hollowed out the entirety of human society and economy, kind of like slurping a bone marrow.” Join a leading lab or “be left as a skeleton, as a dry bone.”",
+            "highlightPhrase": "slurping a bone marrow",
+            "timestamp": "Sources: NYT / Philadelphia Inquirer & Business Insider",
+            "badgeText": "LEAKED AUDIO EXCERPT",
+            "verified": false,
+            "accent": "amber"
+          },
+          "overlays": []
+        },
+        {
+          "id": "b09_norway_tc",
+          "atWord": "Capitalism",
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "ui_zoom",
+            "src": "episodes/meta-ai-chief-humans-stupid/media/real/techcrunch_norway_tight.png",
+            "urlDisplay": "techcrunch.com · Dec 29, 2026",
+            "fit": "contain",
+            "bgColor": "#090c12",
+            "focusX": 50,
+            "focusY": 72,
+            "startZoom": 1.0,
+            "endZoom": 1.04,
+            "highlightRect": {
+              "xPct": 3,
+              "yPct": 76,
+              "wPct": 86,
+              "hPct": 18,
+              "color": "#fbbf24"
+            }
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c10_apology",
@@ -120,8 +813,56 @@
       "pauseAfterMs": 340,
       "sfx": "click",
       "narration": "On December twenty-ninth, Wang apologized on X: I apologize for language I used at a private event last summer. It was totally dumb and wrong and that's on me. Then came the defense: he was asked to explore provocative scenarios, and the excerpts were taken out of context.",
-      "visual": { "type": "kinetic_slam", "lines": ["\"TOTALLY DUMB AND WRONG\"", "DEC 29, 2026"], "accentLineIndex": 0, "accentColor": "#f59e0b" },
-      "overlays": []
+      "visual": {
+        "type": "full_bleed",
+        "src": "episodes/meta-ai-chief-humans-stupid/media/real/today_news_f2.jpg",
+        "mediaType": "image",
+        "motion": "zoom_in",
+        "objectPosition": "center 20%",
+        "framed": false,
+        "dim": 0.05,
+        "reportBadge": false
+      },
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b10_live_x",
+          "atWord": "apologize",
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "ui_zoom",
+            "src": "episodes/meta-ai-chief-humans-stupid/media/real/x_wang_apology_tight.png",
+            "urlDisplay": "x.com/alexandr_wang · Dec 29 US (Dec 30 IST)",
+            "fit": "contain",
+            "bgColor": "#090c12",
+            "focusX": 50,
+            "focusY": 28,
+            "startZoom": 1.0,
+            "endZoom": 1.04
+          },
+          "overlays": []
+        },
+        {
+          "id": "b10_defense_quote",
+          "atWord": "Then",
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "quote_card",
+            "author": "Alexandr Wang",
+            "handle": "@alexandr_wang · Continued Thread",
+            "role": "Dec 29, 2026 X Statement",
+            "quote": "I was specifically asked to explore provocative scenarios about the future of AI in a small private setting and challenge the group's thinking. The NYTimes used excerpts that are clearly taken out of context.",
+            "highlightPhrase": "clearly taken out of context",
+            "timestamp": "Sources: Fortune & Times of India (full text)",
+            "badgeText": "X STATEMENT EXCERPT",
+            "verified": false,
+            "accent": "amber"
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c11_audit_ledger",
@@ -130,8 +871,61 @@
       "pauseAfterMs": 360,
       "sfx": "thud",
       "narration": "Read the whole post. He apologized for the language. He said risks can be mitigated and remained optimistic. What isn't there: any retraction of his prediction that A I will out-earn humans, or hollow out the wider economy.",
-      "visual": { "type": "kinetic_slam", "lines": ["LANGUAGE: APOLOGIZED", "FORECAST: NOT RETRACTED"], "accentLineIndex": 1, "accentColor": "#e11d48" },
-      "overlays": []
+      "visual": {
+        "type": "quote_card",
+        "author": "Alexandr Wang",
+        "handle": "@alexandr_wang · Closing Paragraph",
+        "role": "Dec 29, 2026 X Statement",
+        "quote": "As Meta's Chief AI Officer, I take seriously the risks associated with AI... I firmly believe those risks can be mitigated which is the work we're doing every day in our lab. I remain incredibly optimistic about what AI can unlock for people around the world.",
+        "highlightPhrase": "firmly believe those risks can be mitigated",
+        "timestamp": "Full text via Fortune & Times of India",
+        "badgeText": "CLOSING PARAGRAPH",
+        "verified": false,
+        "accent": "cyan"
+      },
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b11_audit_board",
+          "atWord": "What",
+          "transition": "hard_cut",
+          "sfx": "thud",
+          "visual": {
+            "type": "whiteboard",
+            "paperStyle": "chalkboard",
+            "kicker": "STATEMENT AUDIT · DEC 29, 2026",
+            "title": "APOLOGIZED FOR — VS. NOT RETRACTED",
+            "items": [
+              {
+                "step": "✓ APOLOGIZED",
+                "label": "The Language",
+                "subtext": "Called slur & wording “dumb and wrong”",
+                "shape": "box",
+                "accentColor": "#10b981",
+                "crossedOut": false
+              },
+              {
+                "step": "✓ FRAMING",
+                "label": "“Out of Context”",
+                "subtext": "Says risks “can be mitigated”",
+                "shape": "box",
+                "accentColor": "#38bdf8",
+                "crossedOut": false
+              },
+              {
+                "step": "— NOT RETRACTED",
+                "label": "The Forecast",
+                "subtext": "AI out-earning humans & hollowing economy",
+                "shape": "box",
+                "accentColor": "#e11d48",
+                "crossedOut": false
+              }
+            ],
+            "note": "Meta spokesperson confirmed 45-min talk context; no policy shift announced"
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c12_defenders",
@@ -141,8 +935,39 @@
       "sfx": "click",
       "narration": "Wang does have defenders. Greenoaks called the talk off the record and said someone illegally recorded it. Anthropic researcher Sholto Douglas, who said he was in the room, wrote that Wang was being deliberately sarcastic about a future he doesn't want to happen.",
       "ttsText": "Wahng does have defenders. Green-oaks called the talk off the record and said someone illegally recorded it. Anthropic researcher Shohl-toh Douglas, who said he was in the room, wrote that Wahng was being deliberately sarcastic about a future he doesn't want to happen.",
-      "visual": { "type": "kinetic_slam", "lines": ["GREENOAKS + SHOLTO DOUGLAS", "\"DELIBERATELY SARCASTIC\""], "accentLineIndex": 1, "accentColor": "#10b981" },
-      "overlays": []
+      "visual": {
+        "type": "ui_zoom",
+        "src": "episodes/meta-ai-chief-humans-stupid/media/real/techcrunch_mehta_tight.png",
+        "urlDisplay": "techcrunch.com · Neil Mehta Defense · Dec 29, 2026",
+        "fit": "contain",
+        "bgColor": "#090c12",
+        "focusX": 50,
+        "focusY": 55,
+        "startZoom": 1.0,
+        "endZoom": 1.04
+      },
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b12_sholto_quote",
+          "atWord": "Anthropic",
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "quote_card",
+            "author": "Sholto Douglas",
+            "handle": "@_sholtodouglas · Anthropic Researcher",
+            "role": "Room Witness (Stated He Attended)",
+            "quote": "I was at this event - my read was that he was being deliberately provocative and sarcastic about a world he doesn't want to happen - which would be consistent with the regulation I have seen him advocating for at other private events.",
+            "highlightPhrase": "deliberately provocative and sarcastic",
+            "timestamp": "Sources: Business Insider & Techmeme · Dec 2026",
+            "badgeText": "FIRSTHAND DEFENSE",
+            "verified": false,
+            "accent": "emerald"
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c13_gary_marcus",
@@ -151,8 +976,35 @@
       "pauseAfterMs": 360,
       "sfx": "click",
       "narration": "Critics weren't convinced. Cognitive scientist Gary Marcus wrote on X: Ever wonder why the public detests big tech companies? It's not just the spyware. It's their absolute contempt for humanity.",
-      "visual": { "type": "kinetic_slam", "lines": ["GARY MARCUS", "\"CONTEMPT FOR HUMANITY\""], "accentLineIndex": 1, "accentColor": "#e11d48" },
-      "overlays": []
+      "visual": {
+        "type": "quote_card",
+        "author": "Gary Marcus",
+        "handle": "@GaryMarcus · Cognitive Scientist & AI Critic",
+        "role": "Dec 29, 2026 Response on X",
+        "quote": "Ever wonder why the public detests big tech companies? It's not just the spyware. It's their absolute contempt for humanity.",
+        "highlightPhrase": "absolute contempt for humanity",
+        "timestamp": "Source: Business Insider · Dec 2026",
+        "badgeText": "CRITIC RESPONSE",
+        "verified": false,
+        "accent": "rose"
+      },
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b13_slam",
+          "atWord": "absolute",
+          "transition": "hard_cut",
+          "sfx": "thud",
+          "visual": {
+            "type": "kinetic_slam",
+            "kicker": "THE OPEN QUESTION",
+            "lines": ["SARCASM — OR", "THE QUIET PART OUT LOUD?"],
+            "accentLineIndex": 1,
+            "accentColor": "#e11d48"
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c14_congress",
@@ -161,8 +1013,64 @@
       "pauseAfterMs": 400,
       "sfx": "whoosh",
       "narration": "The timing couldn't be worse. That same day—December twenty-ninth—incoming House Energy and Commerce Chairman Frank Pallone announced a February ninth hearing, calling Mark Zuckerberg, Sam Altman, Elon Musk, Sundar Pichai, and Dario Amodei. He didn't cite the leak—just that Congress is ready for strong, enforceable guardrails.",
-      "visual": { "type": "kinetic_slam", "lines": ["FEB 9, 2027 HEARING", "5 FRONTIER AI CEOS"], "accentLineIndex": 0, "accentColor": "#f59e0b" },
-      "overlays": []
+      "visual": {
+        "type": "ui_zoom",
+        "src": "episodes/meta-ai-chief-humans-stupid/media/real/house_hearing_tight.png",
+        "urlDisplay": "democrats-energycommerce.house.gov · Dec 29, 2026",
+        "fit": "contain",
+        "bgColor": "#090c12",
+        "focusX": 50,
+        "focusY": 65,
+        "startZoom": 1.0,
+        "endZoom": 1.04
+      },
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b14_witnesses",
+          "atWord": "calling",
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "ui_zoom",
+            "src": "episodes/meta-ai-chief-humans-stupid/media/real/house_witnesses_tight.png",
+            "urlDisplay": "Official Witness List · Feb 9, 2027 Hearing",
+            "fit": "contain",
+            "bgColor": "#090c12",
+            "focusX": 50,
+            "focusY": 50,
+            "startZoom": 1.0,
+            "endZoom": 1.04
+          },
+          "overlays": []
+        },
+        {
+          "id": "b14_context_stack",
+          "atWord": "cite",
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "headline_stack",
+            "kicker": "SAME-DAY CONTEXT · DEC 29, 2026",
+            "items": [
+              {
+                "publication": "House Energy & Commerce Committee",
+                "headline": "“We are ready to deliver strong, enforceable guardrails.”",
+                "highlightPhrase": "strong, enforceable guardrails",
+                "date": "Hearing: Feb 9, 2027",
+                "accentColor": "#f59e0b"
+              },
+              {
+                "publication": "Editorial Note",
+                "headline": "Announced the same day — not attributed solely to the leak.",
+                "date": "Dec 29, 2026",
+                "accentColor": "#94a3b8"
+              }
+            ]
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c15_contradiction",
@@ -171,9 +1079,51 @@
       "pauseAfterMs": 380,
       "sfx": "click",
       "narration": "That's why this story outlasts one apology. In public, Meta sells The Future is for Everyone. On tape, its A I chief framed the choice as join a giant lab—or become a dry bone.",
-      "ttsText": "That's why this story outlasts one apology. In public, Meta sells The Future is for Everyone. On tape, its A I chief framed the choice as join a giant lab, or become a dry bone.",
-      "visual": { "type": "kinetic_slam", "lines": ["IN PUBLIC: PERSONAL POWER", "ON TAPE: DRY BONES"], "accentLineIndex": 1, "accentColor": "#f59e0b" },
-      "overlays": []
+      "visual": {
+        "type": "collage",
+        "layout": "split_2",
+        "panels": [
+          {
+            "src": "episodes/meta-ai-chief-humans-stupid/media/real/meta_ad_still_1.jpg",
+            "mediaType": "image",
+            "fit": "cover",
+            "objectPosition": "center center",
+            "label": "PUBLIC · FOR EVERYONE",
+            "accentColor": "#0866ff",
+            "delayFrac": 0
+          },
+          {
+            "src": "episodes/meta-ai-chief-humans-stupid/media/real/wang_press_portrait.png",
+            "mediaType": "image",
+            "fit": "cover",
+            "objectPosition": "center 20%",
+            "label": "PRIVATE · DRY BONES",
+            "accentColor": "#f59e0b",
+            "delayFrac": 0.2
+          }
+        ]
+      },
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b15_slam",
+          "atWord": "tape",
+          "transition": "hard_cut",
+          "sfx": "click",
+          "visual": {
+            "type": "kinetic_slam",
+            "kicker": "PUBLIC VS. PRIVATE",
+            "lines": [
+              "IN PUBLIC: PERSONAL POWER",
+              "ON TAPE: DRY BONES",
+              "TWO VERY DIFFERENT FUTURES"
+            ],
+            "accentLineIndex": 1,
+            "accentColor": "#f59e0b"
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "c16_outro",
@@ -182,8 +1132,41 @@
       "pauseAfterMs": 1500,
       "sfx": "chime",
       "narration": "When a tech giant promises A I is for everyone, which version do you believe—the ad, or the tape? Subscribe for more sourced deep dives.",
-      "visual": { "type": "kinetic_slam", "lines": ["THE AD", "OR THE TAPE?"], "accentLineIndex": 1, "accentColor": "#f59e0b" },
-      "overlays": []
+      "visual": {
+        "type": "kinetic_slam",
+        "kicker": "META · DEC 2026",
+        "lines": ["WHICH VERSION DO YOU BELIEVE?", "THE AD — OR THE TAPE?"],
+        "accentLineIndex": 1,
+        "accentColor": "#f59e0b"
+      },
+      "overlays": [],
+      "beats": [
+        {
+          "id": "b16_sources",
+          "atWord": "Subscribe",
+          "transition": "hard_cut",
+          "sfx": "chime",
+          "visual": {
+            "type": "headline_stack",
+            "kicker": "PRIMARY SOURCES & REPORTING",
+            "items": [
+              {
+                "publication": "News & Press Coverage",
+                "headline": "NYT · TechCrunch · AP / PBS · Al Jazeera · Business Insider · Fortune · Engadget · CNBC · NBC TODAY",
+                "date": "2025–2026",
+                "accentColor": "#f59e0b"
+              },
+              {
+                "publication": "Official Filings & Statements",
+                "headline": "Meta FY 2025 & Q3 2026 Earnings · meta.com/thefutureisforeveryone · x.com/alexandr_wang · house.gov",
+                "date": "Verified",
+                "accentColor": "#0866ff"
+              }
+            ]
+          },
+          "overlays": []
+        }
+      ]
     }
   ]
 }

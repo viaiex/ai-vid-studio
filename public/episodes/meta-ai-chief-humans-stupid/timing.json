@@ -1,0 +1,120 @@
+{
+  "slug": "meta-ai-chief-humans-stupid",
+  "hasVoiceover": true,
+  "voiceoverFile": "voiceover.mp3",
+  "totalDurationMs": 246091,
+  "scenes": [
+    {
+      "id": "c01_hook",
+      "startMs": 0,
+      "speechEndMs": 19868,
+      "endMs": 20248,
+      "durationMs": 20248
+    },
+    {
+      "id": "c02_scale_deal",
+      "startMs": 20248,
+      "speechEndMs": 36021,
+      "endMs": 36321,
+      "durationMs": 16073
+    },
+    {
+      "id": "c03_msl_launch",
+      "startMs": 36321,
+      "speechEndMs": 52080,
+      "endMs": 52400,
+      "durationMs": 16079
+    },
+    {
+      "id": "c04_cuts_and_capex",
+      "startMs": 52400,
+      "speechEndMs": 72170,
+      "endMs": 72530,
+      "durationMs": 20130
+    },
+    {
+      "id": "c05_future_for_everyone",
+      "startMs": 72530,
+      "speechEndMs": 92038,
+      "endMs": 92418,
+      "durationMs": 19888
+    },
+    {
+      "id": "c06_greenoaks_room",
+      "startMs": 92418,
+      "speechEndMs": 108180,
+      "endMs": 108520,
+      "durationMs": 16102
+    },
+    {
+      "id": "c07_humans_stupid",
+      "startMs": 108520,
+      "speechEndMs": 122148,
+      "endMs": 122568,
+      "durationMs": 14048
+    },
+    {
+      "id": "c08_llama4",
+      "startMs": 122568,
+      "speechEndMs": 135782,
+      "endMs": 136122,
+      "durationMs": 13554
+    },
+    {
+      "id": "c09_bone_marrow",
+      "startMs": 136122,
+      "speechEndMs": 152087,
+      "endMs": 152527,
+      "durationMs": 16405
+    },
+    {
+      "id": "c10_apology",
+      "startMs": 152527,
+      "speechEndMs": 168629,
+      "endMs": 168969,
+      "durationMs": 16442
+    },
+    {
+      "id": "c11_audit_ledger",
+      "startMs": 168969,
+      "speechEndMs": 182295,
+      "endMs": 182655,
+      "durationMs": 13686
+    },
+    {
+      "id": "c12_defenders",
+      "startMs": 182655,
+      "speechEndMs": 196719,
+      "endMs": 197059,
+      "durationMs": 14404
+    },
+    {
+      "id": "c13_gary_marcus",
+      "startMs": 197059,
+      "speechEndMs": 207092,
+      "endMs": 207452,
+      "durationMs": 10393
+    },
+    {
+      "id": "c14_congress",
+      "startMs": 207452,
+      "speechEndMs": 224262,
+      "endMs": 224662,
+      "durationMs": 17210
+    },
+    {
+      "id": "c15_contradiction",
+      "startMs": 224662,
+      "speechEndMs": 235664,
+      "endMs": 236044,
+      "durationMs": 11382
+    },
+    {
+      "id": "c16_outro",
+      "startMs": 236044,
+      "speechEndMs": 244591,
+      "endMs": 246091,
+      "durationMs": 10047
+    }
+  ]
+}

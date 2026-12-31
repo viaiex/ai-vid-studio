@@ -1,0 +1,34 @@
+{
+  "episode": "meta-ai-chief-humans-stupid",
+  "collectedAt": "2026-12-31",
+  "policy": "Zero memes, zero AI-generated faces, zero fabricated tweet metrics, zero unredacted slurs. All screenshots and extracted frames visually verified via read_file. Rejected 404/gate/empty captures (scale blog index, siliconangle, fortune, cnn, globalnews, guardian, empty gary marcus embed) were deleted.",
+  "assets": [
+    { "file": "media/real/techcrunch_leak_tight.png", "source": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/", "kind": "press_headline_crop", "verified": true },
+    { "file": "media/real/techcrunch_norway_tight.png", "source": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/", "kind": "press_body_crop", "verified": true },
+    { "file": "media/real/techcrunch_mehta_tight.png", "source": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/", "kind": "press_quote_crop", "verified": true },
+    { "file": "media/real/wang_press_portrait.png", "source": "AFP / Getty photo via TechCrunch Dec 29, 2026 (credit preserved)", "kind": "verified_press_portrait", "verified": true },
+    { "file": "media/real/techcrunch_scale_deal_tight.png", "source": "https://techcrunch.com/2025/06/13/new-details-emerge-on-metas-14-3b-deal-for-scale/", "kind": "press_deal_crop", "verified": true },
+    { "file": "media/real/aljazeera_layoffs_tight.png", "source": "https://www.aljazeera.com/news/2026/5/20/meta-cuts-8000-jobs-in-sweeping-global-layoffs", "kind": "press_layoffs_crop", "verified": true },
+    { "file": "media/real/meta_q3_2026_earnings.png", "source": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx", "kind": "primary_earnings_top", "verified": true },
+    { "file": "media/real/meta_q3_fcf_tight.png", "source": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx", "kind": "primary_earnings_crop", "verified": true },
+    { "file": "media/real/meta_q3_capex_guide_tight.png", "source": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx", "kind": "primary_earnings_crop", "verified": true },
+    { "file": "media/real/meta_future_tight.png", "source": "https://www.meta.com/thefutureisforeveryone/", "kind": "primary_essay_crop", "verified": true },
+    { "file": "media/real/pbs_leak_tight.png", "source": "https://www.pbs.org/newshour/nation/meta-ai-chief-apologizes-for-using-a-slur-at-private-event", "kind": "press_ap_crop_slur_free", "verified": true },
+    { "file": "media/real/x_wang_apology_tight.png", "source": "https://x.com/alexandr_wang/status/2138041488231879045", "kind": "live_x_embed", "verified": true },
+    { "file": "media/real/house_hearing_tight.png", "source": "https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos", "kind": "primary_congress_press_release", "verified": true },
+    { "file": "media/real/house_witnesses_tight.png", "source": "https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos", "kind": "primary_congress_witness_list", "verified": true },
+    { "file": "media/real/meta_ad_still_1.jpg", "source": "https://www.youtube.com/watch?v=JlRgRmAqoAc@18s", "kind": "official_meta_ad_frame", "verified": true },
+    { "file": "media/real/meta_ad_still_2.jpg", "source": "https://www.youtube.com/watch?v=JlRgRmAqoAc@52s", "kind": "official_meta_ad_frame", "verified": true },
+    { "file": "media/real/wang_cnbc_f1.jpg", "source": "https://www.youtube.com/watch?v=x9Ekl9Izd38@46s", "kind": "cnbc_interview_frame", "verified": true },
+    { "file": "media/real/today_news_f1.jpg", "source": "https://www.youtube.com/watch?v=yMS85vSTTtc@5s", "kind": "nbc_today_broadcast_frame", "verified": true },
+    { "file": "media/real/today_news_f2.jpg", "source": "https://www.youtube.com/watch?v=yMS85vSTTtc@21s", "kind": "nbc_today_broadcast_frame", "verified": true },
+    { "file": "media/real/scale_logo_white.svg", "source": "https://scale.com (white variant for dark stage)", "kind": "logo_svg", "verified": true }
+  ],
+  "clips": [
+    { "file": "media/real/clips/meta_ad_clip_1.mp4", "source": "https://www.youtube.com/watch?v=JlRgRmAqoAc", "range": "16.0-19.8s" },
+    { "file": "media/real/clips/wang_cnbc_1.mp4", "source": "https://www.youtube.com/watch?v=x9Ekl9Izd38", "range": "45.0-49.0s" },
+    { "file": "media/real/clips/wang_cnbc_2.mp4", "source": "https://www.youtube.com/watch?v=x9Ekl9Izd38", "range": "120.0-124.0s" },
+    { "file": "media/real/clips/today_news_1.mp4", "source": "https://www.youtube.com/watch?v=yMS85vSTTtc", "range": "4.0-8.0s" },
+    { "file": "media/real/clips/today_news_2.mp4", "source": "https://www.youtube.com/watch?v=yMS85vSTTtc", "range": "20.0-24.0s" }
+  ]
+}

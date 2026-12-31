@@ -1,0 +1,3389 @@
+{
+  "words": [
+    {
+      "word": "This",
+      "startMs": 0,
+      "endMs": 260
+    },
+    {
+      "word": "summer,",
+      "startMs": 260,
+      "endMs": 580
+    },
+    {
+      "word": "Meta",
+      "startMs": 1020,
+      "endMs": 1020
+    },
+    {
+      "word": "spent",
+      "startMs": 1020,
+      "endMs": 1360
+    },
+    {
+      "word": "big",
+      "startMs": 1360,
+      "endMs": 1680
+    },
+    {
+      "word": "telling",
+      "startMs": 1680,
+      "endMs": 1960
+    },
+    {
+      "word": "the",
+      "startMs": 1960,
+      "endMs": 2180
+    },
+    {
+      "word": "world",
+      "startMs": 2180,
+      "endMs": 2440
+    },
+    {
+      "word": "it",
+      "startMs": 2440,
+      "endMs": 2760
+    },
+    {
+      "word": "was",
+      "startMs": 2760,
+      "endMs": 2920
+    },
+    {
+      "word": "betting",
+      "startMs": 2920,
+      "endMs": 3220
+    },
+    {
+      "word": "on",
+      "startMs": 3220,
+      "endMs": 3480
+    },
+    {
+      "word": "people.",
+      "startMs": 3480,
+      "endMs": 3840
+    },
+    {
+      "word": "On",
+      "startMs": 4100,
+      "endMs": 4220
+    },
+    {
+      "word": "December",
+      "startMs": 4220,
+      "endMs": 4520
+    },
+    {
+      "word": "29th,",
+      "startMs": 4520,
+      "endMs": 5460
+    },
+    {
+      "word": "the",
+      "startMs": 5540,
+      "endMs": 5540
+    },
+    {
+      "word": "New",
+      "startMs": 5540,
+      "endMs": 5720
+    },
+    {
+      "word": "York",
+      "startMs": 5720,
+      "endMs": 5920
+    },
+    {
+      "word": "Times",
+      "startMs": 5920,
+      "endMs": 6220
+    },
+    {
+      "word": "published",
+      "startMs": 6220,
+      "endMs": 6680
+    },
+    {
+      "word": "leaked",
+      "startMs": 6680,
+      "endMs": 7100
+    },
+    {
+      "word": "audio",
+      "startMs": 7100,
+      "endMs": 7540
+    },
+    {
+      "word": "from",
+      "startMs": 7540,
+      "endMs": 7860
+    },
+    {
+      "word": "a",
+      "startMs": 7860,
+      "endMs": 8000
+    },
+    {
+      "word": "private",
+      "startMs": 8000,
+      "endMs": 8280
+    },
+    {
+      "word": "room,",
+      "startMs": 8280,
+      "endMs": 8700
+    },
+    {
+      "word": "capturing",
+      "startMs": 8940,
+      "endMs": 9340
+    },
+    {
+      "word": "Meta's",
+      "startMs": 9340,
+      "endMs": 9920
+    },
+    {
+      "word": "chief",
+      "startMs": 9920,
+      "endMs": 10200
+    },
+    {
+      "word": "AI",
+      "startMs": 10200,
+      "endMs": 10740
+    },
+    {
+      "word": "officer",
+      "startMs": 10740,
+      "endMs": 11200
+    },
+    {
+      "word": "using",
+      "startMs": 11200,
+      "endMs": 11620
+    },
+    {
+      "word": "an",
+      "startMs": 11620,
+      "endMs": 11880
+    },
+    {
+      "word": "ableist",
+      "startMs": 11880,
+      "endMs": 12340
+    },
+    {
+      "word": "slur,",
+      "startMs": 12340,
+      "endMs": 12660
+    },
+    {
+      "word": "saying",
+      "startMs": 12940,
+      "endMs": 13160
+    },
+    {
+      "word": "humans",
+      "startMs": 13160,
+      "endMs": 13660
+    },
+    {
+      "word": "are",
+      "startMs": 13660,
+      "endMs": 13860
+    },
+    {
+      "word": "so",
+      "startMs": 13860,
+      "endMs": 14200
+    },
+    {
+      "word": "stupid",
+      "startMs": 14200,
+      "endMs": 14660
+    },
+    {
+      "word": "and",
+      "startMs": 14660,
+      "endMs": 15020
+    },
+    {
+      "word": "warning",
+      "startMs": 15020,
+      "endMs": 15340
+    },
+    {
+      "word": "tech",
+      "startMs": 15340,
+      "endMs": 15580
+    },
+    {
+      "word": "giants",
+      "startMs": 15580,
+      "endMs": 16000
+    },
+    {
+      "word": "would",
+      "startMs": 16000,
+      "endMs": 16180
+    },
+    {
+      "word": "hollow",
+      "startMs": 16180,
+      "endMs": 16460
+    },
+    {
+      "word": "out",
+      "startMs": 16460,
+      "endMs": 16700
+    },
+    {
+      "word": "the",
+      "startMs": 16700,
+      "endMs": 16840
+    },
+    {
+      "word": "economy.",
+      "startMs": 16840,
+      "endMs": 17260
+    },
+    {
+      "word": "Hours",
+      "startMs": 17780,
+      "endMs": 17780
+    },
+    {
+      "word": "later,",
+      "startMs": 17780,
+      "endMs": 18160
+    },
+    {
+      "word": "he",
+      "startMs": 18360,
+      "endMs": 18440
+    },
+    {
+      "word": "apologized",
+      "startMs": 18440,
+      "endMs": 18840
+    },
+    {
+      "word": "for",
+      "startMs": 18840,
+      "endMs": 19340
+    },
+    {
+      "word": "the",
+      "startMs": 19340,
+      "endMs": 19420
+    },
+    {
+      "word": "language.",
+      "startMs": 19420,
+      "endMs": 19780
+    },
+    {
+      "word": "To",
+      "startMs": 20260,
+      "endMs": 20380
+    },
+    {
+      "word": "see",
+      "startMs": 20380,
+      "endMs": 20560
+    },
+    {
+      "word": "why",
+      "startMs": 20560,
+      "endMs": 20720
+    },
+    {
+      "word": "this",
+      "startMs": 20720,
+      "endMs": 20900
+    },
+    {
+      "word": "hit",
+      "startMs": 20900,
+      "endMs": 21100
+    },
+    {
+      "word": "Mark",
+      "startMs": 21100,
+      "endMs": 21320
+    },
+    {
+      "word": "Zuckerberg",
+      "startMs": 21320,
+      "endMs": 21640
+    },
+    {
+      "word": "so",
+      "startMs": 21640,
+      "endMs": 22120
+    },
+    {
+      "word": "hard,",
+      "startMs": 22120,
+      "endMs": 22460
+    },
+    {
+      "word": "look",
+      "startMs": 22660,
+      "endMs": 22760
+    },
+    {
+      "word": "at",
+      "startMs": 22760,
+      "endMs": 22860
+    },
+    {
+      "word": "what",
+      "startMs": 22860,
+      "endMs": 22980
+    },
+    {
+      "word": "Meta",
+      "startMs": 22980,
+      "endMs": 23320
+    },
+    {
+      "word": "paid",
+      "startMs": 23320,
+      "endMs": 23620
+    },
+    {
+      "word": "for",
+      "startMs": 23620,
+      "endMs": 23960
+    },
+    {
+      "word": "Alexander",
+      "startMs": 23960,
+      "endMs": 24580
+    },
+    {
+      "word": "Wang.",
+      "startMs": 24580,
+      "endMs": 24960
+    },
+    {
+      "word": "In",
+      "startMs": 24960,
+      "endMs": 25380
+    },
+    {
+      "word": "June",
+      "startMs": 25380,
+      "endMs": 25640
+    },
+    {
+      "word": "2025,",
+      "startMs": 25640,
+      "endMs": 26660
+    },
+    {
+      "word": "Meta",
+      "startMs": 27000,
+      "endMs": 27020
+    },
+    {
+      "word": "invested",
+      "startMs": 27020,
+      "endMs": 27700
+    },
+    {
+      "word": "$14",
+      "startMs": 27700,
+      "endMs": 28320
+    },
+    {
+      "word": ".3",
+      "startMs": 28320,
+      "endMs": 29100
+    },
+    {
+      "word": "billion",
+      "startMs": 29100,
+      "endMs": 29380
+    },
+    {
+      "word": "for",
+      "startMs": 29380,
+      "endMs": 30100
+    },
+    {
+      "word": "a",
+      "startMs": 30100,
+      "endMs": 30240
+    },
+    {
+      "word": "49",
+      "startMs": 30240,
+      "endMs": 30700
+    },
+    {
+      "word": "%",
+      "startMs": 30700,
+      "endMs": 31120
+    },
+    {
+      "word": "non",
+      "startMs": 31120,
+      "endMs": 31460
+    },
+    {
+      "word": "-voting",
+      "startMs": 31460,
+      "endMs": 31740
+    },
+    {
+      "word": "stake",
+      "startMs": 31740,
+      "endMs": 32080
+    },
+    {
+      "word": "in",
+      "startMs": 32080,
+      "endMs": 32480
+    },
+    {
+      "word": "scale",
+      "startMs": 32480,
+      "endMs": 32740
+    },
+    {
+      "word": "AI,",
+      "startMs": 32740,
+      "endMs": 33320
+    },
+    {
+      "word": "valuing",
+      "startMs": 33620,
+      "endMs": 34060
+    },
+    {
+      "word": "it",
+      "startMs": 34060,
+      "endMs": 34260
+    },
+    {
+      "word": "around",
+      "startMs": 34260,
+      "endMs": 34580
+    },
+    {
+      "word": "$29",
+      "startMs": 34580,
+      "endMs": 35400
+    },
+    {
+      "word": "billion.",
+      "startMs": 35400,
+      "endMs": 35880
+    },
+    {
+      "word": "Wang,",
+      "startMs": 36540,
+      "endMs": 36620
+    },
+    {
+      "word": "then",
+      "startMs": 36960,
+      "endMs": 37100
+    },
+    {
+      "word": "28,",
+      "startMs": 37100,
+      "endMs": 37540
+    },
+    {
+      "word": "left",
+      "startMs": 37800,
+      "endMs": 37960
+    },
+    {
+      "word": "Scale's",
+      "startMs": 37960,
+      "endMs": 38540
+    },
+    {
+      "word": "CEO",
+      "startMs": 38540,
+      "endMs": 38840
+    },
+    {
+      "word": "chair",
+      "startMs": 38840,
+      "endMs": 39280
+    },
+    {
+      "word": "to",
+      "startMs": 39280,
+      "endMs": 39460
+    },
+    {
+      "word": "become",
+      "startMs": 39460,
+      "endMs": 39720
+    },
+    {
+      "word": "Meta's",
+      "startMs": 39720,
+      "endMs": 40100
+    },
+    {
+      "word": "first",
+      "startMs": 40100,
+      "endMs": 40400
+    },
+    {
+      "word": "chief",
+      "startMs": 40400,
+      "endMs": 40720
+    },
+    {
+      "word": "AI",
+      "startMs": 40720,
+      "endMs": 41180
+    },
+    {
+      "word": "officer,",
+      "startMs": 41180,
+      "endMs": 41640
+    },
+    {
+      "word": "leading",
+      "startMs": 41820,
+      "endMs": 42080
+    },
+    {
+      "word": "Meta",
+      "startMs": 42080,
+      "endMs": 42420
+    },
+    {
+      "word": "Super",
+      "startMs": 42420,
+      "endMs": 42720
+    },
+    {
+      "word": "Intelligence",
+      "startMs": 42720,
+      "endMs": 43280
+    },
+    {
+      "word": "Labs",
+      "startMs": 43280,
+      "endMs": 43680
+    },
+    {
+      "word": "alongside",
+      "startMs": 43680,
+      "endMs": 44300
+    },
+    {
+      "word": "ex",
+      "startMs": 44300,
+      "endMs": 44720
+    },
+    {
+      "word": "-GitHub",
+      "startMs": 44720,
+      "endMs": 45240
+    },
+    {
+      "word": "CEO",
+      "startMs": 45240,
+      "endMs": 45900
+    },
+    {
+      "word": "Nat",
+      "startMs": 45900,
+      "endMs": 46320
+    },
+    {
+      "word": "Friedman",
+      "startMs": 46320,
+      "endMs": 46640
+    },
+    {
+      "word": "and",
+      "startMs": 46640,
+      "endMs": 47180
+    },
+    {
+      "word": "Daniel",
+      "startMs": 47180,
+      "endMs": 47540
+    },
+    {
+      "word": "Gross.",
+      "startMs": 47540,
+      "endMs": 47820
+    },
+    {
+      "word": "Four",
+      "startMs": 48140,
+      "endMs": 48260
+    },
+    {
+      "word": "months",
+      "startMs": 48260,
+      "endMs": 48500
+    },
+    {
+      "word": "later,",
+      "startMs": 48500,
+      "endMs": 48880
+    },
+    {
+      "word": "Meta",
+      "startMs": 49120,
+      "endMs": 49240
+    },
+    {
+      "word": "cut",
+      "startMs": 49240,
+      "endMs": 49460
+    },
+    {
+      "word": "roughly",
+      "startMs": 49460,
+      "endMs": 49820
+    },
+    {
+      "word": "600",
+      "startMs": 49820,
+      "endMs": 50240
+    },
+    {
+      "word": "AI",
+      "startMs": 50240,
+      "endMs": 50680
+    },
+    {
+      "word": "rolls",
+      "startMs": 50680,
+      "endMs": 50980
+    },
+    {
+      "word": "to",
+      "startMs": 50980,
+      "endMs": 51200
+    },
+    {
+      "word": "trim",
+      "startMs": 51200,
+      "endMs": 51400
+    },
+    {
+      "word": "bureaucracy.",
+      "startMs": 51400,
+      "endMs": 51860
+    },
+    {
+      "word": "Then",
+      "startMs": 52500,
+      "endMs": 52660
+    },
+    {
+      "word": "came",
+      "startMs": 52660,
+      "endMs": 52900
+    },
+    {
+      "word": "the",
+      "startMs": 52900,
+      "endMs": 53140
+    },
+    {
+      "word": "bigger",
+      "startMs": 53140,
+      "endMs": 53400
+    },
+    {
+      "word": "shift.",
+      "startMs": 53400,
+      "endMs": 53740
+    },
+    {
+      "word": "In",
+      "startMs": 53740,
+      "endMs": 54100
+    },
+    {
+      "word": "May",
+      "startMs": 54100,
+      "endMs": 54300
+    },
+    {
+      "word": "2026,",
+      "startMs": 54300,
+      "endMs": 55380
+    },
+    {
+      "word": "Meta",
+      "startMs": 55820,
+      "endMs": 55820
+    },
+    {
+      "word": "laid",
+      "startMs": 55820,
+      "endMs": 56100
+    },
+    {
+      "word": "off",
+      "startMs": 56100,
+      "endMs": 56300
+    },
+    {
+      "word": "roughly",
+      "startMs": 56300,
+      "endMs": 56720
+    },
+    {
+      "word": "8",
+      "startMs": 56720,
+      "endMs": 56960
+    },
+    {
+      "word": ",000",
+      "startMs": 56960,
+      "endMs": 57320
+    },
+    {
+      "word": "employees,",
+      "startMs": 57320,
+      "endMs": 57800
+    },
+    {
+      "word": "about",
+      "startMs": 58200,
+      "endMs": 58380
+    },
+    {
+      "word": "10",
+      "startMs": 58380,
+      "endMs": 58700
+    },
+    {
+      "word": "%",
+      "startMs": 58700,
+      "endMs": 59020
+    },
+    {
+      "word": "of",
+      "startMs": 59020,
+      "endMs": 59160
+    },
+    {
+      "word": "its",
+      "startMs": 59160,
+      "endMs": 59300
+    },
+    {
+      "word": "workforce,",
+      "startMs": 59300,
+      "endMs": 59780
+    },
+    {
+      "word": "and",
+      "startMs": 60160,
+      "endMs": 60300
+    },
+    {
+      "word": "cancelled",
+      "startMs": 60300,
+      "endMs": 60660
+    },
+    {
+      "word": "6",
+      "startMs": 60660,
+      "endMs": 61000
+    },
+    {
+      "word": ",000",
+      "startMs": 61000,
+      "endMs": 61500
+    },
+    {
+      "word": "open",
+      "startMs": 61500,
+      "endMs": 61840
+    },
+    {
+      "word": "rolls",
+      "startMs": 61840,
+      "endMs": 62140
+    },
+    {
+      "word": "to",
+      "startMs": 62140,
+      "endMs": 62460
+    },
+    {
+      "word": "fund",
+      "startMs": 62460,
+      "endMs": 62720
+    },
+    {
+      "word": "data",
+      "startMs": 62720,
+      "endMs": 62980
+    },
+    {
+      "word": "centers.",
+      "startMs": 62980,
+      "endMs": 63380
+    },
+    {
+      "word": "By",
+      "startMs": 63600,
+      "endMs": 63780
+    },
+    {
+      "word": "Q3,",
+      "startMs": 63780,
+      "endMs": 64400
+    },
+    {
+      "word": "full",
+      "startMs": 64700,
+      "endMs": 64900
+    },
+    {
+      "word": "-year",
+      "startMs": 64900,
+      "endMs": 65160
+    },
+    {
+      "word": "CapEx",
+      "startMs": 65160,
+      "endMs": 65640
+    },
+    {
+      "word": "guidance",
+      "startMs": 65640,
+      "endMs": 66040
+    },
+    {
+      "word": "hit",
+      "startMs": 66040,
+      "endMs": 66460
+    },
+    {
+      "word": "$135",
+      "startMs": 66460,
+      "endMs": 67500
+    },
+    {
+      "word": "to",
+      "startMs": 67500,
+      "endMs": 67840
+    },
+    {
+      "word": "$145",
+      "startMs": 67840,
+      "endMs": 68940
+    },
+    {
+      "word": "billion,",
+      "startMs": 68940,
+      "endMs": 69520
+    },
+    {
+      "word": "nearly",
+      "startMs": 70240,
+      "endMs": 70540
+    },
+    {
+      "word": "double",
+      "startMs": 70540,
+      "endMs": 70960
+    },
+    {
+      "word": "2025.",
+      "startMs": 70960,
+      "endMs": 71860
+    },
+    {
+      "word": "Two",
+      "startMs": 72520,
+      "endMs": 72720
+    },
+    {
+      "word": "months",
+      "startMs": 72720,
+      "endMs": 72920
+    },
+    {
+      "word": "after",
+      "startMs": 72920,
+      "endMs": 73220
+    },
+    {
+      "word": "those",
+      "startMs": 73220,
+      "endMs": 73460
+    },
+    {
+      "word": "cuts,",
+      "startMs": 73460,
+      "endMs": 73740
+    },
+    {
+      "word": "Meta",
+      "startMs": 74200,
+      "endMs": 74240
+    },
+    {
+      "word": "launched",
+      "startMs": 74240,
+      "endMs": 74560
+    },
+    {
+      "word": "a",
+      "startMs": 74560,
+      "endMs": 74760
+    },
+    {
+      "word": "public",
+      "startMs": 74760,
+      "endMs": 74960
+    },
+    {
+      "word": "optimism",
+      "startMs": 74960,
+      "endMs": 75420
+    },
+    {
+      "word": "campaign.",
+      "startMs": 75420,
+      "endMs": 75960
+    },
+    {
+      "word": "On",
+      "startMs": 76320,
+      "endMs": 76440
+    },
+    {
+      "word": "July",
+      "startMs": 76440,
+      "endMs": 76660
+    },
+    {
+      "word": "23rd,",
+      "startMs": 76660,
+      "endMs": 77500
+    },
+    {
+      "word": "an",
+      "startMs": 77580,
+      "endMs": 77660
+    },
+    {
+      "word": "ad",
+      "startMs": 77660,
+      "endMs": 77820
+    },
+    {
+      "word": "set",
+      "startMs": 77820,
+      "endMs": 78040
+    },
+    {
+      "word": "to",
+      "startMs": 78040,
+      "endMs": 78220
+    },
+    {
+      "word": "David",
+      "startMs": 78220,
+      "endMs": 78500
+    },
+    {
+      "word": "Bowie's",
+      "startMs": 78500,
+      "endMs": 78900
+    },
+    {
+      "word": "five",
+      "startMs": 78900,
+      "endMs": 79100
+    },
+    {
+      "word": "years",
+      "startMs": 79100,
+      "endMs": 79420
+    },
+    {
+      "word": "declared,",
+      "startMs": 79420,
+      "endMs": 79840
+    },
+    {
+      "word": "Call",
+      "startMs": 80180,
+      "endMs": 80320
+    },
+    {
+      "word": "Us",
+      "startMs": 80320,
+      "endMs": 80460
+    },
+    {
+      "word": "Optimists,",
+      "startMs": 80460,
+      "endMs": 80980
+    },
+    {
+      "word": "Call",
+      "startMs": 82300,
+      "endMs": 82300
+    },
+    {
+      "word": "We're",
+      "startMs": 82300,
+      "endMs": 82360
+    },
+    {
+      "word": "betting",
+      "startMs": 82360,
+      "endMs": 82500
+    },
+    {
+      "word": "on",
+      "startMs": 82500,
+      "endMs": 82800
+    },
+    {
+      "word": "people,",
+      "startMs": 82800,
+      "endMs": 83000
+    },
+    {
+      "word": "and",
+      "startMs": 83280,
+      "endMs": 83320
+    },
+    {
+      "word": "we",
+      "startMs": 83320,
+      "endMs": 83500
+    },
+    {
+      "word": "like",
+      "startMs": 83500,
+      "endMs": 83700
+    },
+    {
+      "word": "those",
+      "startMs": 83700,
+      "endMs": 83940
+    },
+    {
+      "word": "odds.",
+      "startMs": 83940,
+      "endMs": 84240
+    },
+    {
+      "word": "On",
+      "startMs": 84560,
+      "endMs": 84700
+    },
+    {
+      "word": "August",
+      "startMs": 84700,
+      "endMs": 84960
+    },
+    {
+      "word": "10th,",
+      "startMs": 84960,
+      "endMs": 86080
+    },
+    {
+      "word": "Zuckerberg",
+      "startMs": 86080,
+      "endMs": 86080
+    },
+    {
+      "word": "posted",
+      "startMs": 86080,
+      "endMs": 86480
+    },
+    {
+      "word": "a",
+      "startMs": 86480,
+      "endMs": 86700
+    },
+    {
+      "word": "6",
+      "startMs": 86700,
+      "endMs": 86900
+    },
+    {
+      "word": ",500",
+      "startMs": 86900,
+      "endMs": 87460
+    },
+    {
+      "word": "-word",
+      "startMs": 87460,
+      "endMs": 87720
+    },
+    {
+      "word": "essay,",
+      "startMs": 87720,
+      "endMs": 88080
+    },
+    {
+      "word": "The",
+      "startMs": 88420,
+      "endMs": 88460
+    },
+    {
+      "word": "Future",
+      "startMs": 88460,
+      "endMs": 88660
+    },
+    {
+      "word": "Is",
+      "startMs": 88660,
+      "endMs": 88960
+    },
+    {
+      "word": "For",
+      "startMs": 88960,
+      "endMs": 89140
+    },
+    {
+      "word": "Everyone,",
+      "startMs": 89140,
+      "endMs": 89600
+    },
+    {
+      "word": "warning",
+      "startMs": 90000,
+      "endMs": 90200
+    },
+    {
+      "word": "against",
+      "startMs": 90200,
+      "endMs": 90640
+    },
+    {
+      "word": "concentrating",
+      "startMs": 90640,
+      "endMs": 91180
+    },
+    {
+      "word": "AI",
+      "startMs": 91180,
+      "endMs": 91580
+    },
+    {
+      "word": "power,",
+      "startMs": 91580,
+      "endMs": 91960
+    },
+    {
+      "word": "that",
+      "startMs": 92500,
+      "endMs": 92580
+    },
+    {
+      "word": "exact",
+      "startMs": 92580,
+      "endMs": 93000
+    },
+    {
+      "word": "same",
+      "startMs": 93000,
+      "endMs": 93340
+    },
+    {
+      "word": "summer.",
+      "startMs": 93340,
+      "endMs": 93740
+    },
+    {
+      "word": "Wang",
+      "startMs": 94180,
+      "endMs": 94180
+    },
+    {
+      "word": "sat",
+      "startMs": 94180,
+      "endMs": 94540
+    },
+    {
+      "word": "in",
+      "startMs": 94540,
+      "endMs": 94760
+    },
+    {
+      "word": "a",
+      "startMs": 94760,
+      "endMs": 94880
+    },
+    {
+      "word": "very",
+      "startMs": 94880,
+      "endMs": 95220
+    },
+    {
+      "word": "different",
+      "startMs": 95220,
+      "endMs": 95620
+    },
+    {
+      "word": "room.",
+      "startMs": 95620,
+      "endMs": 95940
+    },
+    {
+      "word": "Venture",
+      "startMs": 96240,
+      "endMs": 96440
+    },
+    {
+      "word": "firm",
+      "startMs": 96440,
+      "endMs": 96780
+    },
+    {
+      "word": "Greenoaks",
+      "startMs": 96780,
+      "endMs": 97380
+    },
+    {
+      "word": "hosted",
+      "startMs": 97380,
+      "endMs": 97680
+    },
+    {
+      "word": "a",
+      "startMs": 97680,
+      "endMs": 97960
+    },
+    {
+      "word": "private",
+      "startMs": 97960,
+      "endMs": 98240
+    },
+    {
+      "word": "off",
+      "startMs": 98240,
+      "endMs": 98520
+    },
+    {
+      "word": "-the",
+      "startMs": 98520,
+      "endMs": 98680
+    },
+    {
+      "word": "-record",
+      "startMs": 98680,
+      "endMs": 99000
+    },
+    {
+      "word": "retreat",
+      "startMs": 99000,
+      "endMs": 99520
+    },
+    {
+      "word": "for",
+      "startMs": 99520,
+      "endMs": 99820
+    },
+    {
+      "word": "startup",
+      "startMs": 99820,
+      "endMs": 100160
+    },
+    {
+      "word": "founders,",
+      "startMs": 100160,
+      "endMs": 100620
+    },
+    {
+      "word": "a",
+      "startMs": 100920,
+      "endMs": 100960
+    },
+    {
+      "word": "45",
+      "startMs": 100960,
+      "endMs": 101260
+    },
+    {
+      "word": "-minute",
+      "startMs": 101260,
+      "endMs": 101660
+    },
+    {
+      "word": "interview",
+      "startMs": 101660,
+      "endMs": 102140
+    },
+    {
+      "word": "led",
+      "startMs": 102140,
+      "endMs": 102440
+    },
+    {
+      "word": "by",
+      "startMs": 102440,
+      "endMs": 103400
+    },
+    {
+      "word": "founder",
+      "startMs": 103400,
+      "endMs": 103400
+    },
+    {
+      "word": "Neil",
+      "startMs": 103400,
+      "endMs": 103740
+    },
+    {
+      "word": "Meta.",
+      "startMs": 103740,
+      "endMs": 104060
+    },
+    {
+      "word": "On",
+      "startMs": 104480,
+      "endMs": 104740
+    },
+    {
+      "word": "December",
+      "startMs": 104740,
+      "endMs": 105060
+    },
+    {
+      "word": "29th,",
+      "startMs": 105060,
+      "endMs": 105940
+    },
+    {
+      "word": "The",
+      "startMs": 105980,
+      "endMs": 106040
+    },
+    {
+      "word": "New",
+      "startMs": 106040,
+      "endMs": 106220
+    },
+    {
+      "word": "York",
+      "startMs": 106220,
+      "endMs": 106400
+    },
+    {
+      "word": "Times",
+      "startMs": 106400,
+      "endMs": 106760
+    },
+    {
+      "word": "reported",
+      "startMs": 106760,
+      "endMs": 107220
+    },
+    {
+      "word": "what",
+      "startMs": 107220,
+      "endMs": 107500
+    },
+    {
+      "word": "was",
+      "startMs": 107500,
+      "endMs": 107640
+    },
+    {
+      "word": "on",
+      "startMs": 107640,
+      "endMs": 107780
+    },
+    {
+      "word": "the",
+      "startMs": 107780,
+      "endMs": 107900
+    },
+    {
+      "word": "tape,",
+      "startMs": 107900,
+      "endMs": 108160
+    },
+    {
+      "word": "discussing",
+      "startMs": 108560,
+      "endMs": 108900
+    },
+    {
+      "word": "AI",
+      "startMs": 108900,
+      "endMs": 109460
+    },
+    {
+      "word": "outperforming",
+      "startMs": 109460,
+      "endMs": 110120
+    },
+    {
+      "word": "humans.",
+      "startMs": 110120,
+      "endMs": 110560
+    },
+    {
+      "word": "Wang",
+      "startMs": 110560,
+      "endMs": 111180
+    },
+    {
+      "word": "used",
+      "startMs": 111180,
+      "endMs": 111740
+    },
+    {
+      "word": "an",
+      "startMs": 111740,
+      "endMs": 111960
+    },
+    {
+      "word": "ableist",
+      "startMs": 111960,
+      "endMs": 112460
+    },
+    {
+      "word": "slur",
+      "startMs": 112460,
+      "endMs": 112780
+    },
+    {
+      "word": "and",
+      "startMs": 112780,
+      "endMs": 113020
+    },
+    {
+      "word": "added,",
+      "startMs": 113020,
+      "endMs": 113300
+    },
+    {
+      "word": "quote,",
+      "startMs": 113580,
+      "endMs": 113620
+    },
+    {
+      "word": "humans",
+      "startMs": 113920,
+      "endMs": 114120
+    },
+    {
+      "word": "are",
+      "startMs": 114120,
+      "endMs": 114320
+    },
+    {
+      "word": "so",
+      "startMs": 114320,
+      "endMs": 114540
+    },
+    {
+      "word": "stupid,",
+      "startMs": 114540,
+      "endMs": 114900
+    },
+    {
+      "word": "AI",
+      "startMs": 115180,
+      "endMs": 115300
+    },
+    {
+      "word": "is",
+      "startMs": 115300,
+      "endMs": 115600
+    },
+    {
+      "word": "definitely",
+      "startMs": 115600,
+      "endMs": 115980
+    },
+    {
+      "word": "going",
+      "startMs": 115980,
+      "endMs": 116360
+    },
+    {
+      "word": "to",
+      "startMs": 116360,
+      "endMs": 116540
+    },
+    {
+      "word": "be",
+      "startMs": 116540,
+      "endMs": 116680
+    },
+    {
+      "word": "better",
+      "startMs": 116680,
+      "endMs": 116880
+    },
+    {
+      "word": "at",
+      "startMs": 116880,
+      "endMs": 117080
+    },
+    {
+      "word": "building",
+      "startMs": 117080,
+      "endMs": 117360
+    },
+    {
+      "word": "businesses",
+      "startMs": 117360,
+      "endMs": 117800
+    },
+    {
+      "word": "than",
+      "startMs": 117800,
+      "endMs": 118220
+    },
+    {
+      "word": "humans.",
+      "startMs": 118220,
+      "endMs": 118520
+    },
+    {
+      "word": "The",
+      "startMs": 118920,
+      "endMs": 119020
+    },
+    {
+      "word": "room",
+      "startMs": 119020,
+      "endMs": 119240
+    },
+    {
+      "word": "was",
+      "startMs": 119240,
+      "endMs": 119500
+    },
+    {
+      "word": "off",
+      "startMs": 119500,
+      "endMs": 119660
+    },
+    {
+      "word": "the",
+      "startMs": 119660,
+      "endMs": 119800
+    },
+    {
+      "word": "record.",
+      "startMs": 119800,
+      "endMs": 120080
+    },
+    {
+      "word": "Now,",
+      "startMs": 120340,
+      "endMs": 120480
+    },
+    {
+      "word": "every",
+      "startMs": 120800,
+      "endMs": 121060
+    },
+    {
+      "word": "newsroom",
+      "startMs": 121060,
+      "endMs": 121580
+    },
+    {
+      "word": "had",
+      "startMs": 121580,
+      "endMs": 121800
+    },
+    {
+      "word": "the",
+      "startMs": 121800,
+      "endMs": 121920
+    },
+    {
+      "word": "clip.",
+      "startMs": 121920,
+      "endMs": 122140
+    },
+    {
+      "word": "He",
+      "startMs": 122600,
+      "endMs": 122700
+    },
+    {
+      "word": "didn't",
+      "startMs": 122700,
+      "endMs": 123000
+    },
+    {
+      "word": "spare",
+      "startMs": 123000,
+      "endMs": 123200
+    },
+    {
+      "word": "his",
+      "startMs": 123200,
+      "endMs": 123420
+    },
+    {
+      "word": "own",
+      "startMs": 123420,
+      "endMs": 123600
+    },
+    {
+      "word": "company.",
+      "startMs": 123600,
+      "endMs": 124060
+    },
+    {
+      "word": "Wang",
+      "startMs": 124400,
+      "endMs": 124500
+    },
+    {
+      "word": "described",
+      "startMs": 124500,
+      "endMs": 125080
+    },
+    {
+      "word": "Meta's",
+      "startMs": 125080,
+      "endMs": 125560
+    },
+    {
+      "word": "prior",
+      "startMs": 125560,
+      "endMs": 125880
+    },
+    {
+      "word": "AI",
+      "startMs": 125880,
+      "endMs": 126280
+    },
+    {
+      "word": "organization",
+      "startMs": 126280,
+      "endMs": 126940
+    },
+    {
+      "word": "with",
+      "startMs": 126940,
+      "endMs": 127280
+    },
+    {
+      "word": "a",
+      "startMs": 127280,
+      "endMs": 127420
+    },
+    {
+      "word": "profanity,",
+      "startMs": 127420,
+      "endMs": 127960
+    },
+    {
+      "word": "called",
+      "startMs": 128160,
+      "endMs": 128400
+    },
+    {
+      "word": "Lama4,",
+      "startMs": 128400,
+      "endMs": 129060
+    },
+    {
+      "word": "a",
+      "startMs": 129240,
+      "endMs": 129320
+    },
+    {
+      "word": "bad",
+      "startMs": 129320,
+      "endMs": 129540
+    },
+    {
+      "word": "model,",
+      "startMs": 129540,
+      "endMs": 129880
+    },
+    {
+      "word": "and",
+      "startMs": 130180,
+      "endMs": 130320
+    },
+    {
+      "word": "a",
+      "startMs": 130320,
+      "endMs": 130400
+    },
+    {
+      "word": "bad",
+      "startMs": 130400,
+      "endMs": 130600
+    },
+    {
+      "word": "hombre,",
+      "startMs": 130600,
+      "endMs": 130940
+    },
+    {
+      "word": "and",
+      "startMs": 131120,
+      "endMs": 131260
+    },
+    {
+      "word": "said",
+      "startMs": 131260,
+      "endMs": 131480
+    },
+    {
+      "word": "his",
+      "startMs": 131480,
+      "endMs": 131660
+    },
+    {
+      "word": "mission",
+      "startMs": 131660,
+      "endMs": 132000
+    },
+    {
+      "word": "was",
+      "startMs": 132000,
+      "endMs": 132260
+    },
+    {
+      "word": "to",
+      "startMs": 132260,
+      "endMs": 132480
+    },
+    {
+      "word": "completely",
+      "startMs": 132480,
+      "endMs": 133060
+    },
+    {
+      "word": "disempower",
+      "startMs": 133060,
+      "endMs": 133960
+    },
+    {
+      "word": "the",
+      "startMs": 133960,
+      "endMs": 134200
+    },
+    {
+      "word": "leaders",
+      "startMs": 134200,
+      "endMs": 134460
+    },
+    {
+      "word": "who",
+      "startMs": 134460,
+      "endMs": 134740
+    },
+    {
+      "word": "ran",
+      "startMs": 134740,
+      "endMs": 134940
+    },
+    {
+      "word": "it",
+      "startMs": 134940,
+      "endMs": 135100
+    },
+    {
+      "word": "before",
+      "startMs": 135100,
+      "endMs": 135420
+    },
+    {
+      "word": "him.",
+      "startMs": 135420,
+      "endMs": 135700
+    },
+    {
+      "word": "Then",
+      "startMs": 136100,
+      "endMs": 136360
+    },
+    {
+      "word": "came",
+      "startMs": 136360,
+      "endMs": 136580
+    },
+    {
+      "word": "the",
+      "startMs": 136580,
+      "endMs": 136760
+    },
+    {
+      "word": "sharpest",
+      "startMs": 136760,
+      "endMs": 137220
+    },
+    {
+      "word": "clash",
+      "startMs": 137220,
+      "endMs": 137480
+    },
+    {
+      "word": "with",
+      "startMs": 137480,
+      "endMs": 137760
+    },
+    {
+      "word": "Zuckerberg's",
+      "startMs": 137760,
+      "endMs": 138460
+    },
+    {
+      "word": "essay.",
+      "startMs": 138460,
+      "endMs": 138760
+    },
+    {
+      "word": "Wang",
+      "startMs": 138760,
+      "endMs": 139260
+    },
+    {
+      "word": "described",
+      "startMs": 139260,
+      "endMs": 139820
+    },
+    {
+      "word": "a",
+      "startMs": 139820,
+      "endMs": 140040
+    },
+    {
+      "word": "sinking",
+      "startMs": 140040,
+      "endMs": 140340
+    },
+    {
+      "word": "feeling",
+      "startMs": 140340,
+      "endMs": 140800
+    },
+    {
+      "word": "that",
+      "startMs": 140800,
+      "endMs": 141120
+    },
+    {
+      "word": "tech",
+      "startMs": 141120,
+      "endMs": 141380
+    },
+    {
+      "word": "giants",
+      "startMs": 141380,
+      "endMs": 141740
+    },
+    {
+      "word": "would",
+      "startMs": 141740,
+      "endMs": 142000
+    },
+    {
+      "word": "act",
+      "startMs": 142000,
+      "endMs": 142300
+    },
+    {
+      "word": "like",
+      "startMs": 142300,
+      "endMs": 142520
+    },
+    {
+      "word": "a",
+      "startMs": 142520,
+      "endMs": 142700
+    },
+    {
+      "word": "siphon,",
+      "startMs": 142700,
+      "endMs": 143200
+    },
+    {
+      "word": "hollowing",
+      "startMs": 143400,
+      "endMs": 143780
+    },
+    {
+      "word": "out",
+      "startMs": 143780,
+      "endMs": 143900
+    },
+    {
+      "word": "society",
+      "startMs": 143900,
+      "endMs": 144500
+    },
+    {
+      "word": "like",
+      "startMs": 144500,
+      "endMs": 144820
+    },
+    {
+      "word": "slurping",
+      "startMs": 144820,
+      "endMs": 145400
+    },
+    {
+      "word": "a",
+      "startMs": 145400,
+      "endMs": 145540
+    },
+    {
+      "word": "bone",
+      "startMs": 145540,
+      "endMs": 145740
+    },
+    {
+      "word": "marrow.",
+      "startMs": 145740,
+      "endMs": 146120
+    },
+    {
+      "word": "Capitalism,",
+      "startMs": 146860,
+      "endMs": 146860
+    },
+    {
+      "word": "he",
+      "startMs": 147160,
+      "endMs": 147260
+    },
+    {
+      "word": "warned,",
+      "startMs": 147260,
+      "endMs": 147600
+    },
+    {
+      "word": "is",
+      "startMs": 147720,
+      "endMs": 147920
+    },
+    {
+      "word": "a",
+      "startMs": 147920,
+      "endMs": 148100
+    },
+    {
+      "word": "false",
+      "startMs": 148100,
+      "endMs": 148340
+    },
+    {
+      "word": "aim,",
+      "startMs": 148340,
+      "endMs": 148840
+    },
+    {
+      "word": "adding,",
+      "startMs": 149060,
+      "endMs": 149240
+    },
+    {
+      "word": "maybe",
+      "startMs": 149580,
+      "endMs": 149720
+    },
+    {
+      "word": "the",
+      "startMs": 149720,
+      "endMs": 149880
+    },
+    {
+      "word": "world",
+      "startMs": 149880,
+      "endMs": 150120
+    },
+    {
+      "word": "just",
+      "startMs": 150120,
+      "endMs": 150360
+    },
+    {
+      "word": "looks",
+      "startMs": 150360,
+      "endMs": 150680
+    },
+    {
+      "word": "like",
+      "startMs": 150680,
+      "endMs": 150880
+    },
+    {
+      "word": "Norway",
+      "startMs": 150880,
+      "endMs": 151300
+    },
+    {
+      "word": "or",
+      "startMs": 151300,
+      "endMs": 151560
+    },
+    {
+      "word": "something.",
+      "startMs": 151560,
+      "endMs": 151880
+    },
+    {
+      "word": "On",
+      "startMs": 152540,
+      "endMs": 152720
+    },
+    {
+      "word": "December",
+      "startMs": 152720,
+      "endMs": 153000
+    },
+    {
+      "word": "29th,",
+      "startMs": 153000,
+      "endMs": 153940
+    },
+    {
+      "word": "Wang",
+      "startMs": 154120,
+      "endMs": 154200
+    },
+    {
+      "word": "apologized",
+      "startMs": 154200,
+      "endMs": 154920
+    },
+    {
+      "word": "on",
+      "startMs": 154920,
+      "endMs": 155340
+    },
+    {
+      "word": "X.",
+      "startMs": 155340,
+      "endMs": 155660
+    },
+    {
+      "word": "I",
+      "startMs": 155960,
+      "endMs": 156180
+    },
+    {
+      "word": "apologize",
+      "startMs": 156180,
+      "endMs": 156600
+    },
+    {
+      "word": "for",
+      "startMs": 156600,
+      "endMs": 157140
+    },
+    {
+      "word": "language",
+      "startMs": 157140,
+      "endMs": 157440
+    },
+    {
+      "word": "I",
+      "startMs": 157440,
+      "endMs": 157760
+    },
+    {
+      "word": "used",
+      "startMs": 157760,
+      "endMs": 158100
+    },
+    {
+      "word": "at",
+      "startMs": 158100,
+      "endMs": 158280
+    },
+    {
+      "word": "a",
+      "startMs": 158280,
+      "endMs": 158400
+    },
+    {
+      "word": "private",
+      "startMs": 158400,
+      "endMs": 158660
+    },
+    {
+      "word": "event",
+      "startMs": 158660,
+      "endMs": 159020
+    },
+    {
+      "word": "last",
+      "startMs": 159020,
+      "endMs": 159260
+    },
+    {
+      "word": "summer.",
+      "startMs": 159260,
+      "endMs": 159620
+    },
+    {
+      "word": "It",
+      "startMs": 159840,
+      "endMs": 159980
+    },
+    {
+      "word": "was",
+      "startMs": 159980,
+      "endMs": 160120
+    },
+    {
+      "word": "totally",
+      "startMs": 160120,
+      "endMs": 160600
+    },
+    {
+      "word": "dumb",
+      "startMs": 160600,
+      "endMs": 160900
+    },
+    {
+      "word": "and",
+      "startMs": 160900,
+      "endMs": 161080
+    },
+    {
+      "word": "wrong,",
+      "startMs": 161080,
+      "endMs": 161360
+    },
+    {
+      "word": "and",
+      "startMs": 161540,
+      "endMs": 161700
+    },
+    {
+      "word": "that's",
+      "startMs": 161700,
+      "endMs": 161980
+    },
+    {
+      "word": "on",
+      "startMs": 161980,
+      "endMs": 162160
+    },
+    {
+      "word": "me.",
+      "startMs": 162160,
+      "endMs": 162400
+    },
+    {
+      "word": "Then",
+      "startMs": 162640,
+      "endMs": 162780
+    },
+    {
+      "word": "came",
+      "startMs": 162780,
+      "endMs": 163020
+    },
+    {
+      "word": "the",
+      "startMs": 163020,
+      "endMs": 163200
+    },
+    {
+      "word": "defense.",
+      "startMs": 163200,
+      "endMs": 163520
+    },
+    {
+      "word": "He",
+      "startMs": 163520,
+      "endMs": 163960
+    },
+    {
+      "word": "was",
+      "startMs": 163960,
+      "endMs": 164080
+    },
+    {
+      "word": "asked",
+      "startMs": 164080,
+      "endMs": 164360
+    },
+    {
+      "word": "to",
+      "startMs": 164360,
+      "endMs": 164500
+    },
+    {
+      "word": "explore",
+      "startMs": 164500,
+      "endMs": 164980
+    },
+    {
+      "word": "provocative",
+      "startMs": 164980,
+      "endMs": 165560
+    },
+    {
+      "word": "scenarios,",
+      "startMs": 165560,
+      "endMs": 166140
+    },
+    {
+      "word": "and",
+      "startMs": 166640,
+      "endMs": 166660
+    },
+    {
+      "word": "the",
+      "startMs": 166660,
+      "endMs": 166780
+    },
+    {
+      "word": "excerpts",
+      "startMs": 166780,
+      "endMs": 167200
+    },
+    {
+      "word": "were",
+      "startMs": 167200,
+      "endMs": 167480
+    },
+    {
+      "word": "taken",
+      "startMs": 167480,
+      "endMs": 167720
+    },
+    {
+      "word": "out",
+      "startMs": 167720,
+      "endMs": 167940
+    },
+    {
+      "word": "of",
+      "startMs": 167940,
+      "endMs": 168100
+    },
+    {
+      "word": "context.",
+      "startMs": 168100,
+      "endMs": 168600
+    },
+    {
+      "word": "Read",
+      "startMs": 169240,
+      "endMs": 169260
+    },
+    {
+      "word": "the",
+      "startMs": 169260,
+      "endMs": 169460
+    },
+    {
+      "word": "whole",
+      "startMs": 169460,
+      "endMs": 169760
+    },
+    {
+      "word": "post.",
+      "startMs": 169760,
+      "endMs": 170160
+    },
+    {
+      "word": "He",
+      "startMs": 170540,
+      "endMs": 170540
+    },
+    {
+      "word": "apologized",
+      "startMs": 170540,
+      "endMs": 171020
+    },
+    {
+      "word": "for",
+      "startMs": 171020,
+      "endMs": 171440
+    },
+    {
+      "word": "the",
+      "startMs": 171440,
+      "endMs": 171560
+    },
+    {
+      "word": "language.",
+      "startMs": 171560,
+      "endMs": 171920
+    },
+    {
+      "word": "He",
+      "startMs": 172240,
+      "endMs": 172300
+    },
+    {
+      "word": "said",
+      "startMs": 172300,
+      "endMs": 172500
+    },
+    {
+      "word": "risks",
+      "startMs": 172500,
+      "endMs": 172840
+    },
+    {
+      "word": "can",
+      "startMs": 172840,
+      "endMs": 173160
+    },
+    {
+      "word": "be",
+      "startMs": 173160,
+      "endMs": 173300
+    },
+    {
+      "word": "mitigated",
+      "startMs": 173300,
+      "endMs": 173740
+    },
+    {
+      "word": "and",
+      "startMs": 173740,
+      "endMs": 174020
+    },
+    {
+      "word": "remained",
+      "startMs": 174020,
+      "endMs": 174380
+    },
+    {
+      "word": "optimistic.",
+      "startMs": 174380,
+      "endMs": 175060
+    },
+    {
+      "word": "What",
+      "startMs": 175420,
+      "endMs": 175520
+    },
+    {
+      "word": "isn't",
+      "startMs": 175520,
+      "endMs": 175900
+    },
+    {
+      "word": "there?",
+      "startMs": 175900,
+      "endMs": 176100
+    },
+    {
+      "word": "Any",
+      "startMs": 176280,
+      "endMs": 176440
+    },
+    {
+      "word": "retraction",
+      "startMs": 176440,
+      "endMs": 177000
+    },
+    {
+      "word": "of",
+      "startMs": 177000,
+      "endMs": 177220
+    },
+    {
+      "word": "his",
+      "startMs": 177220,
+      "endMs": 177360
+    },
+    {
+      "word": "prediction",
+      "startMs": 177360,
+      "endMs": 177740
+    },
+    {
+      "word": "that",
+      "startMs": 177740,
+      "endMs": 178220
+    },
+    {
+      "word": "AI",
+      "startMs": 178220,
+      "endMs": 178720
+    },
+    {
+      "word": "will",
+      "startMs": 178720,
+      "endMs": 179040
+    },
+    {
+      "word": "out",
+      "startMs": 179040,
+      "endMs": 179340
+    },
+    {
+      "word": "-earn",
+      "startMs": 179340,
+      "endMs": 179660
+    },
+    {
+      "word": "humans",
+      "startMs": 179660,
+      "endMs": 180020
+    },
+    {
+      "word": "or",
+      "startMs": 180020,
+      "endMs": 180500
+    },
+    {
+      "word": "hollow",
+      "startMs": 180500,
+      "endMs": 180960
+    },
+    {
+      "word": "out",
+      "startMs": 180960,
+      "endMs": 181240
+    },
+    {
+      "word": "the",
+      "startMs": 181240,
+      "endMs": 181400
+    },
+    {
+      "word": "wider",
+      "startMs": 181400,
+      "endMs": 181640
+    },
+    {
+      "word": "economy.",
+      "startMs": 181640,
+      "endMs": 182180
+    },
+    {
+      "word": "Wang",
+      "startMs": 183020,
+      "endMs": 183020
+    },
+    {
+      "word": "does",
+      "startMs": 183020,
+      "endMs": 183560
+    },
+    {
+      "word": "have",
+      "startMs": 183560,
+      "endMs": 183920
+    },
+    {
+      "word": "defenders.",
+      "startMs": 183920,
+      "endMs": 184400
+    },
+    {
+      "word": "Green",
+      "startMs": 184780,
+      "endMs": 184880
+    },
+    {
+      "word": "Oaks",
+      "startMs": 184880,
+      "endMs": 185080
+    },
+    {
+      "word": "called",
+      "startMs": 185080,
+      "endMs": 185380
+    },
+    {
+      "word": "the",
+      "startMs": 185380,
+      "endMs": 185560
+    },
+    {
+      "word": "talk",
+      "startMs": 185560,
+      "endMs": 185820
+    },
+    {
+      "word": "off",
+      "startMs": 185820,
+      "endMs": 186100
+    },
+    {
+      "word": "the",
+      "startMs": 186100,
+      "endMs": 186280
+    },
+    {
+      "word": "record",
+      "startMs": 186280,
+      "endMs": 186560
+    },
+    {
+      "word": "and",
+      "startMs": 186560,
+      "endMs": 186780
+    },
+    {
+      "word": "said",
+      "startMs": 186780,
+      "endMs": 187000
+    },
+    {
+      "word": "someone",
+      "startMs": 187000,
+      "endMs": 187440
+    },
+    {
+      "word": "illegally",
+      "startMs": 187440,
+      "endMs": 187920
+    },
+    {
+      "word": "recorded",
+      "startMs": 187920,
+      "endMs": 188460
+    },
+    {
+      "word": "it.",
+      "startMs": 188460,
+      "endMs": 188740
+    },
+    {
+      "word": "Anthropic",
+      "startMs": 188960,
+      "endMs": 189420
+    },
+    {
+      "word": "researcher",
+      "startMs": 189420,
+      "endMs": 189880
+    },
+    {
+      "word": "Sholto",
+      "startMs": 189880,
+      "endMs": 190360
+    },
+    {
+      "word": "Douglas,",
+      "startMs": 190360,
+      "endMs": 190780
+    },
+    {
+      "word": "who",
+      "startMs": 191000,
+      "endMs": 191120
+    },
+    {
+      "word": "said",
+      "startMs": 191120,
+      "endMs": 191260
+    },
+    {
+      "word": "he",
+      "startMs": 191260,
+      "endMs": 191360
+    },
+    {
+      "word": "was",
+      "startMs": 191360,
+      "endMs": 191440
+    },
+    {
+      "word": "in",
+      "startMs": 191440,
+      "endMs": 191580
+    },
+    {
+      "word": "the",
+      "startMs": 191580,
+      "endMs": 191680
+    },
+    {
+      "word": "room,",
+      "startMs": 191680,
+      "endMs": 191940
+    },
+    {
+      "word": "wrote",
+      "startMs": 192280,
+      "endMs": 192420
+    },
+    {
+      "word": "that",
+      "startMs": 192420,
+      "endMs": 192640
+    },
+    {
+      "word": "Wang",
+      "startMs": 192640,
+      "endMs": 192940
+    },
+    {
+      "word": "was",
+      "startMs": 192940,
+      "endMs": 193180
+    },
+    {
+      "word": "being",
+      "startMs": 193180,
+      "endMs": 193420
+    },
+    {
+      "word": "deliberately",
+      "startMs": 193420,
+      "endMs": 194000
+    },
+    {
+      "word": "sarcastic",
+      "startMs": 194000,
+      "endMs": 194680
+    },
+    {
+      "word": "about",
+      "startMs": 194680,
+      "endMs": 195100
+    },
+    {
+      "word": "a",
+      "startMs": 195100,
+      "endMs": 195260
+    },
+    {
+      "word": "future",
+      "startMs": 195260,
+      "endMs": 195520
+    },
+    {
+      "word": "he",
+      "startMs": 195520,
+      "endMs": 195720
+    },
+    {
+      "word": "doesn't",
+      "startMs": 195720,
+      "endMs": 196040
+    },
+    {
+      "word": "want",
+      "startMs": 196040,
+      "endMs": 196180
+    },
+    {
+      "word": "to",
+      "startMs": 196180,
+      "endMs": 196300
+    },
+    {
+      "word": "happen.",
+      "startMs": 196300,
+      "endMs": 196600
+    },
+    {
+      "word": "Critics",
+      "startMs": 197220,
+      "endMs": 197300
+    },
+    {
+      "word": "weren't",
+      "startMs": 197300,
+      "endMs": 197660
+    },
+    {
+      "word": "convinced.",
+      "startMs": 197660,
+      "endMs": 198060
+    },
+    {
+      "word": "Cognitive",
+      "startMs": 198580,
+      "endMs": 198580
+    },
+    {
+      "word": "scientist",
+      "startMs": 198580,
+      "endMs": 199000
+    },
+    {
+      "word": "Gary",
+      "startMs": 199000,
+      "endMs": 199320
+    },
+    {
+      "word": "Marcus",
+      "startMs": 199320,
+      "endMs": 199680
+    },
+    {
+      "word": "wrote",
+      "startMs": 199680,
+      "endMs": 199980
+    },
+    {
+      "word": "on",
+      "startMs": 199980,
+      "endMs": 200180
+    },
+    {
+      "word": "X.",
+      "startMs": 200180,
+      "endMs": 200440
+    },
+    {
+      "word": "Ever",
+      "startMs": 200720,
+      "endMs": 200800
+    },
+    {
+      "word": "wonder",
+      "startMs": 200800,
+      "endMs": 201060
+    },
+    {
+      "word": "why",
+      "startMs": 201060,
+      "endMs": 201400
+    },
+    {
+      "word": "the",
+      "startMs": 201400,
+      "endMs": 201520
+    },
+    {
+      "word": "public",
+      "startMs": 201520,
+      "endMs": 201760
+    },
+    {
+      "word": "detests",
+      "startMs": 201760,
+      "endMs": 202200
+    },
+    {
+      "word": "big",
+      "startMs": 202200,
+      "endMs": 202500
+    },
+    {
+      "word": "tech",
+      "startMs": 202500,
+      "endMs": 202740
+    },
+    {
+      "word": "companies?",
+      "startMs": 202740,
+      "endMs": 203040
+    },
+    {
+      "word": "It's",
+      "startMs": 203320,
+      "endMs": 203500
+    },
+    {
+      "word": "not",
+      "startMs": 203500,
+      "endMs": 203740
+    },
+    {
+      "word": "just",
+      "startMs": 203740,
+      "endMs": 203980
+    },
+    {
+      "word": "the",
+      "startMs": 203980,
+      "endMs": 204140
+    },
+    {
+      "word": "spyware.",
+      "startMs": 204140,
+      "endMs": 204460
+    },
+    {
+      "word": "It's",
+      "startMs": 204640,
+      "endMs": 204840
+    },
+    {
+      "word": "their",
+      "startMs": 204840,
+      "endMs": 205060
+    },
+    {
+      "word": "absolute",
+      "startMs": 205060,
+      "endMs": 205640
+    },
+    {
+      "word": "contempt",
+      "startMs": 205640,
+      "endMs": 206320
+    },
+    {
+      "word": "for",
+      "startMs": 206320,
+      "endMs": 206580
+    },
+    {
+      "word": "humanity.",
+      "startMs": 206580,
+      "endMs": 206960
+    },
+    {
+      "word": "The",
+      "startMs": 207460,
+      "endMs": 207560
+    },
+    {
+      "word": "timing",
+      "startMs": 207560,
+      "endMs": 207820
+    },
+    {
+      "word": "couldn't",
+      "startMs": 207820,
+      "endMs": 208180
+    },
+    {
+      "word": "be",
+      "startMs": 208180,
+      "endMs": 208320
+    },
+    {
+      "word": "worse.",
+      "startMs": 208320,
+      "endMs": 208560
+    },
+    {
+      "word": "That",
+      "startMs": 208840,
+      "endMs": 208940
+    },
+    {
+      "word": "same",
+      "startMs": 208940,
+      "endMs": 209200
+    },
+    {
+      "word": "day,",
+      "startMs": 209200,
+      "endMs": 209480
+    },
+    {
+      "word": "December",
+      "startMs": 209760,
+      "endMs": 209760
+    },
+    {
+      "word": "29th,",
+      "startMs": 209760,
+      "endMs": 210580
+    },
+    {
+      "word": "incoming",
+      "startMs": 210580,
+      "endMs": 210820
+    },
+    {
+      "word": "House",
+      "startMs": 210820,
+      "endMs": 211080
+    },
+    {
+      "word": "energy",
+      "startMs": 211080,
+      "endMs": 211440
+    },
+    {
+      "word": "and",
+      "startMs": 211440,
+      "endMs": 211620
+    },
+    {
+      "word": "commerce",
+      "startMs": 211620,
+      "endMs": 211900
+    },
+    {
+      "word": "chairman",
+      "startMs": 211900,
+      "endMs": 212280
+    },
+    {
+      "word": "Frank",
+      "startMs": 212280,
+      "endMs": 212660
+    },
+    {
+      "word": "Pallone",
+      "startMs": 212660,
+      "endMs": 213060
+    },
+    {
+      "word": "announced",
+      "startMs": 213060,
+      "endMs": 213360
+    },
+    {
+      "word": "a",
+      "startMs": 213360,
+      "endMs": 213580
+    },
+    {
+      "word": "February",
+      "startMs": 213580,
+      "endMs": 213800
+    },
+    {
+      "word": "9th",
+      "startMs": 213800,
+      "endMs": 214300
+    },
+    {
+      "word": "hearing,",
+      "startMs": 214300,
+      "endMs": 214500
+    },
+    {
+      "word": "calling",
+      "startMs": 214740,
+      "endMs": 214960
+    },
+    {
+      "word": "Mark",
+      "startMs": 214960,
+      "endMs": 215240
+    },
+    {
+      "word": "Zuckerberg,",
+      "startMs": 215240,
+      "endMs": 215540
+    },
+    {
+      "word": "Sam",
+      "startMs": 216220,
+      "endMs": 216340
+    },
+    {
+      "word": "Altman,",
+      "startMs": 216340,
+      "endMs": 216760
+    },
+    {
+      "word": "Elon",
+      "startMs": 217040,
+      "endMs": 217280
+    },
+    {
+      "word": "Musk,",
+      "startMs": 217280,
+      "endMs": 217640
+    },
+    {
+      "word": "Sundar",
+      "startMs": 218020,
+      "endMs": 218280
+    },
+    {
+      "word": "Pichai,",
+      "startMs": 218280,
+      "endMs": 218720
+    },
+    {
+      "word": "and",
+      "startMs": 218960,
+      "endMs": 219200
+    },
+    {
+      "word": "Dario",
+      "startMs": 219200,
+      "endMs": 219480
+    },
+    {
+      "word": "Amadei.",
+      "startMs": 219480,
+      "endMs": 220220
+    },
+    {
+      "word": "He",
+      "startMs": 220220,
+      "endMs": 220300
+    },
+    {
+      "word": "didn't",
+      "startMs": 220300,
+      "endMs": 220520
+    },
+    {
+      "word": "cite",
+      "startMs": 220520,
+      "endMs": 220680
+    },
+    {
+      "word": "the",
+      "startMs": 220680,
+      "endMs": 220840
+    },
+    {
+      "word": "leak,",
+      "startMs": 220840,
+      "endMs": 221020
+    },
+    {
+      "word": "just",
+      "startMs": 221200,
+      "endMs": 221340
+    },
+    {
+      "word": "that",
+      "startMs": 221340,
+      "endMs": 221520
+    },
+    {
+      "word": "Congress",
+      "startMs": 221520,
+      "endMs": 221800
+    },
+    {
+      "word": "is",
+      "startMs": 221800,
+      "endMs": 222080
+    },
+    {
+      "word": "ready",
+      "startMs": 222080,
+      "endMs": 222200
+    },
+    {
+      "word": "for",
+      "startMs": 222200,
+      "endMs": 222460
+    },
+    {
+      "word": "strong,",
+      "startMs": 222460,
+      "endMs": 222780
+    },
+    {
+      "word": "enforceable",
+      "startMs": 223160,
+      "endMs": 223640
+    },
+    {
+      "word": "guardrails.",
+      "startMs": 223640,
+      "endMs": 224160
+    },
+    {
+      "word": "That's",
+      "startMs": 224740,
+      "endMs": 224980
+    },
+    {
+      "word": "why",
+      "startMs": 224980,
+      "endMs": 225080
+    },
+    {
+      "word": "this",
+      "startMs": 225080,
+      "endMs": 225280
+    },
+    {
+      "word": "story",
+      "startMs": 225280,
+      "endMs": 225600
+    },
+    {
+      "word": "outlasts",
+      "startMs": 225600,
+      "endMs": 226200
+    },
+    {
+      "word": "one",
+      "startMs": 226200,
+      "endMs": 226460
+    },
+    {
+      "word": "apology.",
+      "startMs": 226460,
+      "endMs": 226840
+    },
+    {
+      "word": "In",
+      "startMs": 227240,
+      "endMs": 227340
+    },
+    {
+      "word": "public,",
+      "startMs": 227340,
+      "endMs": 227600
+    },
+    {
+      "word": "meta",
+      "startMs": 228040,
+      "endMs": 228100
+    },
+    {
+      "word": "sells",
+      "startMs": 228100,
+      "endMs": 228480
+    },
+    {
+      "word": "the",
+      "startMs": 228480,
+      "endMs": 228800
+    },
+    {
+      "word": "future",
+      "startMs": 228800,
+      "endMs": 229040
+    },
+    {
+      "word": "is",
+      "startMs": 229040,
+      "endMs": 229380
+    },
+    {
+      "word": "for",
+      "startMs": 229380,
+      "endMs": 229600
+    },
+    {
+      "word": "everyone.",
+      "startMs": 229600,
+      "endMs": 229980
+    },
+    {
+      "word": "On",
+      "startMs": 230300,
+      "endMs": 230480
+    },
+    {
+      "word": "tape,",
+      "startMs": 230480,
+      "endMs": 230720
+    },
+    {
+      "word": "its",
+      "startMs": 231020,
+      "endMs": 231140
+    },
+    {
+      "word": "AI",
+      "startMs": 231140,
+      "endMs": 231520
+    },
+    {
+      "word": "chief",
+      "startMs": 231520,
+      "endMs": 231800
+    },
+    {
+      "word": "framed",
+      "startMs": 231800,
+      "endMs": 232140
+    },
+    {
+      "word": "the",
+      "startMs": 232140,
+      "endMs": 232320
+    },
+    {
+      "word": "choice",
+      "startMs": 232320,
+      "endMs": 232620
+    },
+    {
+      "word": "as",
+      "startMs": 232620,
+      "endMs": 232840
+    },
+    {
+      "word": "join",
+      "startMs": 232840,
+      "endMs": 233060
+    },
+    {
+      "word": "a",
+      "startMs": 233060,
+      "endMs": 233240
+    },
+    {
+      "word": "giant",
+      "startMs": 233240,
+      "endMs": 233580
+    },
+    {
+      "word": "lab",
+      "startMs": 233580,
+      "endMs": 233900
+    },
+    {
+      "word": "or",
+      "startMs": 233900,
+      "endMs": 234340
+    },
+    {
+      "word": "become",
+      "startMs": 234340,
+      "endMs": 234660
+    },
+    {
+      "word": "a",
+      "startMs": 234660,
+      "endMs": 234840
+    },
+    {
+      "word": "dry",
+      "startMs": 234840,
+      "endMs": 235140
+    },
+    {
+      "word": "bone.",
+      "startMs": 235140,
+      "endMs": 235440
+    },
+    {
+      "word": "When",
+      "startMs": 236120,
+      "endMs": 236220
+    },
+    {
+      "word": "a",
+      "startMs": 236220,
+      "endMs": 236360
+    },
+    {
+      "word": "tech",
+      "startMs": 236360,
+      "endMs": 236580
+    },
+    {
+      "word": "giant",
+      "startMs": 236580,
+      "endMs": 236960
+    },
+    {
+      "word": "promises",
+      "startMs": 236960,
+      "endMs": 237580
+    },
+    {
+      "word": "AI",
+      "startMs": 237580,
+      "endMs": 237980
+    },
+    {
+      "word": "is",
+      "startMs": 237980,
+      "endMs": 238400
+    },
+    {
+      "word": "for",
+      "startMs": 238400,
+      "endMs": 238600
+    },
+    {
+      "word": "everyone,",
+      "startMs": 238600,
+      "endMs": 239060
+    },
+    {
+      "word": "which",
+      "startMs": 239380,
+      "endMs": 239500
+    },
+    {
+      "word": "version",
+      "startMs": 239500,
+      "endMs": 239800
+    },
+    {
+      "word": "do",
+      "startMs": 239800,
+      "endMs": 240040
+    },
+    {
+      "word": "you",
+      "startMs": 240040,
+      "endMs": 240160
+    },
+    {
+      "word": "believe?",
+      "startMs": 240160,
+      "endMs": 240460
+    },
+    {
+      "word": "The",
+      "startMs": 240800,
+      "endMs": 240900
+    },
+    {
+      "word": "ad",
+      "startMs": 240900,
+      "endMs": 241180
+    },
+    {
+      "word": "or",
+      "startMs": 241180,
+      "endMs": 241600
+    },
+    {
+      "word": "the",
+      "startMs": 241600,
+      "endMs": 241760
+    },
+    {
+      "word": "tape?",
+      "startMs": 241760,
+      "endMs": 242020
+    },
+    {
+      "word": "Subscribe",
+      "startMs": 242740,
+      "endMs": 242740
+    },
+    {
+      "word": "for",
+      "startMs": 242740,
+      "endMs": 243040
+    },
+    {
+      "word": "more",
+      "startMs": 243040,
+      "endMs": 243280
+    },
+    {
+      "word": "source",
+      "startMs": 243280,
+      "endMs": 243700
+    },
+    {
+      "word": "deep",
+      "startMs": 243700,
+      "endMs": 243980
+    },
+    {
+      "word": "dives.",
+      "startMs": 243980,
+      "endMs": 244380
+    }
+  ]
+}
