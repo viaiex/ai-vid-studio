@@ -1,0 +1,193 @@
+{
+  "slug": "meta-ai-chief-humans-stupid",
+  "title": "Meta’s AI Boss Called Humans Stupid — Then Apologized",
+  "style": "fireship",
+  "showCaptions": false,
+  "channelTag": "TECH BRIEF",
+  "fps": 30,
+  "voice": {
+    "model": "qwen3",
+    "voiceId": "Aiden",
+    "speed": 1.04,
+    "baseDirection": "Speak like a calm, authoritative, sharp American investigative tech documentary narrator. Measured confident cadence, crisp enunciation, zero hype yelling, steady studio volume, subtle gravity on key quotes."
+  },
+  "music": {
+    "track": "dark-tension.mp3",
+    "volume": 0.085
+  },
+  "scenes": [
+    {
+      "id": "c01_hook",
+      "tone": "hook",
+      "transition": "hard_cut",
+      "pauseAfterMs": 380,
+      "sfx": "click",
+      "narration": "This summer, Meta spent big telling the world it was betting on people. On December twenty-ninth, The New York Times published leaked audio from a private room—capturing Meta's Chief A I Officer using an ableist slur, saying Humans are so stupid, and warning tech giants would hollow out the economy. Hours later, he apologized—for the language.",
+      "visual": { "type": "kinetic_slam", "lines": ["PUBLIC: BETTING ON PEOPLE", "PRIVATE: ON THE TAPE"], "accentLineIndex": 1, "accentColor": "#f59e0b" },
+      "overlays": []
+    },
+    {
+      "id": "c02_scale_deal",
+      "tone": "deadpan",
+      "transition": "hard_cut",
+      "pauseAfterMs": 300,
+      "sfx": "click",
+      "narration": "To see why this hit Mark Zuckerberg so hard, look at what Meta paid for Alexandr Wang. In June twenty twenty-five, Meta invested fourteen point three billion dollars for a forty-nine percent non-voting stake in Scale A I—valuing it around twenty-nine billion.",
+      "ttsText": "To see why this hit Mark Zuckerberg so hard, look at what Meta paid for Alexander Wahng. In June twenty twenty-five, Meta invested fourteen point three billion dollars for a forty-nine percent non-voting stake in Scale A I, valuing it around twenty-nine billion.",
+      "visual": { "type": "kinetic_slam", "lines": ["META + SCALE AI", "$14.3 BILLION"], "accentLineIndex": 1, "accentColor": "#0866ff" },
+      "overlays": []
+    },
+    {
+      "id": "c03_msl_launch",
+      "tone": "punchy",
+      "transition": "hard_cut",
+      "pauseAfterMs": 320,
+      "sfx": "click",
+      "narration": "Wang—then twenty-eight—left Scale's C E O chair to become Meta's first Chief A I Officer, leading Meta Superintelligence Labs alongside ex-GitHub C E O Nat Friedman and Daniel Gross. Four months later, Meta cut roughly six hundred A I roles to trim bureaucracy.",
+      "ttsText": "Wahng, then twenty-eight, left Scale's C E O chair to become Meta's first Chief A I Officer, leading Meta Superintelligence Labs alongside ex-GitHub C E O Nat Friedman and Daniel Gross. Four months later, Meta cut roughly six hundred A I roles to trim bureaucracy.",
+      "visual": { "type": "kinetic_slam", "lines": ["META SUPERINTELLIGENCE LABS", "JUNE 2025"], "accentLineIndex": 1, "accentColor": "#0866ff" },
+      "overlays": []
+    },
+    {
+      "id": "c04_cuts_and_capex",
+      "tone": "deadpan",
+      "transition": "hard_cut",
+      "pauseAfterMs": 360,
+      "sfx": "thud",
+      "narration": "Then came the bigger shift. In May twenty twenty-six, Meta laid off roughly eight thousand employees—about ten percent of its workforce—and canceled six thousand open roles to fund data centers. By Q three, full-year capex guidance hit a hundred thirty-five to a hundred forty-five billion dollars. Nearly double twenty twenty-five.",
+      "ttsText": "Then came the bigger shift. In May twenty twenty-six, Meta laid off roughly eight thousand employees, about ten percent of its workforce, and canceled six thousand open roles to fund data centers. By Q three, full-year cap-ex guidance hit a hundred thirty-five to a hundred forty-five billion dollars. Nearly double twenty twenty-five.",
+      "visual": { "type": "kinetic_slam", "lines": ["8,000 JOBS CUT", "$135B-$145B CAPEX"], "accentLineIndex": 1, "accentColor": "#e11d48" },
+      "overlays": []
+    },
+    {
+      "id": "c05_future_for_everyone",
+      "tone": "punchy",
+      "transition": "hard_cut",
+      "pauseAfterMs": 380,
+      "sfx": "click",
+      "narration": "Two months after those cuts, Meta launched a public optimism campaign. On July twenty-third, an ad set to David Bowie's Five Years declared: Call us optimists, call us dreamers, we're betting on people, and we like those odds. On August tenth, Zuckerberg posted a sixty-five-hundred-word essay, The Future is for Everyone, warning against concentrating A I power.",
+      "visual": { "type": "kinetic_slam", "lines": ["THE FUTURE IS FOR EVERYONE", "JULY - AUG 2026"], "accentLineIndex": 0, "accentColor": "#0866ff" },
+      "overlays": []
+    },
+    {
+      "id": "c06_greenoaks_room",
+      "tone": "deadpan",
+      "transition": "hard_cut",
+      "pauseAfterMs": 340,
+      "sfx": "whoosh",
+      "narration": "That exact same summer, Wang sat in a very different room. Venture firm Greenoaks hosted a private, off-the-record retreat for startup founders—a forty-five-minute interview led by founder Neil Mehta. On December twenty-ninth, The New York Times reported what was on the tape.",
+      "ttsText": "That exact same summer, Wahng sat in a very different room. Venture firm Green-oaks hosted a private, off-the-record retreat for startup founders, a forty-five-minute interview led by founder Neil Meh-tah. On December twenty-ninth, The New York Times reported what was on the tape.",
+      "visual": { "type": "kinetic_slam", "lines": ["GREENOAKS RETREAT", "45 MIN · OFF THE RECORD"], "accentLineIndex": 1, "accentColor": "#f59e0b" },
+      "overlays": []
+    },
+    {
+      "id": "c07_humans_stupid",
+      "tone": "twist",
+      "transition": "hard_cut",
+      "pauseAfterMs": 420,
+      "musicDrop": true,
+      "sfx": "thud",
+      "narration": "Discussing A I outperforming humans, Wang used an ableist slur and added, quote: Humans are so stupid. A I is definitely going to be better at building businesses than humans. The room was off the record. Now every newsroom had the clip.",
+      "ttsText": "Discussing A I outperforming humans, Wahng used an ableist slur and added, quote: Humans are so stupid. A I is definitely going to be better at building businesses than humans. The room was off the record. Now every newsroom had the clip.",
+      "visual": { "type": "kinetic_slam", "lines": ["\"HUMANS ARE SO STUPID.\"", "LEAKED AUDIO"], "accentLineIndex": 0, "accentColor": "#f59e0b" },
+      "overlays": []
+    },
+    {
+      "id": "c08_llama4",
+      "tone": "deadpan",
+      "transition": "hard_cut",
+      "pauseAfterMs": 340,
+      "sfx": "click",
+      "narration": "He didn't spare his own company. Wang described Meta's prior A I organization with a profanity, called Llama four a bad model—and a bad hombre—and said his mission was to completely disempower the leaders who ran it before him.",
+      "ttsText": "He didn't spare his own company. Wahng described Meta's prior A I organization with a profanity, called LAH-mah four a bad model, and a bad OHM-bray, and said his mission was to completely disempower the leaders who ran it before him.",
+      "visual": { "type": "kinetic_slam", "lines": ["LLAMA 4", "\"A BAD MODEL\""], "accentLineIndex": 1, "accentColor": "#f59e0b" },
+      "overlays": []
+    },
+    {
+      "id": "c09_bone_marrow",
+      "tone": "twist",
+      "transition": "hard_cut",
+      "pauseAfterMs": 440,
+      "musicDrop": true,
+      "sfx": "click",
+      "narration": "Then came the sharpest clash with Zuckerberg's essay. Wang described a sinking feeling that tech giants would act like a siphon, hollowing out society like slurping a bone marrow. Capitalism, he warned, is a false aim—adding, Maybe the world just looks like Norway or something.",
+      "ttsText": "Then came the sharpest clash with Zuckerberg's essay. Wahng described a sinking feeling that tech giants would act like a siphon, hollowing out society like slurping a bone marrow. Capitalism, he warned, is a false aim, adding, Maybe the world just looks like Norway or something.",
+      "visual": { "type": "kinetic_slam", "lines": ["\"SLURPING A BONE MARROW\"", "\"CAPITALISM IS A FALSE AIM\""], "accentLineIndex": 0, "accentColor": "#f59e0b" },
+      "overlays": []
+    },
+    {
+      "id": "c10_apology",
+      "tone": "punchy",
+      "transition": "hard_cut",
+      "pauseAfterMs": 340,
+      "sfx": "click",
+      "narration": "On December twenty-ninth, Wang apologized on X: I apologize for language I used at a private event last summer. It was totally dumb and wrong and that's on me. Then came the defense: he was asked to explore provocative scenarios, and the excerpts were taken out of context.",
+      "ttsText": "On December twenty-ninth, Wahng apologized on X: I apologize for language I used at a private event last summer. It was totally dumb and wrong and that's on me. Then came the defense: he was asked to explore provocative scenarios, and the excerpts were taken out of context.",
+      "visual": { "type": "kinetic_slam", "lines": ["\"TOTALLY DUMB AND WRONG\"", "DEC 29, 2026"], "accentLineIndex": 0, "accentColor": "#f59e0b" },
+      "overlays": []
+    },
+    {
+      "id": "c11_audit_ledger",
+      "tone": "deadpan",
+      "transition": "hard_cut",
+      "pauseAfterMs": 360,
+      "sfx": "thud",
+      "narration": "Read the whole post. He apologized for the language. He said risks can be mitigated and remained optimistic. What isn't there: any retraction of his prediction that A I will out-earn humans, or hollow out the wider economy.",
+      "visual": { "type": "kinetic_slam", "lines": ["LANGUAGE: APOLOGIZED", "FORECAST: NOT RETRACTED"], "accentLineIndex": 1, "accentColor": "#e11d48" },
+      "overlays": []
+    },
+    {
+      "id": "c12_defenders",
+      "tone": "neutral",
+      "transition": "hard_cut",
+      "pauseAfterMs": 340,
+      "sfx": "click",
+      "narration": "Wang does have defenders. Greenoaks called the talk off the record and said someone illegally recorded it. Anthropic researcher Sholto Douglas, who said he was in the room, wrote that Wang was being deliberately sarcastic about a future he doesn't want to happen.",
+      "ttsText": "Wahng does have defenders. Green-oaks called the talk off the record and said someone illegally recorded it. Anthropic researcher Shohl-toh Douglas, who said he was in the room, wrote that Wahng was being deliberately sarcastic about a future he doesn't want to happen.",
+      "visual": { "type": "kinetic_slam", "lines": ["GREENOAKS + SHOLTO DOUGLAS", "\"DELIBERATELY SARCASTIC\""], "accentLineIndex": 1, "accentColor": "#10b981" },
+      "overlays": []
+    },
+    {
+      "id": "c13_gary_marcus",
+      "tone": "punchy",
+      "transition": "hard_cut",
+      "pauseAfterMs": 360,
+      "sfx": "click",
+      "narration": "Critics weren't convinced. Cognitive scientist Gary Marcus wrote on X: Ever wonder why the public detests big tech companies? It's not just the spyware. It's their absolute contempt for humanity.",
+      "visual": { "type": "kinetic_slam", "lines": ["GARY MARCUS", "\"CONTEMPT FOR HUMANITY\""], "accentLineIndex": 1, "accentColor": "#e11d48" },
+      "overlays": []
+    },
+    {
+      "id": "c14_congress",
+      "tone": "twist",
+      "transition": "hard_cut",
+      "pauseAfterMs": 400,
+      "sfx": "whoosh",
+      "narration": "The timing couldn't be worse. That same day—December twenty-ninth—incoming House Energy and Commerce Chairman Frank Pallone announced a February ninth hearing, calling Mark Zuckerberg, Sam Altman, Elon Musk, Sundar Pichai, and Dario Amodei. He didn't cite the leak—just that Congress is ready for strong, enforceable guardrails.",
+      "ttsText": "The timing couldn't be worse. That same day, December twenty-ninth, incoming House Energy and Commerce Chairman Frank Pah-LOHN announced a February ninth hearing, calling Mark Zuckerberg, Sam Altman, Elon Musk, SOON-dar pih-CHAI, and DAH-ree-oh ah-moh-DAY-ee. He didn't cite the leak, just that Congress is ready for strong, enforceable guardrails.",
+      "visual": { "type": "kinetic_slam", "lines": ["FEB 9, 2027 HEARING", "5 FRONTIER AI CEOS"], "accentLineIndex": 0, "accentColor": "#f59e0b" },
+      "overlays": []
+    },
+    {
+      "id": "c15_contradiction",
+      "tone": "takeaway",
+      "transition": "hard_cut",
+      "pauseAfterMs": 380,
+      "sfx": "click",
+      "narration": "That's why this story outlasts one apology. In public, Meta sells The Future is for Everyone. On tape, its A I chief framed the choice as join a giant lab—or become a dry bone.",
+      "ttsText": "That's why this story outlasts one apology. In public, Meta sells The Future is for Everyone. On tape, its A I chief framed the choice as join a giant lab, or become a dry bone.",
+      "visual": { "type": "kinetic_slam", "lines": ["IN PUBLIC: PERSONAL POWER", "ON TAPE: DRY BONES"], "accentLineIndex": 1, "accentColor": "#f59e0b" },
+      "overlays": []
+    },
+    {
+      "id": "c16_outro",
+      "tone": "takeaway",
+      "transition": "hard_cut",
+      "pauseAfterMs": 1500,
+      "sfx": "chime",
+      "narration": "When a tech giant promises A I is for everyone, which version do you believe—the ad, or the tape? Subscribe for more sourced deep dives.",
+      "visual": { "type": "kinetic_slam", "lines": ["THE AD", "OR THE TAPE?"], "accentLineIndex": 1, "accentColor": "#f59e0b" },
+      "overlays": []
+    }
+  ]
+}
